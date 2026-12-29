@@ -1,13 +1,14 @@
 /**
- * outrajas.tech | Lightweight Floating MANO Mesh Greeting Writer
+ * outrajas.tech | Lightweight Floating MANO Paint-Throw Greeting
  *
- * Mounts on secondary pages (konnekt, archive, explorations, non-gsft step)
- * so every page greets visitors with the live 3D particle MANO mesh rapidly
- * writing DEFAULT_HAND_PHRASE, holding briefly, then fading and disposing GPU
- * resources cleanly with zero pointer blocking or permanent clutter.
+ * Mounts on Explorations & non-flagship Step Dossiers so visitors see a calm,
+ * cinematic hand sweep throwing glowing coral/cyan paint that coalesces into
+ * DEFAULT_HAND_PHRASE, holds cleanly, then fades and disposes GPU resources.
+ * Auto-dismisses immediately on scroll (scrollY > 140) so it never covers content.
  */
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { DEFAULT_HAND_PHRASE, buildHandwritingSegments } from "./cursive_font.js";
+import { createPaintThrowSystem } from "./paint_throw.js";
 
 function mulberry32(seed) {
   let a = seed;
@@ -111,28 +112,12 @@ export function mountManoGreeter({ phrase = DEFAULT_HAND_PHRASE } = {}) {
       scene.add(new THREE.Points(pGeo, pMat));
 
       const segs = buildHandwritingSegments(THREE, phrase, 3.4);
-      const tArr = new Float32Array(segs.length * 6);
-      const tGeo = new THREE.BufferGeometry();
-      tGeo.setAttribute("position", new THREE.BufferAttribute(tArr, 3));
-      tGeo.setDrawRange(0, 0);
-      const tMat = new THREE.LineBasicMaterial({ color: 0x7ff6ff, transparent: true, opacity: 0.98 });
-      const tLine = new THREE.LineSegments(tGeo, tMat);
-      scene.add(tLine);
-
-      const tGlowMat = new THREE.LineBasicMaterial({ color: 0xff7338, transparent: true, opacity: 0.52 });
-      const tGlow = new THREE.LineSegments(tGeo, tGlowMat);
-      tGlow.position.set(0.015, -0.015, -0.01);
-      scene.add(tGlow);
-
-      const spark = new THREE.Mesh(
-        new THREE.SphereGeometry(0.075, 10, 10),
-        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }),
-      );
-      scene.add(spark);
+      const paint = createPaintThrowSystem(THREE, { maxDrops: 900, maxSegs: 4000, seed: 20261230 });
+      scene.add(paint.group);
 
       const resize = () => {
-        const w = Math.max(120, host.clientWidth || 360);
-        const h = Math.max(90, host.clientHeight || 220);
+        const w = Math.max(120, host.clientWidth || 380);
+        const h = Math.max(90, host.clientHeight || 280);
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
@@ -141,13 +126,9 @@ export function mountManoGreeter({ phrase = DEFAULT_HAND_PHRASE } = {}) {
       resize();
       window.addEventListener("resize", resize);
 
-      const WRITE_START = 0.25;
-      const WRITE_DUR = 2.6;
-      const HOLD_END = WRITE_START + WRITE_DUR + 5.8;
-      const FADE_END = HOLD_END + 1.25;
-
-      const curCurls = [...POSES.point.curls];
-      let smoothX = 0, smoothY = -0.35;
+      const HOLD_END = 9.2;
+      const FADE_END = 10.6;
+      const curCurls = [...POSES.grasp.curls];
       const clock = new THREE.Clock();
       let raf = 0;
 
@@ -158,8 +139,7 @@ export function mountManoGreeter({ phrase = DEFAULT_HAND_PHRASE } = {}) {
         window.removeEventListener("resize", resize);
         window.removeEventListener("scroll", onScrollHide);
         pGeo.dispose(); pMat.dispose();
-        tGeo.dispose(); tMat.dispose(); tGlowMat.dispose();
-        spark.geometry.dispose(); spark.material.dispose();
+        paint.dispose();
         hand.dispose();
         renderer.dispose();
         host.remove();
@@ -170,13 +150,22 @@ export function mountManoGreeter({ phrase = DEFAULT_HAND_PHRASE } = {}) {
       window.addEventListener("scroll", onScrollHide, { passive: true });
       cleanup = finish;
 
+      paint.trigger(0.18, segs, {
+        cx: 0.0,
+        cy: 0.92,
+        cz: 0.85,
+        scale: 0.90,
+        origin: [0.22, -0.55, 0.25],
+        duration: 2.4,
+        hold: 6.4,
+        fade: 1.4,
+      });
+
       const tick = () => {
         if (disposed) return;
         const t = clock.getElapsedTime();
-        if (t > FADE_END) {
-          finish();
-          return;
-        }
+        if (t > FADE_END) { finish(); return; }
+
         const vibe = document.documentElement.getAttribute("data-vibe") || "space";
         const isPaper = vibe === "paper";
         const enter = smoothstep(0.0, 0.35, t);
@@ -184,55 +173,22 @@ export function mountManoGreeter({ phrase = DEFAULT_HAND_PHRASE } = {}) {
         const vis = enter * exit;
         host.style.opacity = String(vis.toFixed(3));
 
-        const dt = t - WRITE_START;
-        let writing = false;
-        let tipTarget = [0, 0, 0.85];
-        if (dt >= 0 && segs.length > 0) {
-          const frac = Math.max(0, Math.min(1, dt / WRITE_DUR));
-          const curCount = Math.max(1, Math.min(segs.length, Math.floor(frac * segs.length)));
-          writing = dt <= WRITE_DUR;
+        const pState = paint.update(t, vibe);
+        const pose = pState.throwing ? (pState.fling > 0.25 ? POSES.open : POSES.grasp) : POSES.open;
+        for (let i = 0; i < 5; i += 1) curCurls[i] += (pose.curls[i] - curCurls[i]) * 0.09;
+        const joints = computeHandJoints(curCurls, pose.spread, t, pState.throwing ? 0.0 : 0.05);
 
-          const cy = 0.92;
-          const cz = 0.85;
-          const sc = 0.90;
-          const ta = tGeo.getAttribute("position");
-          let vPtr = 0;
-          for (let i = 0; i < curCount; i += 1) {
-            const s = segs[i];
-            if (!s.pen) continue;
-            ta.setXYZ(vPtr, s.a.x * sc, cy + s.a.y * sc, cz);
-            ta.setXYZ(vPtr + 1, s.b.x * sc, cy + s.b.y * sc, cz);
-            vPtr += 2;
-          }
-          ta.needsUpdate = true;
-          tGeo.setDrawRange(0, vPtr);
-
-          const hd = segs[curCount - 1];
-          tipTarget = [hd.b.x * sc, cy + hd.b.y * sc, cz + (hd.pen ? 0 : -0.18)];
-          spark.position.set(tipTarget[0], tipTarget[1], tipTarget[2]);
-          spark.material.opacity = writing && hd.pen ? 0.95 : 0.0;
-          spark.material.color.set(isPaper ? "#c8331b" : "#ffffff");
-        }
-
-        tMat.color.set(isPaper ? "#c8331b" : "#7ff6ff");
-        tMat.opacity = vis * (isPaper ? 0.92 : 0.98);
-        tGlowMat.opacity = vis * (isPaper ? 0.22 : 0.52);
-
-        const pose = writing ? POSES.point : POSES.open;
-        for (let i = 0; i < 5; i += 1) curCurls[i] += (pose.curls[i] - curCurls[i]) * 0.14;
-        const joints = computeHandJoints(curCurls, pose.spread, t, writing ? 0.0 : 0.05);
         const hScale = 0.72;
-        let tx = 0.15, ty = -0.58, tz = -0.25;
-        if (writing) {
-          const tip = joints[8];
-          tx = tipTarget[0] - tip[0] * hScale;
-          ty = tipTarget[1] - tip[1] * hScale;
-          tz = tipTarget[2] - tip[2] * hScale - 0.1;
-        }
-        smoothX += (tx - smoothX) * 0.42;
-        smoothY += (ty - smoothY) * 0.42;
-        hand.group.position.set(smoothX, smoothY, tz);
-        hand.group.rotation.set(writing ? -0.1 : 0.06, writing ? -0.06 : -0.22, 0);
+        hand.group.position.set(
+          0.18 + pState.windup * 0.30 - pState.fling * 0.38,
+          -0.58 - pState.windup * 0.22 + pState.fling * 0.28,
+          -0.25 - pState.windup * 0.30 + pState.fling * 0.40,
+        );
+        hand.group.rotation.set(
+          0.06 - pState.windup * 0.24 + pState.fling * 0.28,
+          -0.20 + pState.windup * 0.26 - pState.fling * 0.22,
+          -pState.windup * 0.18 + pState.fling * 0.16,
+        );
         hand.group.scale.setScalar(hScale);
         hand.update(joints, t, vis * (isPaper ? 0.025 : 0.065), vis * (isPaper ? 0.05 : 0.04), vibe);
         hand.group.updateMatrixWorld();

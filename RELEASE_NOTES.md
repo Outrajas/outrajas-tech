@@ -1,9 +1,9 @@
-# outrajas.tech: Portfolio Release v1.6.0 (2026-12-30)
+# outrajas.tech: Portfolio Release v1.7.0 (2026-12-30)
 
 Standalone static multi-page portfolio hosted on GitHub Pages (`outrajas.tech`).
 
-## Highlights in v1.6.0
-- Upgraded **Built to Learn** (`archive.html`) to a strict **70:30 desktop split** (`70vw` text descriptions on left, full-height pinned `30vw` media column on right).
-- Added **9 total real rendered React UI screenshots** across **CompiSMART** (4 frames: Benchmark Matrix, Stream Ingest, Semantic Hook View, Auth Portal) and **University ERP** (5 frames: Student Dashboard, Admin Dashboard, Faculty Dashboard, Courses, Login Portal) displayed as **staggered cascading animated frames** as sections scroll into view, with click-to-zoom lightbox (temp clones deleted afterward). **Active Recon** stays unchanged with its live compiler animation canvas.
-- Removed the **Rabbit holes and existential questions I keep falling into.** section and nav link completely from `explorations.html` (re-routed the Concept Map `Epistemology` link cleanly to `#sources` and `#osint-concepts`).
-- Bumped cache-buster query strings to `?v=24`.
+## Highlights in v1.7.0
+- Removed the floating MANO hand overlay completely from **Konnekt** (`konnekt.html` and `step.html?project=konnekt`).
+- Replaced the frantic fast fingertip tracing with a calm, dramatic **paint-throw particle animation** (`scripts/paint_throw.js`): the 3D MANO hand pulls back smoothly, flings luminous coral/cyan/warm-cream paint droplets in fanned ballistic arcs, and lets them coalesce into `"hello im ojas welcome to my base of operations!"` (plus any custom phrase on `hand-tracker.html`).
+- Applied across `index.html` (Act 04), `hand-tracker.html`, `explorations.html`, and non-flagship `step.html` pages.
+- Bumped cache-buster query strings to `?v=25`.

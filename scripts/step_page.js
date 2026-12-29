@@ -28,7 +28,6 @@ if (slug === "gsft") {
   sceneCtrl = initKonnektBackdrop(sceneCanvas);
   sceneCtrl.setVibe(shell.getVibe());
   if (shell.isCalm()) sceneCtrl.setCalm(true);
-  mountManoGreeter();
 } else {
   mountManoGreeter();
 }

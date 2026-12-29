@@ -11,6 +11,7 @@
  */
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { DEFAULT_HAND_PHRASE, buildHandwritingSegments } from "./cursive_font.js";
+import { createPaintThrowSystem } from "./paint_throw.js";
 
 export const ACTS = [
   {
@@ -265,26 +266,13 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
       const sculptedHand = buildSculptedHand(THREE, 0.092);
       scene.add(sculptedHand.group);
 
-      // Glowing cursive greeting trail traced live by the index finger in Act 04
+      // Paint-throw particle text system for Act 04 (calm sweeping throw instead of frantic tracing!)
       const helloSegs = buildHandwritingSegments(THREE, DEFAULT_HAND_PHRASE, 2.85);
-      const hTrailArr = new Float32Array(helloSegs.length * 6);
-      const hTrailGeo = new THREE.BufferGeometry();
-      hTrailGeo.setAttribute("position", new THREE.BufferAttribute(hTrailArr, 3));
-      hTrailGeo.setDrawRange(0, 0);
-      const hTrailMat = new THREE.LineBasicMaterial({ color: 0x7ff6ff, transparent: true, opacity: 0.98 });
-      const hTrailLine = new THREE.LineSegments(hTrailGeo, hTrailMat);
-      scene.add(hTrailLine);
-      const hTrailGlowMat = new THREE.LineBasicMaterial({ color: 0xff7338, transparent: true, opacity: 0.54 });
-      const hTrailGlow = new THREE.LineSegments(hTrailGeo, hTrailGlowMat);
-      hTrailGlow.position.set(0.015, -0.015, -0.01);
-      scene.add(hTrailGlow);
-      const hSparkGeo = new THREE.SphereGeometry(0.075, 14, 14);
-      const hSparkMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
-      const hSpark = new THREE.Mesh(hSparkGeo, hSparkMat);
-      scene.add(hSpark);
-      let act4HelloStart = null;
+      const act4Paint = createPaintThrowSystem(THREE, { maxDrops: 1500, maxSegs: 6000, seed: 4042026 });
+      scene.add(act4Paint.group);
+      let act4Thrown = false;
       let curCurls = [...POSES.wave.curls];
-      let smoothHX = 1.15, smoothHY = -0.05;
+      let smoothHX = 1.25, smoothHY = -0.35;
 
       // ---- 11,600 Blazing Barycentric Hand Particles + Cosmic Spiral Vortex ----
       const P_COUNT = 11600;
@@ -523,69 +511,39 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
           }
         }
 
-        // Trigger live cursive greeting writing with index finger rapidly when entering Act 04
-        let writingHello = false;
-        let hTrailVis = 0;
-        let tipTarget = null;
-        if (smoothP >= 0.74) {
-          if (act4HelloStart === null) act4HelloStart = t;
-          const dt = t - act4HelloStart;
-          const WRITE_DUR = 2.5;
-          if (dt >= 0) {
-            const frac = Math.max(0, Math.min(1, dt / WRITE_DUR));
-            const curCount = Math.max(1, Math.min(helloSegs.length, Math.floor(frac * helloSegs.length)));
-            writingHello = dt <= WRITE_DUR;
-            hTrailVis = smoothstep(0.74, 0.80, smoothP);
-
-            const isWideH = window.innerWidth > 900;
-            const cx = isWideH ? 1.24 : 0.0;
-            const cy = isWideH ? 0.80 : 0.90;
-            const cz = 0.85;
-            const sc = isWideH ? 0.94 : Math.max(0.56, Math.min(0.80, window.innerWidth / 440));
-            const ta = hTrailGeo.getAttribute("position");
-            let vPtr = 0;
-            for (let i = 0; i < curCount; i += 1) {
-              const s = helloSegs[i];
-              if (!s.pen) continue;
-              ta.setXYZ(vPtr, cx + s.a.x * sc, cy + s.a.y * sc, cz);
-              ta.setXYZ(vPtr + 1, cx + s.b.x * sc, cy + s.b.y * sc, cz);
-              vPtr += 2;
-            }
-            ta.needsUpdate = true;
-            hTrailGeo.setDrawRange(0, vPtr);
-            const hd = helloSegs[curCount - 1];
-            tipTarget = [cx + hd.b.x * sc, cy + hd.b.y * sc, cz];
-            hSpark.position.set(tipTarget[0], tipTarget[1], tipTarget[2]);
-            hSparkMat.opacity = writingHello ? 0.96 : 0.0;
-          }
-        } else if (smoothP < 0.64) {
-          act4HelloStart = null;
-          hTrailGeo.setDrawRange(0, 0);
-          hSparkMat.opacity = 0;
-        }
-        hTrailMat.opacity = hTrailVis * (isPaper ? 0.92 : 0.98);
-        hTrailMat.color.set(isPaper ? "#c8331b" : "#7ff6ff");
-        hTrailGlowMat.opacity = hTrailVis * (isPaper ? 0.25 : 0.52);
-
-        const targetPose = writingHello ? POSES.point : POSES.wave;
-        for (let i = 0; i < 5; i += 1) curCurls[i] += (targetPose.curls[i] - curCurls[i]) * 0.12;
-        const joints = computeHandJoints(curCurls, targetPose.spread, t, writingHello ? 0.0 : waveAmp);
+        // Smooth paint-throw greeting when entering Act 04
         const isWide = window.innerWidth > 900;
-        const hScale = isWide ? 1.24 : Math.max(0.68, Math.min(0.90, window.innerWidth / 440));
-        let hX = isWide ? 1.25 : 0.0;
-        let hY = isWide ? -0.18 : 0.22;
-        let hZ = 0.0;
-        if (writingHello && tipTarget) {
-          const tip = joints[8];
-          hX = tipTarget[0] - tip[0] * hScale;
-          hY = tipTarget[1] - tip[1] * hScale;
-          hZ = tipTarget[2] - tip[2] * hScale - 0.12;
+        if (smoothP >= 0.76 && !act4Thrown) {
+          act4Thrown = true;
+          act4Paint.trigger(t, helloSegs, {
+            cx: isWide ? 1.24 : 0.0,
+            cy: isWide ? 0.84 : 0.92,
+            cz: 0.85,
+            scale: isWide ? 0.94 : Math.max(0.56, Math.min(0.80, window.innerWidth / 440)),
+            origin: [isWide ? 1.25 : 0.0, -0.25, 0.35],
+            duration: 2.5,
+            hold: 10,
+            fade: 1.5,
+            keepVisible: true,
+          });
+        } else if (smoothP < 0.62 && act4Thrown) {
+          act4Thrown = false;
+          act4Paint.clear();
         }
-        smoothHX += (hX - smoothHX) * (writingHello ? 0.34 : 0.09);
-        smoothHY += (hY - smoothHY) * (writingHello ? 0.34 : 0.09);
-        const hRotY = writingHello ? -0.06 : -0.22 + mouseX * 0.45 + Math.sin(t * 0.35) * 0.14;
-        const hRotX = writingHello ? -0.10 : -mouseY * 0.22 + 0.08;
-        const hRotZ = writingHello ? 0.0 : smoothstep(0.75, 0.98, smoothP) * Math.sin(t * 2.3) * 0.15;
+        const pState = act4Paint.update(t, vibe);
+
+        const targetPose = pState.throwing ? (pState.fling > 0.25 ? POSES.open : POSES.grasp) : POSES.wave;
+        for (let i = 0; i < 5; i += 1) curCurls[i] += (targetPose.curls[i] - curCurls[i]) * 0.08;
+        const joints = computeHandJoints(curCurls, targetPose.spread, t, pState.throwing ? 0.0 : waveAmp);
+        const hScale = isWide ? 1.22 : Math.max(0.68, Math.min(0.90, window.innerWidth / 440));
+        const hX = (isWide ? 1.28 : 0.0) + pState.windup * 0.38 - pState.fling * 0.52;
+        const hY = (isWide ? -0.34 : 0.02) - pState.windup * 0.28 + pState.fling * 0.34;
+        const hZ = -pState.windup * 0.4 + pState.fling * 0.5;
+        smoothHX += (hX - smoothHX) * 0.08;
+        smoothHY += (hY - smoothHY) * 0.08;
+        const hRotY = -0.22 + mouseX * 0.42 + Math.sin(t * 0.35) * 0.14 + pState.windup * 0.24 - pState.fling * 0.20;
+        const hRotX = -mouseY * 0.20 + 0.08 - pState.windup * 0.22 + pState.fling * 0.28;
+        const hRotZ = smoothstep(0.75, 0.98, smoothP) * Math.sin(t * 2.1) * 0.13 - pState.windup * 0.16 + pState.fling * 0.14;
 
         sculptedHand.group.position.set(smoothHX, smoothHY, hZ);
         sculptedHand.group.rotation.set(hRotX, hRotY, hRotZ);
@@ -660,8 +618,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         nGeo.dispose(); haloGeo.dispose(); haloMat.dispose();
         eGeo.dispose(); eMat.dispose();
         pGeo.dispose(); pMat.dispose();
-        hTrailGeo.dispose(); hTrailMat.dispose(); hTrailGlowMat.dispose();
-        hSparkGeo.dispose(); hSparkMat.dispose();
+        act4Paint.dispose();
         sculptedHand.dispose();
         renderer.dispose();
       };

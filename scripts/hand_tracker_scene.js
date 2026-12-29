@@ -2,12 +2,12 @@
  * outrajas.tech | Dense Particle-First Right-Pinned Interactive MANO Hand (hand-tracker.html)
  *
  * - Thicker anatomical SDF-skinned hand formed completely by 9,600 blazing barycentric star particles
- * - Ultra-low-contrast faint contour lines emerge softly AFTER particles finish assembling
- * - Writes ANY custom user-typed string (auto-plays "hello" first!) with the ACTUAL live index
- *   fingertip via cursive_font.js multi-stroke LineSegments + glowing fingertip spark!
+ * - Calm, sweeping paint-throw gesture launches luminous coral/cyan/cream droplets that arc and
+ *   coalesce smoothly into DEFAULT_HAND_PHRASE (or any custom text typed by the user!)
  */
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { DEFAULT_HAND_PHRASE, buildHandwritingSegments } from "./cursive_font.js";
+import { createPaintThrowSystem } from "./paint_throw.js";
 
 function mulberry32(seed) {
   let a = seed;
@@ -32,11 +32,8 @@ export function initHandTrackerBackdrop(canvas) {
   let vibe = document.documentElement.getAttribute("data-vibe") || "space";
   let poseName = "open";
   let waveBurst = 0;
-  let writeQueue = null; // string requested by user
-  let activeSegs = [];
-  let writeStart = null;
-  let writeDur = 4.0;
-  let autoHelloDone = false;
+  let throwQueue = null;
+  let autoThrowDone = false;
 
   let destroy = null;
 
@@ -155,25 +152,8 @@ export function initHandTrackerBackdrop(canvas) {
       });
       scene.add(new THREE.Points(pGeo, pMat));
 
-      // ---- Multi-stroke Cursive Handwriting Trail (LineSegments handles penUp cleanly!) ----
-      const MAX_SEGS = 12000;
-      const trailArr = new Float32Array(MAX_SEGS * 6);
-      const trailGeo = new THREE.BufferGeometry();
-      trailGeo.setAttribute("position", new THREE.BufferAttribute(trailArr, 3));
-      trailGeo.setDrawRange(0, 0);
-      const trailMat = new THREE.LineBasicMaterial({ color: 0x7ff6ff, transparent: true, opacity: 0.98 });
-      const trailLine = new THREE.LineSegments(trailGeo, trailMat);
-      scene.add(trailLine);
-
-      const trailMatGlow = new THREE.LineBasicMaterial({ color: 0xff7338, transparent: true, opacity: 0.56 });
-      const trailGlow = new THREE.LineSegments(trailGeo, trailMatGlow);
-      trailGlow.position.set(0.015, -0.015, -0.01);
-      scene.add(trailGlow);
-
-      const sparkGeo = new THREE.SphereGeometry(0.075, 16, 16);
-      const sparkMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
-      const sparkHead = new THREE.Mesh(sparkGeo, sparkMat);
-      scene.add(sparkHead);
+      const paint = createPaintThrowSystem(THREE, { maxDrops: 1800, maxSegs: 12000, seed: 990077 });
+      scene.add(paint.group);
 
       const resize = () => {
         const w = Math.max(1, window.innerWidth);
@@ -202,7 +182,7 @@ export function initHandTrackerBackdrop(canvas) {
       const curCurls = [...POSES.open.curls];
       let curSpread = POSES.open.spread;
       let curWave = 0.04;
-      let smoothX = 2.25, smoothY = -0.32;
+      let smoothX = 2.15, smoothY = -0.34;
       const clock = new THREE.Clock();
       let raf = 0;
 
@@ -215,99 +195,58 @@ export function initHandTrackerBackdrop(canvas) {
         const isPaper = vibe === "paper";
         renderer.setClearColor(isPaper ? 0xeceae2 : 0x050608, 1);
 
-        const matP = smoothstep(0.10, 1.95, t);
+        const matP = smoothstep(0.08, 1.75, t);
+        const isWide = window.innerWidth > 980;
 
-        if ((!autoHelloDone && t > 1.0) || writeQueue !== null) {
-          const textToWrite = writeQueue !== null ? writeQueue : DEFAULT_HAND_PHRASE;
-          autoHelloDone = true;
-          writeQueue = null;
-          activeSegs = buildHandwritingSegments(THREE, textToWrite, window.innerWidth > 980 ? 2.75 : 1.95);
-          writeDur = Math.max(1.8, Math.min(3.0, activeSegs.length * 0.0028));
-          writeStart = t;
-          poseName = "point";
+        if ((!autoThrowDone && t > 1.35) || throwQueue !== null) {
+          const textToPaint = throwQueue !== null ? throwQueue : DEFAULT_HAND_PHRASE;
+          autoThrowDone = true;
+          throwQueue = null;
+          const segs = buildHandwritingSegments(THREE, textToPaint, isWide ? 2.55 : 1.95);
+          paint.trigger(t, segs, {
+            cx: isWide ? 2.02 : 0.0,
+            cy: isWide ? 0.66 : 0.78,
+            cz: 0.85,
+            scale: isWide ? 0.90 : Math.max(0.64, Math.min(0.84, window.innerWidth / 440)),
+            origin: [smoothX - 0.1, smoothY + 0.55, 0.35],
+            duration: 2.6,
+            hold: 9.0,
+            fade: 1.6,
+          });
+          poseName = "open";
         }
 
-        let writing = false;
-        let trailVis = 0;
-        let tipTarget = null;
-        let penDown = true;
-        if (writeStart !== null && activeSegs.length > 0) {
-          const dt = t - writeStart;
-          const HOLD_END = writeDur + 7.5;
-          const FADE_END = HOLD_END + 1.5;
-          if (dt <= FADE_END) {
-            const frac = Math.max(0, Math.min(1, dt / writeDur));
-            const curCount = Math.max(1, Math.min(activeSegs.length, Math.floor(frac * activeSegs.length)));
-            writing = dt <= writeDur;
-            trailVis = dt <= HOLD_END ? 1.0 : Math.max(0, 1 - (dt - HOLD_END) / 1.4);
-
-            const isWide = window.innerWidth > 980;
-            const cx = isWide ? 1.72 : 0.0;
-            const cy = isWide ? 0.62 : 0.76;
-            const cz = 0.85;
-            const sc = isWide ? 0.96 : Math.max(0.64, Math.min(0.84, window.innerWidth / 440));
-
-            const ta = trailGeo.getAttribute("position");
-            let vPtr = 0;
-            for (let i = 0; i < curCount && vPtr + 1 < MAX_SEGS * 2; i += 1) {
-              const seg = activeSegs[i];
-              if (!seg.pen) continue;
-              ta.setXYZ(vPtr, cx + seg.a.x * sc, cy + seg.a.y * sc, cz);
-              ta.setXYZ(vPtr + 1, cx + seg.b.x * sc, cy + seg.b.y * sc, cz);
-              vPtr += 2;
-            }
-            ta.needsUpdate = true;
-            trailGeo.setDrawRange(0, vPtr);
-
-            const headSeg = activeSegs[curCount - 1];
-            penDown = headSeg.pen;
-            tipTarget = [cx + headSeg.b.x * sc, cy + headSeg.b.y * sc, cz + (penDown ? 0 : -0.22)];
-            sparkHead.position.set(tipTarget[0], tipTarget[1], tipTarget[2]);
-            sparkMat.opacity = writing && penDown ? 0.96 : 0.0;
-            sparkMat.color.set(isPaper ? "#c8331b" : "#ffffff");
-          } else {
-            trailGeo.setDrawRange(0, 0);
-            sparkMat.opacity = 0;
-            writeStart = null;
-          }
-        }
-        trailMat.opacity = trailVis * (isPaper ? 0.92 : 0.98);
-        trailMat.color.set(isPaper ? "#c8331b" : "#7ff6ff");
-        trailMatGlow.opacity = trailVis * (isPaper ? 0.25 : 0.52);
-
-        const target = POSES[writing ? "point" : poseName] || POSES.open;
-        for (let i = 0; i < 5; i += 1) curCurls[i] += (target.curls[i] - curCurls[i]) * 0.11;
-        curSpread += (target.spread - curSpread) * 0.11;
-        const targetWave = writing ? 0.0 : Math.max(target.wave, waveBurst * 0.28);
-        curWave += (targetWave - curWave) * 0.10;
+        const pState = paint.update(t, vibe);
+        const target = POSES[pState.throwing ? (pState.fling > 0.25 ? "open" : "grasp") : poseName] || POSES.open;
+        for (let i = 0; i < 5; i += 1) curCurls[i] += (target.curls[i] - curCurls[i]) * 0.08;
+        curSpread += (target.spread - curSpread) * 0.08;
+        const targetWave = pState.throwing ? 0.0 : Math.max(target.wave, waveBurst * 0.28);
+        curWave += (targetWave - curWave) * 0.08;
 
         const joints = computeHandJoints(curCurls, curSpread, t, curWave);
 
-        const isWide = window.innerWidth > 980;
         const baseScale = isWide ? 1.06 : Math.max(0.68, Math.min(0.88, window.innerWidth / 440));
-        let targetX = (isWide ? 2.28 : 0.0) + sx * 0.28;
-        let targetY = sy * 0.24 - (isWide ? 0.34 : 0.08) + Math.sin(t * 0.6) * 0.07;
-        let targetZ = 0.0;
+        // Calm sweeping pullback -> fling -> relaxed hover beside painted phrase (zero jitter!)
+        const throwShiftX = pState.windup * 0.42 - pState.fling * 0.56;
+        const throwShiftY = -pState.windup * 0.34 + pState.fling * 0.38;
+        const throwShiftZ = -pState.windup * 0.45 + pState.fling * 0.55;
+        const targetX = (isWide ? 2.18 : 0.0) + sx * 0.26 + throwShiftX;
+        const targetY = sy * 0.22 - (isWide ? 0.58 : 0.32) + Math.sin(t * 0.6) * 0.06 + throwShiftY;
+        const targetZ = throwShiftZ;
 
-        if (writing && tipTarget) {
-          const tip = joints[8];
-          targetX = tipTarget[0] - tip[0] * baseScale;
-          targetY = tipTarget[1] - tip[1] * baseScale;
-          targetZ = tipTarget[2] - tip[2] * baseScale - 0.12;
-        }
-        smoothX += (targetX - smoothX) * (writing ? 0.36 : 0.09);
-        smoothY += (targetY - smoothY) * (writing ? 0.36 : 0.09);
+        smoothX += (targetX - smoothX) * 0.08;
+        smoothY += (targetY - smoothY) * 0.08;
 
         hand.group.position.set(smoothX, smoothY, targetZ);
         hand.group.rotation.set(
-          writing ? -0.10 : -sy * 0.22 + 0.08 + scrollF * 0.12,
-          writing ? -0.06 : -0.26 + sx * 0.48 + Math.sin(t * 0.35) * 0.16 + scrollF * 0.38,
-          writing ? 0.0 : Math.sin(t * 2.4) * (0.04 + waveBurst * 0.15),
+          -sy * 0.20 + 0.08 + scrollF * 0.12 - pState.windup * 0.24 + pState.fling * 0.30,
+          -0.24 + sx * 0.42 + Math.sin(t * 0.35) * 0.14 + scrollF * 0.35 + pState.windup * 0.28 - pState.fling * 0.22,
+          Math.sin(t * 2.1) * (0.04 + waveBurst * 0.15) - pState.windup * 0.18 + pState.fling * 0.16,
         );
         hand.group.scale.setScalar(baseScale);
 
-        const ghostSurf = smoothstep(1.9, 3.0, t) * (isPaper ? 0.03 : 0.08);
-        const faintWire = smoothstep(2.05, 3.3, t) * (isPaper ? 0.06 : 0.048);
+        const ghostSurf = smoothstep(1.75, 2.9, t) * (isPaper ? 0.03 : 0.08);
+        const faintWire = smoothstep(1.95, 3.2, t) * (isPaper ? 0.06 : 0.048);
         hand.update(joints, t, ghostSurf, faintWire, vibe);
         hand.group.updateMatrixWorld();
         const hm = hand.group.matrixWorld.elements;
@@ -362,8 +301,7 @@ export function initHandTrackerBackdrop(canvas) {
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("scroll", onScroll);
         pGeo.dispose(); pMat.dispose();
-        trailGeo.dispose(); trailMat.dispose(); trailMatGlow.dispose();
-        sparkGeo.dispose(); sparkMat.dispose();
+        paint.dispose();
         hand.dispose();
         renderer.dispose();
       };
@@ -373,13 +311,13 @@ export function initHandTrackerBackdrop(canvas) {
   boot();
 
   return {
-    setPose(name) { if (POSES[name]) { writeStart = null; writeQueue = null; poseName = name; } },
-    triggerWave() { writeStart = null; writeQueue = null; poseName = "wave"; waveBurst = 1.0; },
+    setPose(name) { if (POSES[name]) { throwQueue = null; poseName = name; } },
+    triggerWave() { throwQueue = null; poseName = "wave"; waveBurst = 1.0; },
     writeText(text) {
       const cleaned = String(text || DEFAULT_HAND_PHRASE).trim() || DEFAULT_HAND_PHRASE;
-      autoHelloDone = true;
-      writeQueue = cleaned;
-      poseName = "point";
+      autoThrowDone = true;
+      throwQueue = cleaned;
+      poseName = "open";
     },
     setVibe(v) { vibe = v === "paper" ? "paper" : "space"; },
     setCalm(c) { isCalm = Boolean(c); boot(); },

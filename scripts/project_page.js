@@ -2,7 +2,6 @@ import { initSiteShell, qs, qsa, esc } from "./site.js";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
 import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
-import { mountManoGreeter } from "./mano_greeter.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 
@@ -48,7 +47,6 @@ if (slug === "gsft") {
   });
 } else if (slug === "konnekt") {
   sceneCtrl = initKonnektBackdrop(qs("#sceneCanvas"));
-  mountManoGreeter();
   sceneCtrl.setVibe(shell.getVibe());
   if (shell.isCalm()) sceneCtrl.setCalm(true);
 }
