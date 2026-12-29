@@ -1,7 +1,6 @@
 import { initSiteShell, qs, esc } from "./site.js";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
-import { mountManoGreeter } from "./mano_greeter.js";
 
 const params = new URLSearchParams(window.location.search);
 const slug = (params.get("project") || "konnekt").toLowerCase();
@@ -28,8 +27,6 @@ if (slug === "gsft") {
   sceneCtrl = initKonnektBackdrop(sceneCanvas);
   sceneCtrl.setVibe(shell.getVibe());
   if (shell.isCalm()) sceneCtrl.setCalm(true);
-} else {
-  mountManoGreeter();
 }
 
 const backPage = slug === "konnekt"

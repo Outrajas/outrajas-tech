@@ -1,8 +1,6 @@
 import { initSiteShell, qs, qsa, esc } from "./site.js";
-import { mountManoGreeter } from "./mano_greeter.js";
 
 initSiteShell();
-mountManoGreeter();
 
 // Window-in-window Astrophotography Gallery Modal (hydrates heavy GIFs on demand when opened)
 (() => {

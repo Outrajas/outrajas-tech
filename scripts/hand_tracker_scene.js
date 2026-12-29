@@ -1,13 +1,15 @@
 /**
- * outrajas.tech | Dense Particle-First Right-Pinned Interactive MANO Hand (hand-tracker.html)
+ * outrajas.tech | Dense Particle-First Interactive MANO Hand (hand-tracker.html)
  *
- * - Thicker anatomical SDF-skinned hand formed completely by 9,600 blazing barycentric star particles
- * - Calm, sweeping paint-throw gesture launches luminous coral/cyan/cream droplets that arc and
- *   coalesce smoothly into DEFAULT_HAND_PHRASE (or any custom text typed by the user!)
+ * - Default on load (matches Homepage Act 04!): Hand + 3D particle paintbrush formulate together
+ *   and sweep horizontally across the ENTIRE screen width; paint ONLY sticks on
+ *   "hello im ojas welcome to my base of operations!"
+ * - ONLY after the user enters new custom text and submits: switches to live index-finger
+ *   cursive tracing (cursive_font.js + glowing cyan ink + fingertip spark)!
  */
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { DEFAULT_HAND_PHRASE, buildHandwritingSegments } from "./cursive_font.js";
-import { createPaintThrowSystem } from "./paint_throw.js";
+import { buildParticleBrush, createPaintMaskOverlay } from "./brush_sweep.js";
 
 function mulberry32(seed) {
   let a = seed;
@@ -32,8 +34,14 @@ export function initHandTrackerBackdrop(canvas) {
   let vibe = document.documentElement.getAttribute("data-vibe") || "space";
   let poseName = "open";
   let waveBurst = 0;
-  let throwQueue = null;
-  let autoThrowDone = false;
+
+  // Mode: default horizontal brush sweep ("brush") OR custom user-entered index writing ("write")
+  let autoBrushStarted = false;
+  let brushReplayQueued = false;
+  let writeQueue = null;
+  let activeSegs = [];
+  let writeStart = null;
+  let writeDur = 3.2;
 
   let destroy = null;
 
@@ -55,6 +63,22 @@ export function initHandTrackerBackdrop(canvas) {
 
       const hand = buildSculptedHand(THREE, 0.092);
       scene.add(hand.group);
+
+      // 3D particle/wireframe paintbrush mounted inside hand grip during horizontal sweep
+      const brush = buildParticleBrush(THREE);
+      brush.group.position.set(0.18, 0.62, 0.28);
+      brush.group.rotation.set(0.28, 0.12, -0.46);
+      brush.group.scale.setScalar(1.18);
+      brush.setOpacity(0, vibe);
+      hand.group.add(brush.group);
+
+      const maskOverlay = createPaintMaskOverlay({
+        parent: document.body,
+        phrase: DEFAULT_HAND_PHRASE,
+        bandYFrac: 0.23,
+        position: "fixed",
+        zIndex: 2,
+      });
 
       const rng = mulberry32(990077);
       const P_COUNT = 9600;
@@ -152,8 +176,22 @@ export function initHandTrackerBackdrop(canvas) {
       });
       scene.add(new THREE.Points(pGeo, pMat));
 
-      const paint = createPaintThrowSystem(THREE, { maxDrops: 1800, maxSegs: 12000, seed: 990077 });
-      scene.add(paint.group);
+      // ---- Index-finger cursive writer (activated ONLY when user enters custom text!) ----
+      const MAX_SEGS = 12000;
+      const trailArr = new Float32Array(MAX_SEGS * 6);
+      const trailGeo = new THREE.BufferGeometry();
+      trailGeo.setAttribute("position", new THREE.BufferAttribute(trailArr, 3));
+      trailGeo.setDrawRange(0, 0);
+      const trailMat = new THREE.LineBasicMaterial({ color: 0x7ff6ff, transparent: true, opacity: 0.98 });
+      scene.add(new THREE.LineSegments(trailGeo, trailMat));
+      const trailMatGlow = new THREE.LineBasicMaterial({ color: 0xff7338, transparent: true, opacity: 0.56 });
+      const trailGlow = new THREE.LineSegments(trailGeo, trailMatGlow);
+      trailGlow.position.set(0.015, -0.015, -0.01);
+      scene.add(trailGlow);
+      const sparkGeo = new THREE.SphereGeometry(0.075, 16, 16);
+      const sparkMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
+      const sparkHead = new THREE.Mesh(sparkGeo, sparkMat);
+      scene.add(sparkHead);
 
       const resize = () => {
         const w = Math.max(1, window.innerWidth);
@@ -179,10 +217,11 @@ export function initHandTrackerBackdrop(canvas) {
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
 
-      const curCurls = [...POSES.open.curls];
-      let curSpread = POSES.open.spread;
-      let curWave = 0.04;
-      let smoothX = 2.15, smoothY = -0.34;
+      const curCurls = [...POSES.pinch.curls];
+      let curSpread = POSES.pinch.spread;
+      let curWave = 0.0;
+      let smoothX = -3.8, smoothY = 0.25;
+      let brushVis = 0;
       const clock = new THREE.Clock();
       let raf = 0;
 
@@ -195,57 +234,132 @@ export function initHandTrackerBackdrop(canvas) {
         const isPaper = vibe === "paper";
         renderer.setClearColor(isPaper ? 0xeceae2 : 0x050608, 1);
 
-        const matP = smoothstep(0.08, 1.75, t);
+        const matP = smoothstep(0.08, 1.55, t);
         const isWide = window.innerWidth > 980;
+        const viewHalfH = Math.tan((44 * Math.PI) / 360) * 6.2;
+        const viewHalfW = viewHalfH * camera.aspect;
 
-        if ((!autoThrowDone && t > 1.35) || throwQueue !== null) {
-          const textToPaint = throwQueue !== null ? throwQueue : DEFAULT_HAND_PHRASE;
-          autoThrowDone = true;
-          throwQueue = null;
-          const segs = buildHandwritingSegments(THREE, textToPaint, isWide ? 2.55 : 1.95);
-          paint.trigger(t, segs, {
-            cx: isWide ? 2.02 : 0.0,
-            cy: isWide ? 0.66 : 0.78,
-            cz: 0.85,
-            scale: isWide ? 0.90 : Math.max(0.64, Math.min(0.84, window.innerWidth / 440)),
-            origin: [smoothX - 0.1, smoothY + 0.55, 0.35],
-            duration: 2.6,
-            hold: 9.0,
-            fade: 1.6,
-          });
-          poseName = "open";
+        // Default load: launch the horizontal brush sweep matching the homepage!
+        if ((!autoBrushStarted && t > 1.25) || brushReplayQueued) {
+          autoBrushStarted = true;
+          brushReplayQueued = false;
+          writeStart = null;
+          trailGeo.setDrawRange(0, 0);
+          sparkMat.opacity = 0;
+          maskOverlay.start(t, { duration: 2.85, hold: 0, fade: 1.0 });
         }
 
-        const pState = paint.update(t, vibe);
-        const target = POSES[pState.throwing ? (pState.fling > 0.25 ? "open" : "grasp") : poseName] || POSES.open;
-        for (let i = 0; i < 5; i += 1) curCurls[i] += (target.curls[i] - curCurls[i]) * 0.08;
-        curSpread += (target.spread - curSpread) * 0.08;
-        const targetWave = pState.throwing ? 0.0 : Math.max(target.wave, waveBurst * 0.28);
-        curWave += (targetWave - curWave) * 0.08;
+        // Custom user text: cancel brush mask and activate index-finger writer
+        if (writeQueue !== null) {
+          const textToWrite = writeQueue;
+          writeQueue = null;
+          maskOverlay.clear();
+          activeSegs = buildHandwritingSegments(THREE, textToWrite, isWide ? 2.55 : 1.95);
+          writeDur = Math.max(2.2, Math.min(5.2, activeSegs.length * 0.008));
+          writeStart = t;
+          poseName = "point";
+        }
 
+        const bState = maskOverlay.update(t, vibe);
+
+        // Index-finger writing state (ONLY active after user submits custom text)
+        let writing = false;
+        let trailVis = 0;
+        let tipTarget = null;
+        let penDown = true;
+        if (writeStart !== null && activeSegs.length > 0) {
+          const dt = t - writeStart;
+          const HOLD_END = writeDur + 7.5;
+          const FADE_END = HOLD_END + 1.5;
+          if (dt <= FADE_END) {
+            const frac = Math.max(0, Math.min(1, dt / writeDur));
+            const curCount = Math.max(1, Math.min(activeSegs.length, Math.floor(frac * activeSegs.length)));
+            writing = dt <= writeDur;
+            trailVis = dt <= HOLD_END ? 1.0 : Math.max(0, 1 - (dt - HOLD_END) / 1.5);
+
+            const cx = isWide ? 2.02 : 0.0;
+            const cy = isWide ? 0.62 : 0.72;
+            const cz = 0.85;
+            const sc = isWide ? 0.92 : Math.max(0.64, Math.min(0.84, window.innerWidth / 440));
+            const ta = trailGeo.getAttribute("position");
+            let vPtr = 0;
+            for (let i = 0; i < curCount && vPtr + 1 < MAX_SEGS * 2; i += 1) {
+              const seg = activeSegs[i];
+              if (!seg.pen) continue;
+              ta.setXYZ(vPtr, cx + seg.a.x * sc, cy + seg.a.y * sc, cz);
+              ta.setXYZ(vPtr + 1, cx + seg.b.x * sc, cy + seg.b.y * sc, cz);
+              vPtr += 2;
+            }
+            ta.needsUpdate = true;
+            trailGeo.setDrawRange(0, vPtr);
+            const hd = activeSegs[curCount - 1];
+            penDown = hd.pen;
+            tipTarget = [cx + hd.b.x * sc, cy + hd.b.y * sc, cz + (penDown ? 0 : -0.2)];
+            sparkHead.position.set(tipTarget[0], tipTarget[1], tipTarget[2]);
+            sparkMat.opacity = writing && penDown ? 0.96 : 0.0;
+            sparkMat.color.set(isPaper ? "#c8331b" : "#ffffff");
+          } else {
+            trailGeo.setDrawRange(0, 0);
+            sparkMat.opacity = 0;
+            writeStart = null;
+          }
+        }
+        trailMat.opacity = trailVis * (isPaper ? 0.92 : 0.98);
+        trailMat.color.set(isPaper ? "#c8331b" : "#7ff6ff");
+        trailMatGlow.opacity = trailVis * (isPaper ? 0.25 : 0.52);
+
+        const sweeping = bState.sweeping && writeStart === null;
+        const targetBrushVis = sweeping ? smoothstep(0.0, 0.25, matP) : 0;
+        brushVis += (targetBrushVis - brushVis) * 0.14;
+        brush.setOpacity(brushVis, vibe);
+
+        const targetPose = writing ? POSES.point : sweeping ? POSES.pinch : (POSES[poseName] || POSES.open);
+        for (let i = 0; i < 5; i += 1) curCurls[i] += (targetPose.curls[i] - curCurls[i]) * 0.11;
+        curSpread += (targetPose.spread - curSpread) * 0.11;
+        const targetWave = writing || sweeping ? 0.0 : Math.max(targetPose.wave, waveBurst * 0.28);
+        curWave += (targetWave - curWave) * 0.10;
         const joints = computeHandJoints(curCurls, curSpread, t, curWave);
 
         const baseScale = isWide ? 1.06 : Math.max(0.68, Math.min(0.88, window.innerWidth / 440));
-        // Calm sweeping pullback -> fling -> relaxed hover beside painted phrase (zero jitter!)
-        const throwShiftX = pState.windup * 0.42 - pState.fling * 0.56;
-        const throwShiftY = -pState.windup * 0.34 + pState.fling * 0.38;
-        const throwShiftZ = -pState.windup * 0.45 + pState.fling * 0.55;
-        const targetX = (isWide ? 2.18 : 0.0) + sx * 0.26 + throwShiftX;
-        const targetY = sy * 0.22 - (isWide ? 0.58 : 0.32) + Math.sin(t * 0.6) * 0.06 + throwShiftY;
-        const targetZ = throwShiftZ;
+        let targetX = (isWide ? 2.24 : 0.0) + sx * 0.26;
+        let targetY = sy * 0.22 - (isWide ? 0.42 : 0.18) + Math.sin(t * 0.6) * 0.06;
+        let targetZ = 0.0;
+        let rotX = -sy * 0.20 + 0.08 + scrollF * 0.10;
+        let rotY = -0.24 + sx * 0.45 + Math.sin(t * 0.35) * 0.14 + scrollF * 0.32;
+        let rotZ = Math.sin(t * 2.1) * (0.04 + waveBurst * 0.15);
 
-        smoothX += (targetX - smoothX) * 0.08;
-        smoothY += (targetY - smoothY) * 0.08;
+        if (sweeping) {
+          // Track brush bristle tip horizontally across the ENTIRE viewport!
+          const wx = (bState.brushNormX * 2 - 1) * viewHalfW;
+          const wy = (1 - bState.brushNormY * 2) * viewHalfH;
+          targetX = wx - 0.55;
+          targetY = wy - 1.55;
+          targetZ = 0.35;
+          rotX = -0.14;
+          rotY = 0.12;
+          rotZ = -0.28 + Math.sin(t * 3.0) * 0.03;
+          smoothX += (targetX - smoothX) * 0.28;
+          smoothY += (targetY - smoothY) * 0.28;
+        } else if (writing && tipTarget) {
+          const tip = joints[8];
+          targetX = tipTarget[0] - tip[0] * baseScale;
+          targetY = tipTarget[1] - tip[1] * baseScale;
+          targetZ = tipTarget[2] - tip[2] * baseScale - 0.12;
+          rotX = -0.10;
+          rotY = -0.06;
+          rotZ = 0.0;
+          smoothX += (targetX - smoothX) * 0.30;
+          smoothY += (targetY - smoothY) * 0.30;
+        } else {
+          smoothX += (targetX - smoothX) * 0.06;
+          smoothY += (targetY - smoothY) * 0.06;
+        }
 
         hand.group.position.set(smoothX, smoothY, targetZ);
-        hand.group.rotation.set(
-          -sy * 0.20 + 0.08 + scrollF * 0.12 - pState.windup * 0.24 + pState.fling * 0.30,
-          -0.24 + sx * 0.42 + Math.sin(t * 0.35) * 0.14 + scrollF * 0.35 + pState.windup * 0.28 - pState.fling * 0.22,
-          Math.sin(t * 2.1) * (0.04 + waveBurst * 0.15) - pState.windup * 0.18 + pState.fling * 0.16,
-        );
+        hand.group.rotation.set(rotX, rotY, rotZ);
         hand.group.scale.setScalar(baseScale);
 
-        const ghostSurf = smoothstep(1.75, 2.9, t) * (isPaper ? 0.03 : 0.08);
+        const ghostSurf = smoothstep(1.8, 2.9, t) * (isPaper ? 0.03 : 0.08);
         const faintWire = smoothstep(1.95, 3.2, t) * (isPaper ? 0.06 : 0.048);
         hand.update(joints, t, ghostSurf, faintWire, vibe);
         hand.group.updateMatrixWorld();
@@ -301,7 +415,10 @@ export function initHandTrackerBackdrop(canvas) {
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("scroll", onScroll);
         pGeo.dispose(); pMat.dispose();
-        paint.dispose();
+        trailGeo.dispose(); trailMat.dispose(); trailMatGlow.dispose();
+        sparkGeo.dispose(); sparkMat.dispose();
+        brush.dispose();
+        maskOverlay.dispose();
         hand.dispose();
         renderer.dispose();
       };
@@ -311,13 +428,18 @@ export function initHandTrackerBackdrop(canvas) {
   boot();
 
   return {
-    setPose(name) { if (POSES[name]) { throwQueue = null; poseName = name; } },
-    triggerWave() { throwQueue = null; poseName = "wave"; waveBurst = 1.0; },
+    setPose(name) { if (POSES[name]) { writeStart = null; writeQueue = null; poseName = name; } },
+    triggerWave() { writeStart = null; writeQueue = null; poseName = "wave"; waveBurst = 1.0; },
     writeText(text) {
-      const cleaned = String(text || DEFAULT_HAND_PHRASE).trim() || DEFAULT_HAND_PHRASE;
-      autoThrowDone = true;
-      throwQueue = cleaned;
-      poseName = "open";
+      const cleaned = String(text || "").trim();
+      autoBrushStarted = true;
+      // Clicking Hello / default phrase replays the horizontal brush sweep; custom text uses index writer!
+      if (!cleaned || cleaned.toLowerCase() === "hello" || cleaned.toLowerCase() === DEFAULT_HAND_PHRASE) {
+        brushReplayQueued = true;
+        return;
+      }
+      writeQueue = cleaned;
+      poseName = "point";
     },
     setVibe(v) { vibe = v === "paper" ? "paper" : "space"; },
     setCalm(c) { isCalm = Boolean(c); boot(); },

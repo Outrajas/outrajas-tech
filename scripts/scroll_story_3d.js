@@ -10,8 +10,8 @@
  *                      MANO-style organic hand first; whisper-faint contour lines fade in last!
  */
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
-import { DEFAULT_HAND_PHRASE, buildHandwritingSegments } from "./cursive_font.js";
-import { createPaintThrowSystem } from "./paint_throw.js";
+import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
+import { buildParticleBrush, createPaintMaskOverlay } from "./brush_sweep.js";
 
 export const ACTS = [
   {
@@ -266,13 +266,25 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
       const sculptedHand = buildSculptedHand(THREE, 0.092);
       scene.add(sculptedHand.group);
 
-      // Paint-throw particle text system for Act 04 (calm sweeping throw instead of frantic tracing!)
-      const helloSegs = buildHandwritingSegments(THREE, DEFAULT_HAND_PHRASE, 2.85);
-      const act4Paint = createPaintThrowSystem(THREE, { maxDrops: 1500, maxSegs: 6000, seed: 4042026 });
-      scene.add(act4Paint.group);
-      let act4Thrown = false;
-      let curCurls = [...POSES.wave.curls];
-      let smoothHX = 1.25, smoothHY = -0.35;
+      // Act 04: 3D particle paintbrush + full-width horizontal paint-stick overlay mask!
+      const brush = buildParticleBrush(THREE);
+      brush.group.position.set(0.18, 0.62, 0.28);
+      brush.group.rotation.set(0.28, 0.12, -0.46);
+      brush.group.scale.setScalar(1.22);
+      brush.setOpacity(0, vibe);
+      sculptedHand.group.add(brush.group);
+
+      const maskOverlay = createPaintMaskOverlay({
+        parent: trackEl.querySelector(".story-pin") || trackEl,
+        phrase: DEFAULT_HAND_PHRASE,
+        bandYFrac: 0.30,
+        position: "absolute",
+        zIndex: 3,
+      });
+      let act4Swept = false;
+      let brushVis = 0;
+      let curCurls = [...POSES.pinch.curls];
+      let smoothHX = -3.4, smoothHY = 0.0;
 
       // ---- 11,600 Blazing Barycentric Hand Particles + Cosmic Spiral Vortex ----
       const P_COUNT = 11600;
@@ -511,39 +523,47 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
           }
         }
 
-        // Smooth paint-throw greeting when entering Act 04
+        // Act 04: Hand + 3D brush formulate together and paint horizontally across the ENTIRE screen!
         const isWide = window.innerWidth > 900;
-        if (smoothP >= 0.76 && !act4Thrown) {
-          act4Thrown = true;
-          act4Paint.trigger(t, helloSegs, {
-            cx: isWide ? 1.24 : 0.0,
-            cy: isWide ? 0.84 : 0.92,
-            cz: 0.85,
-            scale: isWide ? 0.94 : Math.max(0.56, Math.min(0.80, window.innerWidth / 440)),
-            origin: [isWide ? 1.25 : 0.0, -0.25, 0.35],
-            duration: 2.5,
-            hold: 10,
-            fade: 1.5,
-            keepVisible: true,
-          });
-        } else if (smoothP < 0.62 && act4Thrown) {
-          act4Thrown = false;
-          act4Paint.clear();
+        const viewHalfH = Math.tan((48 * Math.PI) / 360) * 5.5;
+        const viewHalfW = viewHalfH * camera.aspect;
+        if (smoothP >= 0.74 && !act4Swept) {
+          act4Swept = true;
+          maskOverlay.start(t, { duration: 2.85, hold: 0, fade: 1.0 });
+        } else if (smoothP < 0.62 && act4Swept) {
+          act4Swept = false;
+          maskOverlay.clear();
         }
-        const pState = act4Paint.update(t, vibe);
+        const bState = maskOverlay.update(t, vibe);
+        const sweeping = bState.sweeping && smoothP >= 0.72;
+        brushVis += ((sweeping ? smoothstep(0.70, 0.80, smoothP) : 0) - brushVis) * 0.14;
+        brush.setOpacity(brushVis, vibe);
 
-        const targetPose = pState.throwing ? (pState.fling > 0.25 ? POSES.open : POSES.grasp) : POSES.wave;
-        for (let i = 0; i < 5; i += 1) curCurls[i] += (targetPose.curls[i] - curCurls[i]) * 0.08;
-        const joints = computeHandJoints(curCurls, targetPose.spread, t, pState.throwing ? 0.0 : waveAmp);
+        const targetPose = sweeping ? POSES.pinch : POSES.wave;
+        for (let i = 0; i < 5; i += 1) curCurls[i] += (targetPose.curls[i] - curCurls[i]) * 0.10;
+        const joints = computeHandJoints(curCurls, targetPose.spread, t, sweeping ? 0.0 : waveAmp);
         const hScale = isWide ? 1.22 : Math.max(0.68, Math.min(0.90, window.innerWidth / 440));
-        const hX = (isWide ? 1.28 : 0.0) + pState.windup * 0.38 - pState.fling * 0.52;
-        const hY = (isWide ? -0.34 : 0.02) - pState.windup * 0.28 + pState.fling * 0.34;
-        const hZ = -pState.windup * 0.4 + pState.fling * 0.5;
-        smoothHX += (hX - smoothHX) * 0.08;
-        smoothHY += (hY - smoothHY) * 0.08;
-        const hRotY = -0.22 + mouseX * 0.42 + Math.sin(t * 0.35) * 0.14 + pState.windup * 0.24 - pState.fling * 0.20;
-        const hRotX = -mouseY * 0.20 + 0.08 - pState.windup * 0.22 + pState.fling * 0.28;
-        const hRotZ = smoothstep(0.75, 0.98, smoothP) * Math.sin(t * 2.1) * 0.13 - pState.windup * 0.16 + pState.fling * 0.14;
+        let hX = isWide ? 1.45 : 0.0;
+        let hY = isWide ? -0.36 : 0.02;
+        let hZ = 0.0;
+        let hRotY = -0.22 + mouseX * 0.42 + Math.sin(t * 0.35) * 0.14;
+        let hRotX = -mouseY * 0.20 + 0.08;
+        let hRotZ = smoothstep(0.75, 0.98, smoothP) * Math.sin(t * 2.1) * 0.13;
+        if (sweeping) {
+          const wx = (bState.brushNormX * 2 - 1) * viewHalfW;
+          const wy = (1 - bState.brushNormY * 2) * viewHalfH;
+          hX = wx - 0.58;
+          hY = wy - 1.68;
+          hZ = 0.25;
+          hRotX = -0.14;
+          hRotY = 0.12;
+          hRotZ = -0.26;
+          smoothHX += (hX - smoothHX) * 0.28;
+          smoothHY += (hY - smoothHY) * 0.28;
+        } else {
+          smoothHX += (hX - smoothHX) * 0.07;
+          smoothHY += (hY - smoothHY) * 0.07;
+        }
 
         sculptedHand.group.position.set(smoothHX, smoothHY, hZ);
         sculptedHand.group.rotation.set(hRotX, hRotY, hRotZ);
@@ -618,7 +638,8 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         nGeo.dispose(); haloGeo.dispose(); haloMat.dispose();
         eGeo.dispose(); eMat.dispose();
         pGeo.dispose(); pMat.dispose();
-        act4Paint.dispose();
+        brush.dispose();
+        maskOverlay.dispose();
         sculptedHand.dispose();
         renderer.dispose();
       };
