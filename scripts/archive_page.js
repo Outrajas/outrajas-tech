@@ -41,7 +41,7 @@ document.addEventListener("keydown", (e) => {
 
 const STAGE_GALLERIES = {
   compismart: {
-    label: "02 · COMPISMART: UI DEMO FRAMES",
+    label: "02 · COMPISMART: UI PREVIEW (SAMPLE DATA)",
     note: "4 FRAMES · ZOOM",
     frames: [
       { src: "./assets/archive/compismart.png?v=24",          cap: "Benchmark Matrix & AI RAG Sidebar" },
@@ -184,7 +184,7 @@ function renderArchive() {
                     <span class="mono">${esc(f.cap)}</span>
                   </button>`).join("")}
               </div>
-              <p class="mono muted-txt" style="margin:6px 0 0;font-size:10px;">Frontend UI previews (mocked demo data) · Tap any frame to enlarge</p>
+              <p class="mono muted-txt" style="margin:6px 0 0;font-size:10px;">Frontend UI previews (sample data) · Tap any frame to enlarge</p>
             </div>`
           : "";
 
@@ -287,7 +287,7 @@ async function loadArchive() {
   try {
     loadedProjects = await Promise.all(
       PRIORITY.map(async (item) => {
-        const res = await fetch(`./data/projects/${item.slug}.json?v=24`);
+        const res = await fetch(`./data/projects/${item.slug}.json?v=29`);
         if (!res.ok) throw new Error(`HTTP ${res.status} (${item.slug})`);
         const data = await res.json();
         return { ...data, _badge: item.badge };

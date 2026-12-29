@@ -541,39 +541,42 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         const targetPose = holdingBucket ? POSES.grasp : POSES.wave;
         for (let i = 0; i < 5; i += 1) curCurls[i] += (targetPose.curls[i] - curCurls[i]) * 0.10;
         const joints = computeHandJoints(curCurls, targetPose.spread, t, holdingBucket ? 0.0 : waveAmp);
-        const hScale = isWide ? 1.04 : Math.max(0.60, Math.min(0.80, window.innerWidth / 440));
-        const swingY = -sState.windup * 0.42 + sState.heave * 0.62;
-        const swingZ = -sState.windup * 0.65 + sState.heave * 1.35;
-        const tiltX = -0.18 - sState.windup * 0.42 + sState.heave * 1.35;
+        const hScale = isWide ? 0.96 : Math.max(0.56, Math.min(0.76, window.innerWidth / 460));
+        const swingY = -sState.windup * 0.24 + sState.heave * 0.44;
+        const swingZ = -sState.windup * 0.42 + sState.heave * 0.85;
+        // Start slightly tilted forward (+0.28) so the glowing paint pool inside is clearly visible!
+        const tiltX = 0.28 - sState.windup * 0.36 + sState.heave * 1.18;
 
-        const spreadX = holdingBucket ? (isWide ? 0.64 : 0.46) : (isWide ? 1.85 : 0.92);
-        const targetRY = (holdingBucket ? -0.42 : -0.48) + swingY;
+        // Exact clean cradle spacing so fingertips hug outer bucket wall with zero poke-through
+        const spreadX = holdingBucket ? (isWide ? 1.42 : 0.92) : (isWide ? 1.98 : 1.04);
+        const targetRY = (holdingBucket ? -0.78 : -0.48) + swingY;
         const targetLX = -spreadX;
         const targetRX = spreadX;
-        smoothR.x += (targetRX - smoothR.x) * 0.10;
-        smoothR.y += (targetRY - smoothR.y) * 0.10;
-        smoothL.x += (targetLX - smoothL.x) * 0.10;
-        smoothL.y += (targetRY - smoothL.y) * 0.10;
+        smoothR.x += (targetRX - smoothR.x) * 0.12;
+        smoothR.y += (targetRY - smoothR.y) * 0.12;
+        smoothL.x += (targetLX - smoothL.x) * 0.12;
+        smoothL.y += (targetRY - smoothL.y) * 0.12;
 
         sculptedHand.group.position.set(smoothR.x, smoothR.y, swingZ);
         sculptedHand.group.rotation.set(
-          holdingBucket ? tiltX * 0.55 : -mouseY * 0.20 + 0.08,
-          holdingBucket ? -0.52 : -0.26 + mouseX * 0.35 + Math.sin(t * 0.35) * 0.12,
-          holdingBucket ? 0.18 : Math.sin(t * 2.1) * 0.13,
+          holdingBucket ? 0.16 + tiltX * 0.25 : -mouseY * 0.20 + 0.08,
+          holdingBucket ? -0.34 : -0.26 + mouseX * 0.35 + Math.sin(t * 0.35) * 0.12,
+          holdingBucket ? 0.42 : Math.sin(t * 2.1) * 0.13,
         );
         sculptedHand.group.scale.set(hScale, hScale, hScale);
 
         sculptedHandLeft.group.position.set(smoothL.x, smoothL.y, swingZ);
         sculptedHandLeft.group.rotation.set(
-          holdingBucket ? tiltX * 0.55 : -mouseY * 0.20 + 0.08,
-          holdingBucket ? 0.52 : 0.26 + mouseX * 0.35 - Math.sin(t * 0.35) * 0.12,
-          holdingBucket ? -0.18 : -Math.sin(t * 2.1) * 0.13,
+          holdingBucket ? 0.16 + tiltX * 0.25 : -mouseY * 0.20 + 0.08,
+          holdingBucket ? 0.34 : 0.26 + mouseX * 0.35 - Math.sin(t * 0.35) * 0.12,
+          holdingBucket ? -0.42 : -Math.sin(t * 2.1) * 0.13,
         );
         sculptedHandLeft.group.scale.set(-hScale, hScale, hScale);
 
-        bucket.group.position.set((smoothL.x + smoothR.x) * 0.5, (smoothL.y + smoothR.y) * 0.5 + 0.32, swingZ + 0.08);
-        bucket.group.rotation.set(tiltX, Math.sin(t * 0.6) * 0.08, 0);
-        bucket.group.scale.setScalar(isWide ? 1.05 : 0.72);
+        // Bucket centered cleanly ABOVE/BETWEEN both palms with unobstructed rim & paint pool
+        bucket.group.position.set(0, (smoothL.y + smoothR.y) * 0.5 + 0.72, swingZ + 0.18);
+        bucket.group.rotation.set(tiltX, Math.sin(t * 0.5) * 0.04, 0);
+        bucket.group.scale.setScalar(isWide ? 0.96 : 0.68);
 
         const surfOpacity = smoothstep(0.82, 0.96, smoothP) * (isPaper ? 0.03 : 0.08);
         const wireOpacity = smoothstep(0.84, 0.98, smoothP) * (isPaper ? 0.06 : 0.048);

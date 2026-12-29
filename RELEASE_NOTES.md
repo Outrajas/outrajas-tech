@@ -1,9 +1,13 @@
-# outrajas.tech: Portfolio Release v1.9.1 (2026-12-30)
+# outrajas.tech: Portfolio Release v2.0.0 (2026-12-30)
 
-Standalone static multi-page portfolio hosted on GitHub Pages (`outrajas.tech`).
+Production-audited standalone static multi-page portfolio hosted on GitHub Pages (`outrajas.tech`).
 
-## Highlights in v1.9.1
-- **Hand-First Timing Fix (`scroll_story_3d.js`):** The 3D paint bucket now materializes only AFTER both mirrored MANO hands reach full materialization (`handMatPhase >= 0.80` / throw starts at `handMatPhase >= 0.94`), with a calm `0.55s` bucket-hold beat before swinging back and throwing paint.
-- **Squeegee Wipe Reveal (`bucket_splash.js`):** All excess paint splatters, drips, and satellite beads are cleanly wiped away left-to-right across the glass wall after splashing, leaving **only the written words** on screen.
-- **Handwritten Cursive Font Restored (`bucket_splash.js` + `cursive_font.js`):** The revealed phrase `"hello im ojas welcome to my base of operations!"` now uses the exact dual-glow procedural cursive handwriting strokes from `hand-tracker.html` (rendered in two wide horizontal lines spanning the screen cleanly).
-- Bumped `index.html` script cache-buster to `?v=28`.
+## Highlights in v2.0.0
+- **Fixed Hand-Bucket Spacing & Tilt (`scroll_story_3d.js`):** Widened mirrored palms cleanly outside the bucket rim (`spreadX = 1.18`), elevated the bucket cleanly above the palms (`+0.62`), and tilted the rim slightly forward (`+0.28`) so the glowing paint pool is completely unobstructed with zero hand-bucket overlap during hold and throw.
+- **Full Site-Wide Audit Complete:**
+  - `0` broken local asset/href links across all HTML pages.
+  - `0` em dashes across the entire repository.
+  - Added `.nojekyll` for clean static GitHub Pages builds.
+  - Updated Konnekt phase label from `Beta` to `Active · Working local system` (`manifest.json`, `konnekt.json`).
+  - Tightened CompiSMART UI preview wording to `sample data` (`archive_page.js`).
+  - Ready for custom domain DNS cutover (`outrajas.tech`).

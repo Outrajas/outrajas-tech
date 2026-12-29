@@ -135,7 +135,7 @@
   ],
   "progress": {
     "percent": 83,
-    "phase": "Beta · Working local system",
+    "phase": "Active · Working local system",
     "next": "Unify source-reliability scorecards and run clean post-Order-6 full-board E2E replay.",
     "blockers": [
       "Groq free-tier TPM bursts still throttle peak multi-hop research waves (45s cooldown active).",
