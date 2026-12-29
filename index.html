@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-vibe="space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ojas Apratim | outrajas.tech (v1.0)</title>
+  <meta name="description" content="Ojas Apratim, B.Tech Mathematics and Computing (Batch 2023-2027), Manipal Institute of Technology. Machine learning, computer vision, and local-first software systems." />
+  <meta property="og:title" content="Ojas Apratim | outrajas.tech" />
+  <meta property="og:description" content="B.Tech Mathematics and Computing, MIT Manipal (2023-2027). Applied ML, computer vision, and measurable software systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://outrajas.tech/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#040406" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=17" />
+</head>
+<body class="has-cinema-stage">
+  <a class="skip-link" href="#premier">Skip to projects</a>
+
+  <header class="site-header header-cinema" id="siteHeader">
+    <a class="brand" href="./index.html" aria-label="outrajas.tech home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>outrajas.tech</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="is-current" href="./index.html">Home</a>
+      <a href="./konnekt.html">Konnekt</a>
+      <a href="./hand-tracker.html">Hand Tracker</a>
+      <a href="./archive.html">Built to Learn</a>
+      <a href="./explorations.html">Explorations</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn" id="vibeToggle" type="button"><span class="tool-dot" aria-hidden="true"></span><span id="vibeLabel">Space</span></button>
+      <button class="tool-btn" id="perfToggle" type="button"><span id="perfLabel">Full</span></button>
+      <a class="nav-resume" href="./resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    </div>
+    <i class="scroll-progress" id="scrollProg" aria-hidden="true"></i>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" hidden>
+    <a href="./index.html">Home</a>
+    <a href="./konnekt.html">Konnekt Pipeline</a>
+    <a href="./hand-tracker.html">Hand Tracker</a>
+    <a href="./archive.html">Built to Learn</a>
+    <a href="./explorations.html">Explorations</a>
+    <a href="#contact">Contact</a>
+    <a href="./resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+  </nav>
+
+  <main id="main">
+    <section class="scroll-story" id="scrollStory" aria-label="Ojas Apratim portfolio overview">
+      <div class="story-pin">
+        <canvas id="storyCanvas" class="story-canvas" aria-hidden="true"></canvas>
+        <canvas id="storyHudCanvas" class="story-hud-canvas" aria-hidden="true"></canvas>
+        <div class="story-vignette" aria-hidden="true"></div>
+
+        <div class="story-hud">
+          <div class="story-top-meta">
+            <span class="phonetic-inline"><strong>o·jas</strong> <em>/ˈoː.dʒəs/</em></span>
+            <span class="mono coords">MIT Manipal · B.Tech M&amp;C · Batch 2023-2027 · v1.0</span>
+          </div>
+
+          <div class="story-bottom-row">
+            <div class="story-copy-bare">
+              <p class="mono kicker" id="actKicker">OJAS APRATIM · MIT MANIPAL · GRADUATING MAY 2027</p>
+              <h1 class="story-title-lg" id="actTitle">Mathematics, ML &amp; Software Systems.</h1>
+              <p class="story-body-bare" id="actBody">B.Tech in Mathematics and Computing (CS Specialization) at Manipal Institute of Technology. Building instrumented AI pipelines, real-time 3D hand tracking, and verifiable systems from first principles.</p>
+              <div class="story-actions-bare">
+                <a class="text-link" id="actCta" href="./konnekt.html">Explore Konnekt →</a>
+                <a class="mono muted-txt text-link-subtle" href="./explorations.html">Study Plan ↗</a>
+                <a class="mono muted-txt text-link-subtle" href="./resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+              </div>
+            </div>
+
+            <div class="story-steps" role="tablist" aria-label="Engineering story chapters">
+              <button class="story-step-btn is-active" type="button" data-act="0">01 Ojas</button>
+              <button class="story-step-btn" type="button" data-act="1">02 Identity</button>
+              <button class="story-step-btn" type="button" data-act="2">03 Spatial</button>
+              <button class="story-step-btn" type="button" data-act="3">04 GSFT</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE & EDUCATION LEDGER -->
+    <section class="plain cinema-band intro-ledger-sec" id="intro" aria-labelledby="introTitle">
+      <div class="section-head">
+        <p class="mono kicker">Profile &amp; Academic Standing</p>
+        <h2 class="section-h2" id="introTitle">Ojas Apratim, in brief.</h2>
+      </div>
+      <dl class="intro-ledger">
+        <div class="il-row" data-slot="intro-01">
+          <dt class="mono accent-txt">Institution</dt>
+          <dd><strong>Manipal Institute of Technology (MIT), Manipal</strong> (MAHE). B.Tech in Mathematics and Computing (Computer Science Specialization), Batch of 2023-2027, graduating <strong>May 2027</strong>.</dd>
+        </div>
+        <div class="il-row" data-slot="intro-02">
+          <dt class="mono accent-txt">Technical Focus</dt>
+          <dd>Applied ML and LLM pipelines, computer vision, geometric hand modelling, OSINT-assisted entity enrichment, and measurable CPU-first software systems.</dd>
+        </div>
+        <div class="il-row" data-slot="intro-03">
+          <dt class="mono accent-txt">Engineering Method</dt>
+          <dd>Instrument first, verify against controlled baselines, document failed experiments openly, and separate production-ready components from active research gates.</dd>
+        </div>
+        <div class="il-row" data-slot="intro-04">
+          <dt class="mono accent-txt">Availability</dt>
+          <dd>Seeking AI/ML, LLM Systems, or Computer Vision internships starting January 2027 (remote or on-site, 4+ months). Preferred contact: <a class="text-link-subtle" href="mailto:ojasapratim@gmail.com">ojasapratim@gmail.com</a>.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- MIT MANIPAL MATHEMATICS & COMPUTING COURSEWORK -->
+    <section class="plain cinema-band coursework-sec" id="coursework" aria-labelledby="cwTitle">
+      <div class="section-head">
+        <p class="mono kicker">MIT Manipal · B.Tech Mathematics &amp; Computing (2023-2027)</p>
+        <h2 class="section-h2" id="cwTitle">Core Coursework &amp; Mathematical Foundations.</h2>
+      </div>
+      <p class="cw-lead">Structured around the intersection of pure/applied mathematics, probability, and core computer science. Summarized by concept and applied aspect rather than linking a raw syllabus PDF.</p>
+      <div class="cw-grid">
+        <article class="cw-item">
+          <span class="mono accent-txt">Sem III · Math + Systems</span>
+          <h3>Computational Linear Algebra</h3>
+          <p>Vector spaces, matrix factorizations (QR, SVD, eigendecomposition), conditioning, and numerical stability. Directly underpins 3D rotation kinematics in GSFT and subspace geometry in ML.</p>
+        </article>
+        <article class="cw-item">
+          <span class="mono accent-txt">Sem III · Theory</span>
+          <h3>Probability &amp; Stochastic Processes</h3>
+          <p>Distributions, expectation, convergence, Markov chains, and estimation fundamentals. Forms the basis for confidence scoring, noise averaging in astrophotography stacking, and ML evaluation.</p>
+        </article>
+        <article class="cw-item">
+          <span class="mono accent-txt">Sem III · CS Core</span>
+          <h3>Data Structures &amp; Advanced Programming</h3>
+          <p>Trees, graphs, hashing, asymptotic complexity, and modular implementation with accompanying labs. Applied directly in Konnekt's traversal graphs and caching layers.</p>
+        </article>
+        <article class="cw-item">
+          <span class="mono accent-txt">Sem III · Foundations</span>
+          <h3>Discrete Math &amp; Elementary Number Theory</h3>
+          <p>Combinatorics, graph theory, modular arithmetic, proofs, and induction. Builds formal reasoning for algorithmic correctness and state-space constraints.</p>
+        </article>
+        <article class="cw-item">
+          <span class="mono accent-txt">Sem IV · Analysis</span>
+          <h3>Real Analysis, Vector Analysis &amp; Complex Variables</h3>
+          <p>Limits, continuity, metric convergence, multivariable calculus, gradients, and complex methods. Grounds continuous optimization and differentiable skinning/kinematic losses.</p>
+        </article>
+        <article class="cw-item">
+          <span class="mono accent-txt">Sem IV · Algebra &amp; Logic</span>
+          <h3>Algebraic Structures, Logic &amp; Computability</h3>
+          <p>Groups, rings, formal logic, automata, and computability limits. Clarifies transformation groups such as SO(3) and decidability boundaries in rule-based pipelines.</p>
+        </article>
+        <article class="cw-item">
+          <span class="mono accent-txt">Sem IV · Systems</span>
+          <h3>Database Systems &amp; Operating Systems</h3>
+          <p>Relational normalization, SQL, indexing, transactions, processes, scheduling, memory, and concurrency (with labs). Applied in SQLite audit ledgers and Oracle-backed ERP design.</p>
+        </article>
+        <article class="cw-item">
+          <span class="mono accent-txt">Year III-IV · Applied</span>
+          <h3>Algorithms, ML, AI &amp; Numerical Methods</h3>
+          <p>Design and analysis of algorithms, machine learning, artificial intelligence, multivariate and time-series analysis, software engineering, and program/open electives.</p>
+        </article>
+      </div>
+      <p class="interests-note mono muted-txt">Source: MIT Manipal B.Tech Mathematics &amp; Computing curriculum outline (common Year I foundation + specialized Year II-IV core, labs, electives, and final-year project).</p>
+    </section>
+
+    <!-- PREMIER SYSTEMS -->
+    <section class="plain cinema-band" id="premier" aria-labelledby="premierTitle">
+      <div class="section-head">
+        <p class="mono kicker">Premier Systems</p>
+        <h2 class="section-h2" id="premierTitle">Two flagship builds with real logs and audit trails.</h2>
+      </div>
+
+      <div class="boundless-premier">
+        <a class="bp-item" href="./konnekt.html">
+          <div class="pc-top mono">
+            <span class="accent-txt">01 · KONNEKT</span>
+            <span id="konnektMeta">83% · 25 dates · 10 tests</span>
+          </div>
+          <h3>Konnekt Pipeline</h3>
+          <p>Local-first discovery, OSINT-assisted entity enrichment, cloud/local LLM processing, and mandatory human review. Audited from 47 to 83/100 across 22,524 run_log rows.</p>
+          <span class="pc-cta mono">Open Konnekt →</span>
+        </a>
+
+        <a class="bp-item" href="./hand-tracker.html">
+          <div class="pc-top mono">
+            <span class="accent-txt">02 · GSFT</span>
+            <span id="gsftMeta">58% · 20 dates · 23 tests</span>
+          </div>
+          <h3>GSFT Hand Tracker</h3>
+          <p>Real-time 21-DOF MANO hand tracking with direct CPU surface skinning (~0.6-1 ms), controlled replay benchmarks, and real K-G-R simulator demonstrations.</p>
+          <span class="pc-cta mono">Open Hand Tracker →</span>
+        </a>
+      </div>
+
+      <a class="boundless-archive-link" href="./archive.html">
+        <div>
+          <p class="mono kicker" style="margin-bottom:4px;">Built to Learn</p>
+          <strong>Active Recon (63 .py files), CompiSMART (first RAG) and University ERP (24,410 LOC)</strong>
+        </div>
+        <span class="mono archive-cta">Open Archive →</span>
+      </a>
+    </section>
+
+    <!-- INTELLECTUAL INTERESTS -->
+    <section class="plain cinema-band interests-sec" id="interests" aria-labelledby="interestsTitle">
+      <div class="section-head interests-head">
+        <div>
+          <p class="mono kicker">Domains &amp; Research Directions</p>
+          <h2 class="section-h2" id="interestsTitle">Core focus and adjacent disciplines.</h2>
+        </div>
+        <a class="mono text-link-subtle" href="./explorations.html">Open Study Plan &amp; Reading Notes →</a>
+      </div>
+      <div class="interests-grid">
+        <article class="interest-room">
+          <span class="mono accent-txt">01 · Foundations</span>
+          <h3>Mathematics &amp; theoretical structure</h3>
+          <p>Linear algebra, SVD, optimization, probability, numerical methods, and geometry underpinning modern computation.</p>
+        </article>
+        <article class="interest-room">
+          <span class="mono accent-txt">02 · Professional Focus</span>
+          <h3>Machine learning &amp; computer vision</h3>
+          <p>Representation learning, geometric hand modelling, dataset audits, and controlled error analysis under real-world drift.</p>
+        </article>
+        <article class="interest-room">
+          <span class="mono accent-txt">03 · Inquiry</span>
+          <h3>Philosophy &amp; epistemology</h3>
+          <p>Scientific realism, uncertainty, falsifiability, and what counts as valid evidence when evaluating models.</p>
+        </article>
+        <article class="interest-room">
+          <span class="mono accent-txt">04 · Natural Sciences</span>
+          <h3>Astronomy &amp; computational imaging</h3>
+          <p>Deep-sky image stacking (Sequator), noise averaging, signal-to-noise ratio, and inferring structure from faint observations.</p>
+        </article>
+        <article class="interest-room">
+          <span class="mono accent-txt">05 · Professional Focus</span>
+          <h3>Software engineering &amp; systems</h3>
+          <p>Backend APIs, SQLite/Oracle schemas, caching, OSINT enrichment pipelines, telemetry, and Colab/Kaggle batch compute.</p>
+        </article>
+        <article class="interest-room">
+          <span class="mono accent-txt">06 · Extracurricular</span>
+          <h3>Theatre &amp; collaborative production</h3>
+          <p>Stage performance and management committee work with Ada Dramatics Club at MIT Manipal.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section class="plain cinema-band" id="about" aria-labelledby="aboutTitle">
+      <div class="section-head">
+        <p class="mono kicker">Background</p>
+        <h2 class="section-h2" id="aboutTitle">Experience, Activities &amp; Stack.</h2>
+      </div>
+      <div class="exp-spread">
+        <div class="exp-col">
+          <h3 class="col-label mono">Experience &amp; Campus Roles</h3>
+          <article class="exp-entry">
+            <header class="exp-head">
+              <div><h4>Madtales.ai</h4><p class="exp-role">AI/ML Intern · Remote</p></div>
+              <time class="mono accent-txt">Jun - Jul 2025</time>
+            </header>
+            <ul class="exp-list">
+              <li>CNN + BERT PDF line-classification in Flutter (~600K-line dataset).</li>
+              <li>On-device <strong>TFLite 91% accuracy</strong> + DistilBERT APIs; cron cut manual effort <strong>70%</strong>.</li>
+              <li class="muted-txt">Proprietary implementation details omitted under NDA.</li>
+            </ul>
+          </article>
+          <article class="exp-entry">
+            <header class="exp-head">
+              <div><h4>Astronomy Club, Manipal</h4><p class="exp-role">Astrophotography &amp; Workshops</p></div>
+              <time class="mono accent-txt">MIT Manipal</time>
+            </header>
+            <ul class="exp-list">
+              <li>Technical guidance on deep-sky image stacking (Sequator) and telescope/camera workshops.</li>
+            </ul>
+          </article>
+          <article class="exp-entry">
+            <header class="exp-head">
+              <div><h4>Ada Dramatics Club</h4><p class="exp-role">Theatre &amp; Management Committee</p></div>
+              <time class="mono accent-txt">MIT Manipal</time>
+            </header>
+            <ul class="exp-list">
+              <li>Stage theatre and production management committee responsibilities.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="exp-col exp-col-side">
+          <div>
+            <h3 class="col-label mono">Education</h3>
+            <div class="exp-entry">
+              <header class="exp-head">
+                <div><h4>Manipal Institute of Technology</h4><p class="exp-role">B.Tech Mathematics &amp; Computing (CS Spec.)</p></div>
+                <time class="mono accent-txt">2023 - May 2027</time>
+              </header>
+            </div>
+          </div>
+          <div>
+            <h3 class="col-label mono">Technical Stack</h3>
+            <dl class="stack-dl">
+              <div><dt>Languages</dt><dd>Python, C++, Java, TypeScript/JS, SQL, R</dd></div>
+              <div><dt>ML / CV</dt><dd>PyTorch, TFLite, MANO, OpenCV, LangGraph, Qdrant</dd></div>
+              <div><dt>Systems</dt><dd>FastAPI, Spring Boot, SQLite, Oracle SQL, Playwright, pytest</dd></div>
+              <div><dt>Cloud / Compute</dt><dd>Kaggle (2x T4, 30h/wk), Google Colab (T4), Groq API, Ollama</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONEST STATUS: MISSING, PLACEHOLDER & BETA ARTIFACTS -->
+    <section class="plain cinema-band status-audit-sec" id="beta-notes" aria-labelledby="betaTitle">
+      <div class="section-head">
+        <p class="mono kicker">Transparency Ledger · Portfolio v1.0</p>
+        <h2 class="section-h2" id="betaTitle">Placeholders, Missing Items &amp; Beta Gates.</h2>
+      </div>
+      <div class="beta-table-wrap">
+        <table class="test-table beta-table">
+          <thead>
+            <tr><th>Area / Artifact</th><th>Status</th><th>Detail</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>&ldquo;Why I Built This&rdquo; slots (5 projects)</strong></td>
+              <td><span class="res-badge res-partial mono">placeholder</span></td>
+              <td>Editable personal-motivation blocks (<code>data-slot="why-*"</code>) across all 5 projects awaiting final written copy.</td>
+            </tr>
+            <tr>
+              <td><strong>GSFT live 3D webcam pose</strong></td>
+              <td><span class="res-badge res-fail mono">beta gate</span></td>
+              <td>Non-wrist live residual ~128.97 px; V7.8, V7.9, V7.11, and 2D corrector are experimental/no-go; subjects 08-09 remain sealed.</td>
+            </tr>
+            <tr>
+              <td><strong>Konnekt raw outreach CSVs &amp; PII</strong></td>
+              <td><span class="res-badge res-pass mono">excluded</span></td>
+              <td>Private recipient lists and emails are intentionally omitted; only sanitized logs and aggregate counts are published.</td>
+            </tr>
+            <tr>
+              <td><strong>Active Recon / Jyada Aalas</strong></td>
+              <td><span class="res-badge res-partial mono">incomplete</span></td>
+              <td>Empty repository README and placeholder evaluator scoring functions; no held-out quality benchmark published.</td>
+            </tr>
+            <tr>
+              <td><strong>CompiSMART RAG benchmarks</strong></td>
+              <td><span class="res-badge res-partial mono">missing</span></td>
+              <td>Source repo not cloned locally (shallow GitHub snapshot); verified latency/cost log absent; 2.8 GB Docker image unoptimized.</td>
+            </tr>
+            <tr>
+              <td><strong>University ERP load / security audit</strong></td>
+              <td><span class="res-badge res-partial mono">missing</span></td>
+              <td>Full source monorepo verified (24,410 LOC); no automated load test, penetration test, or uptime SLA claimed.</td>
+            </tr>
+            <tr>
+              <td><strong>AI Mastery Plan progress checks</strong></td>
+              <td><span class="res-badge res-partial mono">in progress</span></td>
+              <td>11-stage cockpit assembled with 35 local PDFs (4,575 pages); stage gate checkboxes actively pending completion.</td>
+            </tr>
+            <tr>
+              <td><strong>Madtales.ai internship code</strong></td>
+              <td><span class="res-badge res-pass mono">nda</span></td>
+              <td>Proprietary source code and internal implementation details omitted under NDA.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONTACT (clean balanced two-email hairline ledger) -->
+    <section class="plain contact-sec cinema-band" id="contact" aria-labelledby="contactTitle">
+      <div class="section-head">
+        <p class="mono kicker">Contact · Open for Jan 2027 Internships</p>
+        <h2 class="section-h2" id="contactTitle">Direct Contact.</h2>
+      </div>
+      <div class="contact-ledger">
+        <div class="cl-row">
+          <span class="mono accent-txt">Personal Email</span>
+          <a class="cl-val" href="mailto:ojasapratim@gmail.com">ojasapratim@gmail.com</a>
+          <button class="btn copy-btn cl-copy" type="button" data-copy="ojasapratim@gmail.com">
+            <span class="copy-state">Copy</span>
+          </button>
+        </div>
+        <div class="cl-row">
+          <span class="mono accent-txt">Domain Email</span>
+          <a class="cl-val" href="mailto:ojas@outrajas.tech">ojas@outrajas.tech</a>
+          <button class="btn copy-btn cl-copy" type="button" data-copy="ojas@outrajas.tech">
+            <span class="copy-state">Copy</span>
+          </button>
+        </div>
+        <div class="cl-row">
+          <span class="mono accent-txt">Phone</span>
+          <a class="cl-val mono" href="tel:+916266324349">+91 6266324349</a>
+          <a class="btn btn-accent cl-copy" href="./resume.pdf" target="_blank" rel="noopener"><span>Resume PDF ↗</span></a>
+        </div>
+      </div>
+      <span class="sr-only" id="copyStatus" aria-live="polite"></span>
+      <ul class="contact-links mono">
+        <li><a href="https://github.com/Outrajas" target="_blank" rel="noopener">GitHub / Outrajas ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/ojas-apratim-653785318" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer mono">
+    <span>© <span id="year">2026</span> Ojas Apratim · outrajas.tech · Release v1.0</span>
+    <span>MIT Manipal (2023-2027) · Zero trackers</span>
+  </footer>
+
+  <script type="module" src="./scripts/home.js?v=15"></script>
+</body>
+</html>

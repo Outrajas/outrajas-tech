@@ -1,0 +1,381 @@
+{
+  "slug": "jyada",
+  "order": 4,
+  "tier": "learning",
+  "title": "Jyada Aalas / Active Recon",
+  "short": "Active Recon",
+  "alias": "Document structure compiler",
+  "kicker": "DOCUMENT INTELLIGENCE / LEARNING PROTOTYPE",
+  "summary": "Two-track research codebase exploring PDF ingestion + style-continuation rewriting and a staged semantic compiler (layout blocks → structure graph → memory → reasoning → reconstruction).",
+  "caveat": "Prototype with empty README and placeholder evaluator functions. No validated quality benchmark is published.",
+  "repo": "https://github.com/Outrajas/jyada_aalas",
+  "stack": [
+    "Python",
+    "PyMuPDF",
+    "pdfplumber",
+    "GPT-2",
+    "Phi-2",
+    "Structure Graphs"
+  ],
+  "metrics": [
+    {
+      "value": "63",
+      "label": "Python source files",
+      "note": "local repo"
+    },
+    {
+      "value": "2,954",
+      "label": "Python LOC",
+      "note": "excl. JSON data"
+    },
+    {
+      "value": "10",
+      "label": "Git commits",
+      "note": "Jun-Oct 2026"
+    },
+    {
+      "value": "Stub",
+      "label": "Eval gate",
+      "note": "placeholder scores"
+    }
+  ],
+  "architecture": [
+    {
+      "step": "01 Ingest",
+      "detail": "PDF / text input"
+    },
+    {
+      "step": "02 Segment",
+      "detail": "Layout + document roles"
+    },
+    {
+      "step": "03 Graph",
+      "detail": "Structure graph + local trees"
+    },
+    {
+      "step": "04 Extract",
+      "detail": "Facts, relations & methods"
+    },
+    {
+      "step": "05 Reason",
+      "detail": "Coverage + consolidation"
+    },
+    {
+      "step": "06 Output",
+      "detail": "Reconstruction or rewrite"
+    }
+  ],
+  "learned": [
+    "Decomposing unstructured PDF parsing into inspectable stages makes layout and extraction failures visible immediately.",
+    "Why evaluator scaffolds must use real held-out labels rather than placeholder scoring functions."
+  ],
+  "progress": {
+    "percent": 35,
+    "phase": "Learning · Prototype",
+    "next": "Archived as a learning codebase; would need real PDF labels before any benchmark claim.",
+    "blockers": [
+      "No real quality evaluation dataset or test log yet.",
+      "Empty README in repository."
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-10-20",
+      "kind": "git-day",
+      "summary": "Repository cleanup",
+      "steps": [
+        "Reorganized source tree and removed tracked caches/weights."
+      ],
+      "artifacts": [
+        "git:jyada_aalas"
+      ],
+      "status": "Cleaned"
+    },
+    {
+      "date": "2026-06-18",
+      "kind": "git-day",
+      "summary": "Model & pipeline refinements (Jun 15–18)",
+      "steps": [
+        "Iterated semantic_compiler and style-continuation modules."
+      ],
+      "artifacts": [
+        "src/semantic_compiler/main.py"
+      ],
+      "status": "Iterated"
+    },
+    {
+      "date": "2026-06-10",
+      "kind": "milestone",
+      "summary": "Repository started — switched from denoising to style continuation",
+      "steps": [
+        "Established pdf_ingestor.py, corpus cleaning, and incremental dataset direction."
+      ],
+      "artifacts": [
+        "pdf_ingestor.py"
+      ],
+      "status": "Started"
+    }
+  ],
+  "tests": [
+    {
+      "date": "2026-10-20",
+      "name": "Evaluator benchmark status",
+      "result": "partial",
+      "notes": "src/evaluator.py contains placeholder functions — excluded from published metrics pending real evaluation.",
+      "artifact": "src/evaluator.py"
+    }
+  ],
+  "sources": [
+    {
+      "label": "GitHub repository (Outrajas/jyada_aalas)",
+      "url": "https://github.com/Outrajas/jyada_aalas"
+    }
+  ],
+  "worklog": [
+    {
+      "date": "2026-10-20",
+      "type": "test",
+      "title": "Evaluator benchmark status",
+      "detail": "src/evaluator.py contains placeholder functions — excluded from published metrics pending real evaluation.",
+      "badge": "partial"
+    },
+    {
+      "date": "2026-10-20",
+      "type": "experiment",
+      "title": "Repository cleanup",
+      "detail": "Reorganized source tree and removed tracked caches/weights.",
+      "badge": "git-day"
+    },
+    {
+      "date": "2026-06-18",
+      "type": "experiment",
+      "title": "Model & pipeline refinements (Jun 15–18)",
+      "detail": "Iterated semantic_compiler and style-continuation modules.",
+      "badge": "git-day"
+    },
+    {
+      "date": "2026-06-10",
+      "type": "experiment",
+      "title": "Repository started — switched from denoising to style continuation",
+      "detail": "Established pdf_ingestor.py, corpus cleaning, and incremental dataset direction.",
+      "badge": "milestone"
+    }
+  ],
+  "steps": [
+    {
+      "id": "arch-0-01-ingest",
+      "parent": null,
+      "date": "2026-06-10",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "01 Ingest",
+      "summary": "PDF / text input",
+      "details": "Core architecture stage `01 Ingest` in Jyada Aalas / Active Recon: PDF / text input.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-1-02-segment",
+      "parent": "arch-0-01-ingest",
+      "date": "2026-06-10",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "02 Segment",
+      "summary": "Layout + document roles",
+      "details": "Core architecture stage `02 Segment` in Jyada Aalas / Active Recon: Layout + document roles.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-2-03-graph",
+      "parent": "arch-1-02-segment",
+      "date": "2026-06-10",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "03 Graph",
+      "summary": "Structure graph + local trees",
+      "details": "Core architecture stage `03 Graph` in Jyada Aalas / Active Recon: Structure graph + local trees.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-3-04-extract",
+      "parent": "arch-2-03-graph",
+      "date": "2026-06-10",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "04 Extract",
+      "summary": "Facts, relations & methods",
+      "details": "Core architecture stage `04 Extract` in Jyada Aalas / Active Recon: Facts, relations & methods.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-4-05-reason",
+      "parent": "arch-3-04-extract",
+      "date": "2026-06-10",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "05 Reason",
+      "summary": "Coverage + consolidation",
+      "details": "Core architecture stage `05 Reason` in Jyada Aalas / Active Recon: Coverage + consolidation.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-5-06-output",
+      "parent": "arch-4-05-reason",
+      "date": "2026-06-10",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "06 Output",
+      "summary": "Reconstruction or rewrite",
+      "details": "Core architecture stage `06 Output` in Jyada Aalas / Active Recon: Reconstruction or rewrite.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "ms-2-2026-06-10",
+      "parent": "ms-1-2026-06-18",
+      "date": "2026-06-10",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Repository started — switched from denoising to style continuation",
+      "summary": "Repository started — switched from denoising to style continuation",
+      "details": "Established pdf_ingestor.py, corpus cleaning, and incremental dataset direction.",
+      "outcome": "Started",
+      "artifact": "pdf_ingestor.py",
+      "files": [
+        "pdf_ingestor.py"
+      ],
+      "stat": "milestone"
+    },
+    {
+      "id": "ms-1-2026-06-18",
+      "parent": "ms-0-2026-10-20",
+      "date": "2026-06-18",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Model & pipeline refinements (Jun 15–18)",
+      "summary": "Model & pipeline refinements (Jun 15–18)",
+      "details": "Iterated semantic_compiler and style-continuation modules.",
+      "outcome": "Iterated",
+      "artifact": "src/semantic_compiler/main.py",
+      "files": [
+        "src/semantic_compiler/main.py"
+      ],
+      "stat": "git-day"
+    },
+    {
+      "id": "learn-0",
+      "parent": "arch-0-01-ingest",
+      "date": "2026-10-20",
+      "kind": "insight",
+      "tier": 1,
+      "status": "pivot",
+      "topic": "Decomposing unstructured PDF parsing into in…",
+      "summary": "Decomposing unstructured PDF parsing into inspectable stages makes layout and extraction failures visible immediately.",
+      "details": "Key engineering takeaway from Jyada Aalas / Active Recon: Decomposing unstructured PDF parsing into inspectable stages makes layout and extraction failures visible immediately.",
+      "outcome": "Carried into later flagship builds",
+      "artifact": "Jyada Aalas / Active Recon",
+      "files": [],
+      "stat": "lesson"
+    },
+    {
+      "id": "learn-1",
+      "parent": "arch-1-02-segment",
+      "date": "2026-10-20",
+      "kind": "insight",
+      "tier": 1,
+      "status": "pivot",
+      "topic": "Why evaluator scaffolds must use real held-o…",
+      "summary": "Why evaluator scaffolds must use real held-out labels rather than placeholder scoring functions.",
+      "details": "Key engineering takeaway from Jyada Aalas / Active Recon: Why evaluator scaffolds must use real held-out labels rather than placeholder scoring functions.",
+      "outcome": "Carried into later flagship builds",
+      "artifact": "Jyada Aalas / Active Recon",
+      "files": [],
+      "stat": "lesson"
+    },
+    {
+      "id": "ms-0-2026-10-20",
+      "parent": "arch-5-06-output",
+      "date": "2026-10-20",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Repository cleanup",
+      "summary": "Repository cleanup",
+      "details": "Reorganized source tree and removed tracked caches/weights.",
+      "outcome": "Cleaned",
+      "artifact": "git:jyada_aalas",
+      "files": [
+        "git:jyada_aalas"
+      ],
+      "stat": "git-day"
+    },
+    {
+      "id": "test-0",
+      "parent": "ms-2-2026-06-10",
+      "date": "2026-10-20",
+      "kind": "test",
+      "tier": 2,
+      "status": "pivot",
+      "topic": "Evaluator benchmark status",
+      "summary": "Evaluator benchmark status",
+      "details": "src/evaluator.py contains placeholder functions — excluded from published metrics pending real evaluation.",
+      "outcome": "Result: partial",
+      "artifact": "src/evaluator.py",
+      "files": [
+        "src/evaluator.py"
+      ],
+      "stat": "partial"
+    }
+  ],
+  "why": {
+    "filled": false,
+    "placeholder": "Space reserved for why I built Active Recon / Jyada Aalas — what annoyed me about messy PDFs and why I tried modelling them like a compiler. I'll fill this in shortly."
+  },
+  "essential": {
+    "headline": "Treating messy PDFs like source code: break layout into explicit blocks, build a structure tree, then reason over it.",
+    "question": "What happens when you stop feeding raw broken PDF text straight into an LLM and instead parse it through compiler-style intermediate stages?",
+    "plainSummary": "Raw PDF text dumps often mash headers, tables, footnotes, and columns together. Active Recon breaks document understanding into clean, inspectable steps — layout blocks, document roles, structure graph, fact extraction, and reconstruction — so when something breaks, you can see exactly which stage dropped the ball.",
+    "points": [
+      {
+        "label": "Why It Matters",
+        "text": "Compiler-style pipelines make silent failures visible. Instead of blaming a language model for hallucinating, you can inspect the exact parsed section tree it received."
+      },
+      {
+        "label": "Honest Status",
+        "text": "This was an exploratory learning codebase (10 commits). Its evaluator still uses placeholder scoring functions and its README is empty, so no quality numbers are claimed."
+      }
+    ],
+    "analogy": "Like translating a messy scanned textbook by first outlining chapters, margins, and diagrams before trying to summarize a paragraph."
+  },
+  "demo": {
+    "kind": "walkthrough",
+    "durationSec": 24,
+    "label": "24s Interactive Architecture Walkthrough",
+    "caption": "Step-by-step interactive walkthrough of Active Recon's real compiler-style PDF stages (no fake benchmark numbers or fabricated screenshots)."
+  },
+  "snapshot": "./assets/archive/active_recon.png"
+}

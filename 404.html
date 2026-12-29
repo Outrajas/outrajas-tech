@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-vibe="space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — outrajas.tech</title>
+  <meta name="theme-color" content="#0c0d0f" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body style="display:grid;place-items:center;min-height:100svh;padding:24px;">
+  <canvas id="fluidCanvas" class="fluid-bg" aria-hidden="true"></canvas>
+  <div class="draft-grid" aria-hidden="true"></div>
+  <main class="surface-veil pad-box" style="max-width:46ch;position:relative;z-index:1;">
+    <p class="mono kicker">HTTP 404 · Not Found</p>
+    <h1 style="font-family:var(--font-display);font-size:clamp(2.4rem,5vw,3.6rem);font-weight:500;line-height:1;margin:0 0 14px;">Nothing at this <em>route.</em></h1>
+    <p class="muted-copy" style="margin:0 0 26px;">Head back to the outrajas.tech home page.</p>
+    <a class="btn btn-accent" href="./index.html">
+      <span>Back Home</span>
+      <span aria-hidden="true">←</span>
+    </a>
+  </main>
+  <script type="module">
+    import { initSiteShell } from "./scripts/site.js";
+    initSiteShell();
+  </script>
+</body>
+</html>

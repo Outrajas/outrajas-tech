@@ -1,0 +1,3039 @@
+{
+  "slug": "gsft",
+  "order": 2,
+  "title": "GSFT Hand Tracker",
+  "short": "Hand Tracker",
+  "alias": "hm_ex · Hero Animation Subject",
+  "kicker": "COMPUTER VISION / 3D GEOMETRY / CPU SYSTEMS",
+  "summary": "From RGB + 21 landmarks to camera-space translation, root orientation, 21 articulation controls, and a skinned hand surface. Fast CPU pipeline & renderer work; dependable live 3D pose remains the active research gate.",
+  "caveat": "V7.5 is the live reference. V7.8, V7.9, V7.11, and the 2D state corrector remain experimental or no-go. All metrics below are subject-07 development cohorts; subjects 08–09 remain strictly sealed.",
+  "repo": "https://github.com/Outrajas/hm_ex",
+  "stack": [
+    "PyTorch",
+    "MobileNetV3-Small",
+    "MediaPipe",
+    "MANO",
+    "OpenCV",
+    "Direct Skinning",
+    "Python"
+  ],
+  "metrics": [
+    {
+      "value": "~0.6–1 ms",
+      "label": "Direct surface skinning",
+      "note": "Component profile"
+    },
+    {
+      "value": "21.59/s",
+      "label": "Fresh states while confirmed",
+      "note": "Live CPU software rate"
+    },
+    {
+      "value": "36.78 ms",
+      "label": "Read → display-call median",
+      "note": "Not screen latency"
+    },
+    {
+      "value": "128.97 px",
+      "label": "Non-wrist live residual",
+      "note": "Quality gate open"
+    }
+  ],
+  "architecture": [
+    {
+      "step": "01 RGB",
+      "detail": "Timestamped camera frame"
+    },
+    {
+      "step": "02 Detect",
+      "detail": "Candidate hands + 21 landmarks"
+    },
+    {
+      "step": "03 Associate",
+      "detail": "A0 / operator select + LOST state"
+    },
+    {
+      "step": "04 Init",
+      "detail": "MobileNetV3-Small → T, R, q21"
+    },
+    {
+      "step": "05 Update",
+      "detail": "Optional V7.5 recurrent step"
+    },
+    {
+      "step": "06 Skin",
+      "detail": "FK + direct surface (~0.6–1 ms)"
+    },
+    {
+      "step": "07 Deliver",
+      "detail": "Overlay + read-only packet API"
+    }
+  ],
+  "progress": {
+    "percent": 58,
+    "phase": "Research · Active Gate 1",
+    "next": "Gate 1: capture controlled single-hand webcam dataset with clean crops, intrinsics, side annotation & projected joints.",
+    "blockers": [
+      "Live non-wrist residual ~128.97 px — camera-domain 3D initializer pose gate still open.",
+      "Autonomous target association rejected at 72.8% retention (<80% gate) and detection loss.",
+      "Subjects 08–09 remain sealed until a single frozen configuration passes Gate 4."
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-28",
+      "kind": "session",
+      "summary": "Instrumented webcam audit, 2D fit ceiling & state corrector no-go",
+      "steps": [
+        "12:13 retry: 21.59 fresh states/s while confirmed, 36.78 ms read→display-call median, ~130 px non-wrist residual (visual quality fail).",
+        "14:03 session (20261228_140358): 318 frames / 148 confirmed states; 148/148 crop/transform/state parity; mirror reflection worsened alignment.",
+        "6-frame 2D fit ceiling dropped residual 107.50 → 6.40 px, proving geometry can fit 2D landmarks.",
+        "Learned 2D state corrector worsened root-relative 3D (58.20 → 64.09 mm) and severe frames (0 → 3); rejected as no-go."
+      ],
+      "artifacts": [
+        "session:20261228_121333",
+        "session:20261228_140358",
+        "EXPERIMENT_LEDGER.md"
+      ],
+      "status": "Parity pass · 3D corrector no-go"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "report",
+      "summary": "V7.9 local image-feedback pilot & matched global control",
+      "steps": [
+        "Trained matched spatially sampled feedback and global-feature control (2 epochs each).",
+        "32-stream / 2,336-frame CPU replay: pilot 180.6 vs 180.9 mm; confirmation 203.3 vs 203.4 mm — tied control.",
+        "Local image feedback added no measurable gain over control; skipped full-corpus training."
+      ],
+      "artifacts": [
+        "V7.9 complete report",
+        "EXPERIMENT_LEDGER.md"
+      ],
+      "status": "No-go (no promotion)"
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "report",
+      "summary": "V7.8 failure forensics & complementary tail trace",
+      "steps": [
+        "Verified saved forensic artifacts tracing complementary fresh-frame vs recurrent failures.",
+        "V7.10/V7.11 (exact Dec day unverified): GT candidate swap cut 573.63 → 237.00 mm (oracle), while auto gate retained 72.8% (<80% gate)."
+      ],
+      "artifacts": [
+        "V7.8 fresh-tab follow-up",
+        "V7.10–V7.11 reports"
+      ],
+      "status": "Diagnostic complete"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "report",
+      "summary": "Saved-state component oracle audit",
+      "steps": [
+        "Substituted GT root rotation into saved four-sequence states: root-relative error dropped 184.55 → 16.77 mm.",
+        "Isolated root orientation as dominant error component over articulation q21."
+      ],
+      "artifacts": [
+        "Component audit Colab source"
+      ],
+      "status": "Oracle diagnosis"
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "report",
+      "summary": "Optical camera / MANO target convention & oracle association audit",
+      "steps": [
+        "Official MANO pose decode matched labels to 0.000056 mm mean joint error.",
+        "Analytic IK through direct surface path achieved ~11.33 mm mean."
+      ],
+      "artifacts": [
+        "20261219 coordinate audit"
+      ],
+      "status": "Convention verified"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "report",
+      "summary": "Association gate diagnosis & explicit LOST demo protocol",
+      "steps": [
+        "Rejected candidate-count and causal 265 px wrist gates after cold-start wrong-run poisoning.",
+        "Adopted operator click-to-select + explicit LOST / mesh withholding as safer runtime protocol."
+      ],
+      "artifacts": [
+        "20261216 association screen"
+      ],
+      "status": "Safety protocol locked"
+    },
+    {
+      "date": "2026-12-15",
+      "kind": "report",
+      "summary": "Unconditional X/Y wrist re-anchor ablation rejected",
+      "steps": [
+        "Mean 348.57 → 269.90 mm, but P95 worsened 431.74 → 515.26 mm and >500 mm frames rose 0 → 15.",
+        "51 proxy-match frames improved; all 16 wrong-proxy frames harmed. Kept OFF by default."
+      ],
+      "artifacts": [
+        "20261215 X/Y ablation"
+      ],
+      "status": "No-go (harm on wrong proxy)"
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "report",
+      "summary": "Live CPU timing, mirror test, source-dt & focal A/B/C",
+      "steps": [
+        "Measured 20.86 fresh states/s and 40.58 ms median read→display-call age on CPU webcam.",
+        "Ruled out source-time dt mismatch as drift cause; isolated handedness flip & negative-fx confound."
+      ],
+      "artifacts": [
+        "20261214 live/mirror/focal outputs"
+      ],
+      "status": "CPU timing verified"
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "report",
+      "summary": "V7.6 closed-loop recovery pilot & V7.5 60-frame smoke",
+      "steps": [
+        "V7.6 confirmation improved absolute mean (230.96 → 206.89 mm) but kept 42 severe frames unchanged.",
+        "60-frame live runtime path/API smoke passed software checks (GET 200 / POST 405)."
+      ],
+      "artifacts": [
+        "V7.6 assessment",
+        "20261213 smoke dir"
+      ],
+      "status": "V7.6 experimental"
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "milestone",
+      "summary": "V7.5 direct-surface recurrent updater becomes live reference",
+      "steps": [
+        "881 scored frames across 4 subject-07 groups: initializer held state 340.29 → 223.86 mm absolute.",
+        "CPU model step ~14–16 ms (excluding frontend/render); root-relative drift remained (108.86 mm)."
+      ],
+      "artifacts": [
+        "V7.5 run report (2026-12-12)"
+      ],
+      "status": "Live reference"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "report",
+      "summary": "Live webcam 2D check & M2J GT-seed-Z oracle",
+      "steps": [
+        "7.86 fresh 2D estimates/s in short live session.",
+        "M2J GT initial Z dropped palm absolute 245.01 → 106.84 mm (oracle diagnostic only)."
+      ],
+      "artifacts": [
+        "GSFT_LIVE_WEBCAM_AND_M2J_REPORT_20261209.md"
+      ],
+      "status": "Seed Z confirmed"
+    },
+    {
+      "date": "2026-12-08",
+      "kind": "milestone",
+      "summary": "M2F tail audit, M2G fixed-side decoder & CPU fit profile (5 commits)",
+      "steps": [
+        "Commits d244322–9f40233 (current Git HEAD). Restored 486/486 decoder parity via archived side_id.",
+        "Profiled CPU Jacobian (~94% of fit): forward 542.12 ms vs reverse 548.76 ms — pivoted to direct surface path."
+      ],
+      "artifacts": [
+        "git:d244322..9f40233"
+      ],
+      "status": "Git HEAD on Dec 08"
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "milestone",
+      "summary": "M2F frozen palm-roll confirmation (commit ec1574d)",
+      "steps": [
+        "1,766 paired subject-07 frames: absolute MPJPE 376.81 → 273.41 mm, root-relative 77.96 → 52.14 mm (8/8 sequences improved).",
+        "315 frames still >500 mm; fit ~490 ms median."
+      ],
+      "artifacts": [
+        "git:ec1574d"
+      ],
+      "status": "Dev baseline"
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "git-day",
+      "summary": "Published corrected research summary through M2E (commit e491fea)",
+      "steps": [
+        "Distinguished invalid GT-visibility-filtered runs (M2D) from independent confirmations."
+      ],
+      "artifacts": [
+        "git:e491fea"
+      ],
+      "status": "Committed"
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "milestone",
+      "summary": "M1 saved-state → MANO replay",
+      "steps": [
+        "67 frame-aligned outputs decoded via verified manopth ManoLayer settings.",
+        "Exact seed state, vertex, and joint parity on frames 7–9."
+      ],
+      "artifacts": [
+        "M1 roadmap replay"
+      ],
+      "status": "Parity passed"
+    },
+    {
+      "date": "2026-11-03",
+      "kind": "git-day",
+      "summary": "Live MANO preview diagnostics (commits 5e43134, a67f4d2, 2212e71)",
+      "steps": [
+        "Corrected displayed pose, exposed model-correction diagnostics, stripped manual controls from tracking view."
+      ],
+      "artifacts": [
+        "git:5e43134",
+        "git:a67f4d2",
+        "git:2212e71"
+      ],
+      "status": "Committed"
+    },
+    {
+      "date": "2026-11-02",
+      "kind": "milestone",
+      "summary": "Colab archive & Phase 7 webcam sprint (11 commits)",
+      "steps": [
+        "Commits 0a7f600–174be73: archived notebooks, added webcam smoke test, fixed camera orientation & articulation controls."
+      ],
+      "artifacts": [
+        "git:0a7f600..174be73"
+      ],
+      "status": "Active sprint"
+    },
+    {
+      "date": "2026-10-18",
+      "kind": "milestone",
+      "summary": "Initial hm_ex Git commit (941d5ca)",
+      "steps": [
+        "Committed code-only hand-state estimation pipeline; earlier C++ AirMousePro lives in separate archive."
+      ],
+      "artifacts": [
+        "git:941d5ca"
+      ],
+      "status": "Repo initialized"
+    },
+    {
+      "date": "2026-03-01",
+      "kind": "note",
+      "summary": "Precursor: Standalone Python MediaPipe fast-path cursor",
+      "steps": [
+        "Built lightweight 21-landmark gesture cursor (pinch move/click, fist scroll, mirror controls).",
+        "Fast path deliberately skipped MANO fitting; optional --mano-mesh rendered 778 vertices for comparison."
+      ],
+      "artifacts": [
+        "mediapipe_cursor_standalone/README.md"
+      ],
+      "status": "Precursor HCI"
+    },
+    {
+      "date": "2025-11-01",
+      "kind": "note",
+      "summary": "Precursor: AirMousePro C++ / OpenCV exploration (late 2025 – early 2026)",
+      "steps": [
+        "Iterated v1, v2, trial, and canny-valley contour/geometry gesture prototypes before moving to Python & MANO.",
+        "Established the real-time latency and interaction reference that motivated GSFT."
+      ],
+      "artifacts": [
+        "AirMousePro/"
+      ],
+      "status": "Archived precursor"
+    }
+  ],
+  "tests": [
+    {
+      "date": "2026-12-28",
+      "name": "State corrector (1,553 paired frames)",
+      "result": "fail",
+      "notes": "2D fit improved (37.79→30.65 px) but root-relative 3D worsened 58.20→64.09 mm and >500 mm frames 0→3. No-go.",
+      "artifact": "EXPERIMENT_LEDGER.md"
+    },
+    {
+      "date": "2026-12-28",
+      "name": "Webcam crop/state parity & 2D fit ceiling",
+      "result": "partial",
+      "notes": "148/148 crop/state parity passed; 6-frame offline 2D fit 107.50→6.40 px. Live visual residual 128.97 px.",
+      "artifact": "session:20261228_140358"
+    },
+    {
+      "date": "2026-12-26",
+      "name": "V7.9 local image-feedback vs control (32 streams)",
+      "result": "fail",
+      "notes": "Feedback tied matched global-feature control (180.9 vs 180.6 mm pilot; 203.4 vs 203.3 mm confirm). No-go.",
+      "artifact": "V7.9 report"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "V7.11 conservative association gate",
+      "result": "fail",
+      "notes": "Retained 316/434 (72.8%) target-available frames on subject-07, below predeclared 80% gate. 3D replay skipped.",
+      "artifact": "V7.11 report"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "V7.10 GT-assisted candidate swap (oracle)",
+      "result": "partial",
+      "notes": "573.63→237.00 mm on decisive stream; isolated 16 remaining frames to detector target-hand loss. Oracle only.",
+      "artifact": "V7.10 report"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "V7.8 frozen confirmation (821 frames)",
+      "result": "partial",
+      "notes": "Absolute mean 230.96→221.50 mm transferred, but 42 severe frames remained and root-relative P95 worsened 170.05→172.04 mm.",
+      "artifact": "V7.8 report"
+    },
+    {
+      "date": "2026-12-21",
+      "name": "GT rotation oracle component audit",
+      "result": "pass",
+      "notes": "Rotating saved states to GT root lowered root-relative error 184.55→16.77 mm. Pinpointed orientation bottleneck.",
+      "artifact": "Component audit"
+    },
+    {
+      "date": "2026-12-19",
+      "name": "Official MANO optical target convention",
+      "result": "pass",
+      "notes": "Decoded joints matched labels within 0.000056 mm mean; analytic IK direct path ~11.33 mm.",
+      "artifact": "20261219 audit"
+    },
+    {
+      "date": "2026-12-16",
+      "name": "Causal 265 px wrist gate & candidate state machine",
+      "result": "fail",
+      "notes": "Wrong bootstrap caused 67-frame poisoned run; switched demo to explicit operator click + LOST.",
+      "artifact": "20261216 screen"
+    },
+    {
+      "date": "2026-12-15",
+      "name": "Unconditional X/Y wrist re-anchor (74-frame matched)",
+      "result": "fail",
+      "notes": "Mean 348.57→269.90 mm, but P95 431.74→515.26 mm and 0→15 >500 mm frames on wrong-proxy inputs. No-go.",
+      "artifact": "20261215 ablation"
+    },
+    {
+      "date": "2026-12-14",
+      "name": "Live V7.5 CPU timing (326 frames)",
+      "result": "pass",
+      "notes": "20.86 fresh states/s overall; 40.58/51.56 ms median/P95 read→display-call age. Software timing only.",
+      "artifact": "20261214 live log"
+    },
+    {
+      "date": "2026-12-13",
+      "name": "V7.6 closed-loop recovery pilot (821 confirm frames)",
+      "result": "partial",
+      "notes": "Absolute 230.96→206.89 mm, but 42 severe frames unchanged and root-relative P95 rose. Frozen experimental.",
+      "artifact": "V7.6 report"
+    },
+    {
+      "date": "2026-12-12",
+      "name": "V7.5 direct-surface updater (881 frames)",
+      "result": "partial",
+      "notes": "Held state 340.29→223.86 mm absolute; root-relative 108.86 mm and drift remain. Promoted to live reference.",
+      "artifact": "V7.5 report"
+    },
+    {
+      "date": "2026-12-09",
+      "name": "M2J GT initial Z oracle (20 streams)",
+      "result": "partial",
+      "notes": "Palm absolute 245.01→106.84 mm (diagnostic oracle only; confirmed depth sensitivity).",
+      "artifact": "M2J report"
+    },
+    {
+      "date": "2026-12-08",
+      "name": "M2G fixed-side decoder parity (486 rows)",
+      "result": "pass",
+      "notes": "Archived side_id restored 486/486 floating-point parity after catching 118 wrong-side mismatches >1 mm.",
+      "artifact": "git:d244322..9f40233"
+    },
+    {
+      "date": "2026-12-08",
+      "name": "M2G CPU Jacobian forward vs reverse",
+      "result": "fail",
+      "notes": "Forward 542.12 ms vs reverse 548.76 ms (Jacobian ~94% of fit). No speedup; pivoted to direct surface.",
+      "artifact": "M2G profile"
+    },
+    {
+      "date": "2026-12-07",
+      "name": "M2F frozen palm-roll confirmation (1,766 pairs)",
+      "result": "pass",
+      "notes": "376.81→273.41 mm absolute; 77.96→52.14 mm root-relative; 8/8 sequences better (315 frames >500 mm).",
+      "artifact": "git:ec1574d"
+    },
+    {
+      "date": "2026-12-01",
+      "name": "M1 saved-state → MANO replay (67 frames)",
+      "result": "pass",
+      "notes": "Exact seed state, vertex, and joint parity on frames 7–9. Verified decoder/render contract.",
+      "artifact": "M1 replay"
+    },
+    {
+      "date": "2026-12-01",
+      "name": "RGB initializer frozen confirmation (876 pairs)",
+      "result": "pass",
+      "notes": "Depth+rotation seed 443.23→199.97 mm, 0 frames >500 mm, 8/8 sequences improved (same-subject dev).",
+      "artifact": "Initializer report"
+    },
+    {
+      "date": "2026-11-28",
+      "name": "21-control representation ceiling (oracle)",
+      "result": "pass",
+      "notes": "Joint mean 5.88–7.50 mm, vertices 7.49–8.90 mm; direct surface skinning ~0.629 ms median.",
+      "artifact": "Oracle ceiling"
+    },
+    {
+      "date": "2026-11-20",
+      "name": "M2D cached cohort palm-roll",
+      "result": "fail",
+      "notes": "Invalid confirmation: GT-visibility-filtered crops, 41 missing predictions, 28/30 handedness mismatches.",
+      "artifact": "M2D downgrade"
+    },
+    {
+      "date": "2026-11-15",
+      "name": "V7.4 learned recursive updater",
+      "result": "fail",
+      "notes": "0.92 ms step, yet 245.70 mm absolute vs 143.05 mm C0 baseline (all 8 sequences worse). No-go.",
+      "artifact": "V7.4 report"
+    },
+    {
+      "date": "2026-11-10",
+      "name": "V7.3C positive-Z half-gain confirmation",
+      "result": "pass",
+      "notes": "Raw C0 165.31→143.05 mm over 1,808 paired post-seed frames (GT-seeded dev baseline).",
+      "artifact": "V7.3C report"
+    }
+  ],
+  "worklog": [
+    {
+      "date": "2026-12-28",
+      "type": "test",
+      "title": "State corrector (1,553 paired frames)",
+      "detail": "2D fit improved (37.79→30.65 px) but root-relative 3D worsened 58.20→64.09 mm and >500 mm frames 0→3. No-go.",
+      "badge": "fail"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "test",
+      "title": "Webcam crop/state parity & 2D fit ceiling",
+      "detail": "148/148 crop/state parity passed; 6-frame offline 2D fit 107.50→6.40 px. Live visual residual 128.97 px.",
+      "badge": "partial"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "note",
+      "title": "Instrumented webcam audit, 2D fit ceiling & state corrector no-go",
+      "detail": "12:13 retry: 21.59 fresh states/s while confirmed, 36.78 ms read→display-call median, ~130 px non-wrist residual (visual quality fail).; 14:03 session (20261228_140358): 318 frames / 148 confirmed states; 148/148 crop/transform/state parity; mirror reflection worsened alignment.",
+      "badge": "session"
+    },
+    {
+      "date": "2026-12-26",
+      "type": "test",
+      "title": "V7.9 local image-feedback vs control (32 streams)",
+      "detail": "Feedback tied matched global-feature control (180.9 vs 180.6 mm pilot; 203.4 vs 203.3 mm confirm). No-go.",
+      "badge": "fail"
+    },
+    {
+      "date": "2026-12-26",
+      "type": "note",
+      "title": "V7.9 local image-feedback pilot & matched global control",
+      "detail": "Trained matched spatially sampled feedback and global-feature control (2 epochs each).; 32-stream / 2,336-frame CPU replay: pilot 180.6 vs 180.9 mm; confirmation 203.3 vs 203.4 mm — tied control.",
+      "badge": "report"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "test",
+      "title": "V7.11 conservative association gate",
+      "detail": "Retained 316/434 (72.8%) target-available frames on subject-07, below predeclared 80% gate. 3D replay skipped.",
+      "badge": "fail"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "test",
+      "title": "V7.10 GT-assisted candidate swap (oracle)",
+      "detail": "573.63→237.00 mm on decisive stream; isolated 16 remaining frames to detector target-hand loss. Oracle only.",
+      "badge": "partial"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "test",
+      "title": "V7.8 frozen confirmation (821 frames)",
+      "detail": "Absolute mean 230.96→221.50 mm transferred, but 42 severe frames remained and root-relative P95 worsened 170.05→172.04 mm.",
+      "badge": "partial"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "note",
+      "title": "V7.8 failure forensics & complementary tail trace",
+      "detail": "Verified saved forensic artifacts tracing complementary fresh-frame vs recurrent failures.; V7.10/V7.11 (exact Dec day unverified): GT candidate swap cut 573.63 → 237.00 mm (oracle), while auto gate retained 72.8% (<80% gate).",
+      "badge": "report"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "test",
+      "title": "GT rotation oracle component audit",
+      "detail": "Rotating saved states to GT root lowered root-relative error 184.55→16.77 mm. Pinpointed orientation bottleneck.",
+      "badge": "pass"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "note",
+      "title": "Saved-state component oracle audit",
+      "detail": "Substituted GT root rotation into saved four-sequence states: root-relative error dropped 184.55 → 16.77 mm.; Isolated root orientation as dominant error component over articulation q21.",
+      "badge": "report"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "test",
+      "title": "Official MANO optical target convention",
+      "detail": "Decoded joints matched labels within 0.000056 mm mean; analytic IK direct path ~11.33 mm.",
+      "badge": "pass"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "note",
+      "title": "Optical camera / MANO target convention & oracle association audit",
+      "detail": "Official MANO pose decode matched labels to 0.000056 mm mean joint error.; Analytic IK through direct surface path achieved ~11.33 mm mean.",
+      "badge": "report"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "test",
+      "title": "Causal 265 px wrist gate & candidate state machine",
+      "detail": "Wrong bootstrap caused 67-frame poisoned run; switched demo to explicit operator click + LOST.",
+      "badge": "fail"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "note",
+      "title": "Association gate diagnosis & explicit LOST demo protocol",
+      "detail": "Rejected candidate-count and causal 265 px wrist gates after cold-start wrong-run poisoning.; Adopted operator click-to-select + explicit LOST / mesh withholding as safer runtime protocol.",
+      "badge": "report"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "test",
+      "title": "Unconditional X/Y wrist re-anchor (74-frame matched)",
+      "detail": "Mean 348.57→269.90 mm, but P95 431.74→515.26 mm and 0→15 >500 mm frames on wrong-proxy inputs. No-go.",
+      "badge": "fail"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "note",
+      "title": "Unconditional X/Y wrist re-anchor ablation rejected",
+      "detail": "Mean 348.57 → 269.90 mm, but P95 worsened 431.74 → 515.26 mm and >500 mm frames rose 0 → 15.; 51 proxy-match frames improved; all 16 wrong-proxy frames harmed. Kept OFF by default.",
+      "badge": "report"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "test",
+      "title": "Live V7.5 CPU timing (326 frames)",
+      "detail": "20.86 fresh states/s overall; 40.58/51.56 ms median/P95 read→display-call age. Software timing only.",
+      "badge": "pass"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "note",
+      "title": "Live CPU timing, mirror test, source-dt & focal A/B/C",
+      "detail": "Measured 20.86 fresh states/s and 40.58 ms median read→display-call age on CPU webcam.; Ruled out source-time dt mismatch as drift cause; isolated handedness flip & negative-fx confound.",
+      "badge": "report"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "test",
+      "title": "V7.6 closed-loop recovery pilot (821 confirm frames)",
+      "detail": "Absolute 230.96→206.89 mm, but 42 severe frames unchanged and root-relative P95 rose. Frozen experimental.",
+      "badge": "partial"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "note",
+      "title": "V7.6 closed-loop recovery pilot & V7.5 60-frame smoke",
+      "detail": "V7.6 confirmation improved absolute mean (230.96 → 206.89 mm) but kept 42 severe frames unchanged.; 60-frame live runtime path/API smoke passed software checks (GET 200 / POST 405).",
+      "badge": "report"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "test",
+      "title": "V7.5 direct-surface updater (881 frames)",
+      "detail": "Held state 340.29→223.86 mm absolute; root-relative 108.86 mm and drift remain. Promoted to live reference.",
+      "badge": "partial"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "experiment",
+      "title": "V7.5 direct-surface recurrent updater becomes live reference",
+      "detail": "881 scored frames across 4 subject-07 groups: initializer held state 340.29 → 223.86 mm absolute.; CPU model step ~14–16 ms (excluding frontend/render); root-relative drift remained (108.86 mm).",
+      "badge": "milestone"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "test",
+      "title": "M2J GT initial Z oracle (20 streams)",
+      "detail": "Palm absolute 245.01→106.84 mm (diagnostic oracle only; confirmed depth sensitivity).",
+      "badge": "partial"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "note",
+      "title": "Live webcam 2D check & M2J GT-seed-Z oracle",
+      "detail": "7.86 fresh 2D estimates/s in short live session.; M2J GT initial Z dropped palm absolute 245.01 → 106.84 mm (oracle diagnostic only).",
+      "badge": "report"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "test",
+      "title": "M2G fixed-side decoder parity (486 rows)",
+      "detail": "Archived side_id restored 486/486 floating-point parity after catching 118 wrong-side mismatches >1 mm.",
+      "badge": "pass"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "test",
+      "title": "M2G CPU Jacobian forward vs reverse",
+      "detail": "Forward 542.12 ms vs reverse 548.76 ms (Jacobian ~94% of fit). No speedup; pivoted to direct surface.",
+      "badge": "fail"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "experiment",
+      "title": "M2F tail audit, M2G fixed-side decoder & CPU fit profile (5 commits)",
+      "detail": "Commits d244322–9f40233 (current Git HEAD). Restored 486/486 decoder parity via archived side_id.; Profiled CPU Jacobian (~94% of fit): forward 542.12 ms vs reverse 548.76 ms — pivoted to direct surface path.",
+      "badge": "milestone"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "test",
+      "title": "M2F frozen palm-roll confirmation (1,766 pairs)",
+      "detail": "376.81→273.41 mm absolute; 77.96→52.14 mm root-relative; 8/8 sequences better (315 frames >500 mm).",
+      "badge": "pass"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "experiment",
+      "title": "M2F frozen palm-roll confirmation (commit ec1574d)",
+      "detail": "1,766 paired subject-07 frames: absolute MPJPE 376.81 → 273.41 mm, root-relative 77.96 → 52.14 mm (8/8 sequences improved).; 315 frames still >500 mm; fit ~490 ms median.",
+      "badge": "milestone"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "experiment",
+      "title": "Published corrected research summary through M2E (commit e491fea)",
+      "detail": "Distinguished invalid GT-visibility-filtered runs (M2D) from independent confirmations.",
+      "badge": "git-day"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "test",
+      "title": "M1 saved-state → MANO replay (67 frames)",
+      "detail": "Exact seed state, vertex, and joint parity on frames 7–9. Verified decoder/render contract.",
+      "badge": "pass"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "test",
+      "title": "RGB initializer frozen confirmation (876 pairs)",
+      "detail": "Depth+rotation seed 443.23→199.97 mm, 0 frames >500 mm, 8/8 sequences improved (same-subject dev).",
+      "badge": "pass"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "experiment",
+      "title": "M1 saved-state → MANO replay",
+      "detail": "67 frame-aligned outputs decoded via verified manopth ManoLayer settings.; Exact seed state, vertex, and joint parity on frames 7–9.",
+      "badge": "milestone"
+    },
+    {
+      "date": "2026-11-28",
+      "type": "test",
+      "title": "21-control representation ceiling (oracle)",
+      "detail": "Joint mean 5.88–7.50 mm, vertices 7.49–8.90 mm; direct surface skinning ~0.629 ms median.",
+      "badge": "pass"
+    },
+    {
+      "date": "2026-11-20",
+      "type": "test",
+      "title": "M2D cached cohort palm-roll",
+      "detail": "Invalid confirmation: GT-visibility-filtered crops, 41 missing predictions, 28/30 handedness mismatches.",
+      "badge": "fail"
+    },
+    {
+      "date": "2026-11-15",
+      "type": "test",
+      "title": "V7.4 learned recursive updater",
+      "detail": "0.92 ms step, yet 245.70 mm absolute vs 143.05 mm C0 baseline (all 8 sequences worse). No-go.",
+      "badge": "fail"
+    },
+    {
+      "date": "2026-11-10",
+      "type": "test",
+      "title": "V7.3C positive-Z half-gain confirmation",
+      "detail": "Raw C0 165.31→143.05 mm over 1,808 paired post-seed frames (GT-seeded dev baseline).",
+      "badge": "pass"
+    },
+    {
+      "date": "2026-11-03",
+      "type": "experiment",
+      "title": "Live MANO preview diagnostics (commits 5e43134, a67f4d2, 2212e71)",
+      "detail": "Corrected displayed pose, exposed model-correction diagnostics, stripped manual controls from tracking view.",
+      "badge": "git-day"
+    },
+    {
+      "date": "2026-11-02",
+      "type": "experiment",
+      "title": "Colab archive & Phase 7 webcam sprint (11 commits)",
+      "detail": "Commits 0a7f600–174be73: archived notebooks, added webcam smoke test, fixed camera orientation & articulation controls.",
+      "badge": "milestone"
+    },
+    {
+      "date": "2026-10-18",
+      "type": "experiment",
+      "title": "Initial hm_ex Git commit (941d5ca)",
+      "detail": "Committed code-only hand-state estimation pipeline; earlier C++ AirMousePro lives in separate archive.",
+      "badge": "milestone"
+    },
+    {
+      "date": "2026-03-01",
+      "type": "experiment",
+      "title": "Precursor: Standalone Python MediaPipe fast-path cursor",
+      "detail": "Built lightweight 21-landmark gesture cursor (pinch move/click, fist scroll, mirror controls).; Fast path deliberately skipped MANO fitting; optional --mano-mesh rendered 778 vertices for comparison.",
+      "badge": "note"
+    },
+    {
+      "date": "2025-11-01",
+      "type": "experiment",
+      "title": "Precursor: AirMousePro C++ / OpenCV exploration (late 2025 – early 2026)",
+      "detail": "Iterated v1, v2, trial, and canny-valley contour/geometry gesture prototypes before moving to Python & MANO.; Established the real-time latency and interaction reference that motivated GSFT.",
+      "badge": "note"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "g1",
+      "parent": null,
+      "date": "2025-11-01",
+      "topic": "AirMousePro C++",
+      "status": "shipped",
+      "decision": "Built OpenCV contour/geometry gesture cursor experiments (v1, v2, canny).",
+      "why": "Tested low-latency hand interaction before deep 3D pose modeling.",
+      "outcome": "Established HCI latency baseline.",
+      "artifact": "AirMousePro/"
+    },
+    {
+      "id": "g2",
+      "parent": "g1",
+      "date": "2026-03-01",
+      "topic": "MediaPipe Fast Cursor",
+      "status": "pivot",
+      "decision": "Moved to 21-landmark Python cursor; skipped MANO by default.",
+      "why": "778-vertex MANO mode was too slow for responsive pointer control.",
+      "outcome": "Motivated compact-state 3D tracking research.",
+      "artifact": "mediapipe_cursor_standalone/"
+    },
+    {
+      "id": "g3",
+      "parent": "g2",
+      "date": "2026-10-18",
+      "topic": "21-Control HandState",
+      "status": "shipped",
+      "decision": "Defined T(3) + R(SO3) + q(21) + fixed shape inside hm_ex.",
+      "why": "Compact physical state enables fast direct skinning vs per-frame refitting.",
+      "outcome": "Oracle ceiling ~6–8 mm joints; skinning ~0.6 ms.",
+      "artifact": "git:941d5ca"
+    },
+    {
+      "id": "g4",
+      "parent": "g3",
+      "date": "2026-12-01",
+      "topic": "M1 MANO Parity",
+      "status": "shipped",
+      "decision": "Locked official manopth config (45 PCA coeffs, rot6d, flat_hand_mean=False).",
+      "why": "Prevented silent semantic error treating PCA coeffs as axis-angles.",
+      "outcome": "Exact seed state/mesh/joint parity on 67 frames.",
+      "artifact": "M1 replay"
+    },
+    {
+      "id": "g5",
+      "parent": "g4",
+      "date": "2026-12-08",
+      "topic": "Drop CPU Jacobian Fit",
+      "status": "pivot",
+      "decision": "Halted reverse-mode Jacobian optimization; pivoted to direct surface updater.",
+      "why": "Jacobian took ~94% of fit time: forward 542 ms vs reverse 549 ms.",
+      "outcome": "Unblocked real-time CPU software loop.",
+      "artifact": "git:d244322..9f40233"
+    },
+    {
+      "id": "g6",
+      "parent": "g5",
+      "date": "2026-12-12",
+      "topic": "V7.5 Direct Surface",
+      "status": "shipped",
+      "decision": "Adopted V7.5 recurrent direct-surface updater as live reference.",
+      "why": "Dropped held-state absolute error 340.29 → 223.86 mm at ~14–16 ms/step.",
+      "outcome": "Live CPU loop hit 21.59 states/s (36.78 ms med).",
+      "artifact": "V7.5 report"
+    },
+    {
+      "id": "g7",
+      "parent": "g6",
+      "date": "2026-12-15",
+      "topic": "Unconditional X/Y Anchor",
+      "status": "nogo",
+      "decision": "Rejected unconditional wrist X/Y re-anchor; kept OFF by default.",
+      "why": "Helped 51 correct-proxy frames but harmed all 16 wrong-proxy frames (P95 431→515 mm).",
+      "outcome": "Switched live demo to operator click + LOST.",
+      "artifact": "20261215 ablation"
+    },
+    {
+      "id": "g8",
+      "parent": "g6",
+      "date": "2026-12-21",
+      "topic": "GT Rotation Oracle",
+      "status": "pivot",
+      "decision": "Audited root orientation vs articulation q21 error shares.",
+      "why": "Replacing root rotation alone dropped root-relative error 184.55 → 16.77 mm.",
+      "outcome": "Pinpointed root orientation as #1 bottleneck.",
+      "artifact": "Component audit"
+    },
+    {
+      "id": "g9",
+      "parent": "g8",
+      "date": "2026-12-26",
+      "topic": "V7.9 Local Feedback",
+      "status": "nogo",
+      "decision": "Cancelled full-corpus V7.9 training after paired 32-stream replay.",
+      "why": "Spatial image feedback tied matched global-feature control (180.9 vs 180.6 mm).",
+      "outcome": "Avoided wasting compute on zero-gain complexity.",
+      "artifact": "V7.9 report"
+    },
+    {
+      "id": "g10",
+      "parent": "g8",
+      "date": "2026-12-28",
+      "topic": "2D Corrector → Gate 1",
+      "status": "gate",
+      "decision": "Rejected 2D landmark state corrector; opened Gate 1 data/measurement plan.",
+      "why": "2D fit improved 37.8→30.7 px but root-relative 3D worsened 58.2→64.1 mm (tail 0→3).",
+      "outcome": "Subjects 08–09 stay sealed pending Gate 1–4.",
+      "artifact": "session:20261228_140358"
+    }
+  ],
+  "sources": [
+    {
+      "label": "GitHub repository (Outrajas/hm_ex)",
+      "url": "https://github.com/Outrajas/hm_ex"
+    },
+    {
+      "label": "Experiment Ledger (24+ studies)",
+      "url": ""
+    },
+    {
+      "label": "Current Status & 5-Gate Plan",
+      "url": ""
+    },
+    {
+      "label": "Dated Development Timeline",
+      "url": ""
+    }
+  ],
+  "tier": "premier",
+  "steps": [
+    {
+      "id": "g1",
+      "parent": null,
+      "date": "2025-11-01",
+      "kind": "decision",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "AirMousePro C++",
+      "summary": "Built OpenCV contour/geometry gesture cursor experiments (v1, v2, canny).",
+      "details": "Tested low-latency hand interaction before deep 3D pose modeling.",
+      "outcome": "Established HCI latency baseline.",
+      "artifact": "AirMousePro/",
+      "files": [
+        "AirMousePro/"
+      ],
+      "stat": "Decision Hub"
+    },
+    {
+      "id": "ms-19-2025-11-01",
+      "parent": "g1",
+      "date": "2025-11-01",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Precursor: AirMousePro C++ / OpenCV exploration (late 2025 – early 2026)",
+      "summary": "Precursor: AirMousePro C++ / OpenCV exploration (late 2025 – early 2026)",
+      "details": "Iterated v1, v2, trial, and canny-valley contour/geometry gesture prototypes before moving to Python & MANO. Established the real-time latency and interaction reference that motivated GSFT.",
+      "outcome": "Archived precursor",
+      "artifact": "AirMousePro/",
+      "files": [
+        "AirMousePro/"
+      ],
+      "stat": "note"
+    },
+    {
+      "id": "exp-00-deterministic-hand-studi",
+      "parent": "g1",
+      "date": "2025-12-01",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Deterministic hand studio",
+      "summary": "Could a compact 21-angle hand state drive a responsive surface? `main.py` generated/manual states, FK and display.",
+      "details": "Section: A. Geometry, data and early recursive baseline\nDate basis: phase-ordered.\n\nObservation: Fast visual response in the studio.",
+      "outcome": "Established a render/control concept, not RGB metric tracking. Later direct-surface branch preserved the compact-state idea.",
+      "artifact": "EXPERIMENT_LEDGER.md · Deterministic hand studio",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "g2",
+      "parent": "g1",
+      "date": "2026-03-01",
+      "kind": "decision",
+      "tier": 0,
+      "status": "pivot",
+      "topic": "MediaPipe Fast Cursor",
+      "summary": "Moved to 21-landmark Python cursor; skipped MANO by default.",
+      "details": "778-vertex MANO mode was too slow for responsive pointer control.",
+      "outcome": "Motivated compact-state 3D tracking research.",
+      "artifact": "mediapipe_cursor_standalone/",
+      "files": [
+        "mediapipe_cursor_standalone/"
+      ],
+      "stat": "Decision Hub"
+    },
+    {
+      "id": "ms-18-2026-03-01",
+      "parent": "g2",
+      "date": "2026-03-01",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Precursor: Standalone Python MediaPipe fast-path cursor",
+      "summary": "Precursor: Standalone Python MediaPipe fast-path cursor",
+      "details": "Built lightweight 21-landmark gesture cursor (pinch move/click, fist scroll, mirror controls). Fast path deliberately skipped MANO fitting; optional --mano-mesh rendered 778 vertices for comparison.",
+      "outcome": "Precursor HCI",
+      "artifact": "mediapipe_cursor_standalone/README.md",
+      "files": [
+        "mediapipe_cursor_standalone/README.md"
+      ],
+      "stat": "note"
+    },
+    {
+      "id": "g3",
+      "parent": "g2",
+      "date": "2026-10-18",
+      "kind": "decision",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "21-Control HandState",
+      "summary": "Defined T(3) + R(SO3) + q(21) + fixed shape inside hm_ex.",
+      "details": "Compact physical state enables fast direct skinning vs per-frame refitting.",
+      "outcome": "Oracle ceiling ~6–8 mm joints; skinning ~0.6 ms.",
+      "artifact": "git:941d5ca",
+      "files": [
+        "git:941d5ca"
+      ],
+      "stat": "Decision Hub"
+    },
+    {
+      "id": "ms-17-2026-10-18",
+      "parent": "g3",
+      "date": "2026-10-18",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Initial hm_ex Git commit (941d5ca)",
+      "summary": "Initial hm_ex Git commit (941d5ca)",
+      "details": "Committed code-only hand-state estimation pipeline; earlier C++ AirMousePro lives in separate archive.",
+      "outcome": "Repo initialized",
+      "artifact": "git:941d5ca",
+      "files": [
+        "git:941d5ca"
+      ],
+      "stat": "milestone"
+    },
+    {
+      "id": "ms-16-2026-11-02",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-11-02",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "gate",
+      "topic": "Colab archive & Phase 7 webcam sprint (11 commits)",
+      "summary": "Colab archive & Phase 7 webcam sprint (11 commits)",
+      "details": "Commits 0a7f600–174be73: archived notebooks, added webcam smoke test, fixed camera orientation & articulation controls.",
+      "outcome": "Active sprint",
+      "artifact": "git:0a7f600..174be73",
+      "files": [
+        "git:0a7f600..174be73"
+      ],
+      "stat": "milestone"
+    },
+    {
+      "id": "ms-15-2026-11-03",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-11-03",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Live MANO preview diagnostics (commits 5e43134, a67f4d2, 2212e71)",
+      "summary": "Live MANO preview diagnostics (commits 5e43134, a67f4d2, 2212e71)",
+      "details": "Corrected displayed pose, exposed model-correction diagnostics, stripped manual controls from tracking view.",
+      "outcome": "Committed",
+      "artifact": "git:5e43134",
+      "files": [
+        "git:5e43134",
+        "git:a67f4d2",
+        "git:2212e71"
+      ],
+      "stat": "git-day"
+    },
+    {
+      "id": "test-22-v7-3c-positive-z-half",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-11-10",
+      "kind": "test",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.3C positive-Z half-gain confirmation",
+      "summary": "V7.3C positive-Z half-gain confirmation (pass)",
+      "details": "Raw C0 165.31→143.05 mm over 1,808 paired post-seed frames (GT-seeded dev baseline).",
+      "outcome": "Result: pass",
+      "artifact": "V7.3C report",
+      "files": [
+        "V7.3C report"
+      ],
+      "stat": "pass"
+    },
+    {
+      "id": "test-21-v7-4-learned-recursive",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-11-15",
+      "kind": "test",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "V7.4 learned recursive updater",
+      "summary": "V7.4 learned recursive updater (fail)",
+      "details": "0.92 ms step, yet 245.70 mm absolute vs 143.05 mm C0 baseline (all 8 sequences worse). No-go.",
+      "outcome": "Result: fail",
+      "artifact": "V7.4 report",
+      "files": [
+        "V7.4 report"
+      ],
+      "stat": "fail"
+    },
+    {
+      "id": "exp-01-v4-geometric-assimilatio",
+      "parent": "exp-00-deterministic-hand-studi",
+      "date": "2026-11-16",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "pivot",
+      "topic": "V4 geometric assimilation",
+      "summary": "Can saved 2D keypoints be fit into MANO-like 3D state? Multiple geometry/correspondence reports compared fits and replay.",
+      "details": "Section: A. Geometry, data and early recursive baseline\nDate basis: phase-ordered.\n\nObservation: Fit can reduce reprojection, but can worsen metric 3D; ambiguity in depth and root pose became visible.",
+      "outcome": "Keep as a diagnostic reference, not a live CPU update mechanism.",
+      "artifact": "EXPERIMENT_LEDGER.md · V4 geometric assimilation",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-02-v6-0-v6-1-motion-prior",
+      "parent": "exp-01-v4-geometric-assimilatio",
+      "date": "2026-11-20",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V6.0–V6.1 motion prior",
+      "summary": "Hold-last, constant velocity, damped velocity and bounded acceleration on frozen subject-07 clips.",
+      "details": "Section: A. Geometry, data and early recursive baseline\nDate basis: phase-ordered.\n\nObservation: Damped velocity reduced prediction-only absolute MPJPE 38.79→25.60 mm over 208 scored forecasts, yet free-running error grew. With V4 fit it helped under GT 2D (11.36→7.67 mm) and hurt under MediaPipe (68.62→98.48 mm).",
+      "outcome": "A better motion prior cannot compensate for noisy observations; no tracker promotion.",
+      "artifact": "EXPERIMENT_LEDGER.md · V6.0–V6.1 motion prior",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "test-20-m2d-cached-cohort-palm",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-11-20",
+      "kind": "test",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "M2D cached cohort palm-roll",
+      "summary": "M2D cached cohort palm-roll (fail)",
+      "details": "Invalid confirmation: GT-visibility-filtered crops, 41 missing predictions, 28/30 handedness mismatches.",
+      "outcome": "Result: fail",
+      "artifact": "M2D downgrade",
+      "files": [
+        "M2D downgrade"
+      ],
+      "stat": "fail"
+    },
+    {
+      "id": "exp-03-v6-7-visibility",
+      "parent": "exp-02-v6-0-v6-1-motion-prior",
+      "date": "2026-11-24",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "V6.7 visibility",
+      "summary": "Audit landmark visibility, missingness and single-rater interpretation.",
+      "details": "Section: A. Geometry, data and early recursive baseline\nDate basis: phase-ordered.\n\nObservation: Reports distinguish detector visibility from true anatomical/annotation visibility and revise an earlier readout.",
+      "outcome": "Keep visibility masks as experimental controls; do not silently use GT visibility at inference.",
+      "artifact": "EXPERIMENT_LEDGER.md · V6.7 visibility",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-04-v6-8-association-lifecyc",
+      "parent": "exp-03-v6-7-visibility",
+      "date": "2026-11-26",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V6.8 association lifecycle",
+      "summary": "Test autonomous association, loss/reacquisition, capture parity.",
+      "details": "Section: A. Geometry, data and early recursive baseline\nDate basis: phase-ordered.\n\nObservation: Separate reports show state-machine and identity questions before 3D scoring.",
+      "outcome": "Treat wrist proximity as an offline proxy and report scheduled-frame coverage.",
+      "artifact": "EXPERIMENT_LEDGER.md · V6.8 association lifecycle",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-05-v6-9a-c-candidate-policy",
+      "parent": "exp-04-v6-8-association-lifecyc",
+      "date": "2026-11-28",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V6.9A/C candidate policy",
+      "summary": "Four-camera subject split, all detector candidates, A0/A2 rules.",
+      "details": "Section: A. Geometry, data and early recursive baseline\nDate basis: phase-ordered.\n\nObservation: On the larger 6,984 frame-camera audit, target-proximal candidates were available 5,018/5,494 wrist-visible frames; A0 chose proxy-correct candidates on 4,930/5,494.",
+      "outcome": "A0 became the frozen single-target reference. This does not prove physical identity or two-hand tracking.",
+      "artifact": "EXPERIMENT_LEDGER.md · V6.9A/C candidate policy",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "test-19-21-control-representat",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-11-28",
+      "kind": "test",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "21-control representation ceiling (oracle)",
+      "summary": "21-control representation ceiling (oracle) (pass)",
+      "details": "Joint mean 5.88–7.50 mm, vertices 7.49–8.90 mm; direct surface skinning ~0.629 ms median.",
+      "outcome": "Result: pass",
+      "artifact": "Oracle ceiling",
+      "files": [
+        "Oracle ceiling"
+      ],
+      "stat": "pass"
+    },
+    {
+      "id": "exp-06-v7-0a-b-rgb-frontend",
+      "parent": "exp-05-v6-9a-c-candidate-policy",
+      "date": "2026-11-29",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "V7.0A/B RGB frontend",
+      "summary": "MobileNetV3-Small crop-based heatmap/visibility frontend with confidence checks.",
+      "details": "Section: A. Geometry, data and early recursive baseline\nDate basis: phase-ordered.\n\nObservation: Provided compact CNN landmarks, later used as frozen observations.",
+      "outcome": "Frontend timing and keypoint quality must be kept separate from 3D tracker accuracy.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.0A/B RGB frontend",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-63-v7-10-residual-tail-revi",
+      "parent": "exp-62-v7-10-candidate-swap",
+      "date": "2026-11-30",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "nogo",
+      "topic": "V7.10 residual-tail review",
+      "summary": "Source frames and candidate wrists at frames 54–73.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: phase-ordered.\n\nObservation: Target-near candidate present through 56, missing at 57, briefly back at 58, absent 59–73; the other visible hand continued to be detected ~264–270 px from target proxy.",
+      "outcome": "The 16 remaining severe frames are primarily a target-detection-loss/other-hand case; not proof of pose-model failure on a correct crop.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.10 residual-tail review",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-07-v7-1-mano-integration",
+      "parent": "exp-06-v7-0a-b-rgb-frontend",
+      "date": "2026-11-30",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.1 MANO integration",
+      "summary": "Decode with the exact `manopth.ManoLayer` configuration and inspect state semantics.",
+      "details": "Section: A. Geometry, data and early recursive baseline\nDate basis: phase-ordered.\n\nObservation: Confirmed the 45 pose entries are PCA coefficients and the decoder can reproduce saved geometry under matched settings.",
+      "outcome": "State semantics became a hard contract; no silent 45-PCA to 21-angle reinterpretation.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.1 MANO integration",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-08-v7-2-stability-forensic",
+      "parent": "exp-07-v7-1-mano-integration",
+      "date": "2026-11-30",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.2 stability forensic",
+      "summary": "Inspect recursive state and error modes in saved MANO integration output.",
+      "details": "Section: A. Geometry, data and early recursive baseline\nDate basis: phase-ordered.\n\nObservation: Documented drift and need for controlled interventions.",
+      "outcome": "Created the motivation for V7.3 rollback and depth tests.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.2 stability forensic",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-62-v7-10-candidate-swap",
+      "parent": "exp-61-v7-9-feedback-pilot",
+      "date": "2026-11-30",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "V7.10 candidate swap",
+      "summary": "Internally matched new-capture crops, GT-nearest vs A0-mapped per-frame initialization on `143249 / 932122061900`.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: phase-ordered.\n\nObservation: Absolute mean 573.63→237.00 mm, root-relative 188.03→76.65, >500 frames 56→16; P95/max unchanged.",
+      "outcome": "Candidate selection explains much of this stream's failure, but offline GT choice is not deployable.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.10 candidate swap",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-64-v7-11-conservative-assoc",
+      "parent": "exp-63-v7-10-residual-tail-revi",
+      "date": "2026-11-30",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "V7.11 conservative association",
+      "summary": "Fit-calibrated unique side, 51.71 px/frame continuity, three confirmations; 4 fit folds then frozen two-sequence subject-07 screen.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: phase-ordered.\n\nObservation: Fit retention 84.5% target-available and 0 proxy-wrong accepted. Subject-07 retention only 316/434=72.8%, below 80% gate despite 0 scored wrong accepted.",
+      "outcome": "No-go. 3D replay and live integration correctly skipped.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.11 conservative association",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "g4",
+      "parent": "g3",
+      "date": "2026-12-01",
+      "kind": "decision",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "M1 MANO Parity",
+      "summary": "Locked official manopth config (45 PCA coeffs, rot6d, flat_hand_mean=False).",
+      "details": "Prevented silent semantic error treating PCA coeffs as axis-angles.",
+      "outcome": "Exact seed state/mesh/joint parity on 67 frames.",
+      "artifact": "M1 replay",
+      "files": [
+        "M1 replay"
+      ],
+      "stat": "Decision Hub"
+    },
+    {
+      "id": "exp-09-v7-3a-one-step-rollback",
+      "parent": "g4",
+      "date": "2026-12-01",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "V7.3A one-step rollback",
+      "summary": "On 4,275 saved transitions compare full update, translation rollback and translation-only state.",
+      "details": "Section: B. Depth rules and the early learned updater\nDate basis: phase-ordered.\n\nObservation: CNN translation rollback had sequence-cluster intervals crossing zero; GT-observation rollback was harmful.",
+      "outcome": "One-step result alone did not justify a depth clamp.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.3A one-step rollback",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-15-m2-webcam-lifecycle",
+      "parent": "g4",
+      "date": "2026-12-01",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "M2 webcam lifecycle",
+      "summary": "Replay 2,054 cached webcam frames under A0/A1/A2; insert artificial 1/3/10/52-frame gaps.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: phase-ordered.\n\nObservation: Candidates present 2,046/2,054 natural frames; natural selections identical. A0 reacquired synthetic long gaps immediately; A1 remained LOST; A2 waited one extra frame.",
+      "outcome": "Keep A0 for single-target reference. Artificial gaps did not validate physical recovery.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2 webcam lifecycle",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "ms-14-2026-12-01",
+      "parent": "g4",
+      "date": "2026-12-01",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "M1 saved-state → MANO replay",
+      "summary": "M1 saved-state → MANO replay",
+      "details": "67 frame-aligned outputs decoded via verified manopth ManoLayer settings. Exact seed state, vertex, and joint parity on frames 7–9.",
+      "outcome": "Parity passed",
+      "artifact": "M1 roadmap replay",
+      "files": [
+        "M1 roadmap replay"
+      ],
+      "stat": "milestone"
+    },
+    {
+      "id": "exp-10-v7-3b-signed-z-gate",
+      "parent": "g4",
+      "date": "2026-12-01",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.3B signed-Z gate",
+      "summary": "Audit signed depth then halve only positive camera-Z increments in recursive replay.",
+      "details": "Section: B. Depth rules and the early learned updater\nDate basis: phase-ordered.\n\nObservation: In original development cohort, C0 mean absolute MPJPE 201.30→171.88 mm; C1 198.76→170.05 mm on 1,872 matched frames.",
+      "outcome": "A narrowly defined rule was supported for further confirmation.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.3B signed-Z gate",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-11-v7-3c-frozen-confirmatio",
+      "parent": "g4",
+      "date": "2026-12-01",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.3C frozen confirmation",
+      "summary": "Unchanged positive-Z half-gain on eight separate subject-07 sequences.",
+      "details": "Section: B. Depth rules and the early learned updater\nDate basis: phase-ordered.\n\nObservation: Raw C0 165.31→143.05 mm; weighted C1 161.72→141.38 mm, all eight sequence means better on 1,808 paired post-seed frames/condition. P95 and max remained large.",
+      "outcome": "Development baseline only: GT-seeded, fixed shape; some sequences had participated in frontend checkpoint selection.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.3C frozen confirmation",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-14-m1-saved-state-mano-repl",
+      "parent": "g4",
+      "date": "2026-12-01",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "M1 saved-state→MANO replay",
+      "summary": "Decode 67 C0 half-gain states through V7.1 MANO settings; render video and packets.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: report-dated.\n\nObservation: Seed frames 7–9 matched state, vertices and decoded joints exactly.",
+      "outcome": "Verified state/decoder/render packet interface. It was not live inference; video used nominal 30 FPS.",
+      "artifact": "EXPERIMENT_LEDGER.md · M1 saved-state→MANO replay",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-12-v7-4-learned-update",
+      "parent": "exp-11-v7-3c-frozen-confirmatio",
+      "date": "2026-12-02",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "nogo",
+      "topic": "V7.4 learned update",
+      "summary": "Replace slow geometric update with compact learned recursive updater; compare to frozen C0.",
+      "details": "Section: B. Depth rules and the early learned updater\nDate basis: phase-ordered.\n\nObservation: Update alone 0.92 ms median /1.45 ms P95, yet absolute MPJPE 245.70 vs C0 143.05 mm; all eight sequences worse.",
+      "outcome": "Fast is not useful if recursive state diverges. Experimental no-go.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.4 learned update",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-13-v7-4b-saved-state-diagno",
+      "parent": "exp-12-v7-4-learned-update",
+      "date": "2026-12-02",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.4B saved-state diagnosis",
+      "summary": "Compare C0 and learned recursive states with GT plus one-step GT-prior updates.",
+      "details": "Section: B. Depth rules and the early learned updater\nDate basis: phase-ordered.\n\nObservation: Learned recursive signed X/Y/Z error roughly −40/−33/−53 mm and 72.9° root error vs C0 +9/+7/+86.5 mm and 28.0°. One-step GT-prior state stayed near GT (3.39° root rotation).",
+      "outcome": "Prior-state sensitivity/closed-loop amplification was the likely research issue. No mask-difference explanation on this set.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.4B saved-state diagnosis",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-16-m2b-autonomous-seed",
+      "parent": "exp-15-m2-webcam-lifecycle",
+      "date": "2026-12-03",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "M2B autonomous seed",
+      "summary": "Replace privileged GT seed with image-derived initialization, then frozen W1+half-gain.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: phase-ordered.\n\nObservation: **Corrected** mean absolute MPJPE 390.42 mm, P95 846.29 mm, max 1,190.51 mm on 1,805 scored frames; one stream missed initialization; ~549 ms median fit.",
+      "outcome": "The original aggregate CSV was invalid due column misalignment. The corrected run showed poor camera-only accuracy and CPU speed.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2B autonomous seed",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-18-m2c-palm-roll",
+      "parent": "exp-17-m2c-component-oracle",
+      "date": "2026-12-04",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "M2C palm-roll",
+      "summary": "Deterministic RGB palm-roll at initialization, matched frozen W1 and depth gain.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: phase-ordered.\n\nObservation: Side-explicit parity 31/31 streams. Absolute MPJPE 390.42→318.07 mm, eight/eight sequence means improved, but maximum rose to 1,208.35 mm and root-relative mean improved only five/eight sequences.",
+      "outcome": "Promising heuristic, not a dependable tracker.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2C palm-roll",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-17-m2c-component-oracle",
+      "parent": "exp-16-m2b-autonomous-seed",
+      "date": "2026-12-04",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "M2C component oracle",
+      "summary": "Substitute GT seed components separately.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: phase-ordered.\n\nObservation: GT initial root rotation produced the strongest sustained benefit.",
+      "outcome": "Localized an initializer failure, without creating a deployable GT-based method.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2C component oracle",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-19-m2d-separate-cached-coho",
+      "parent": "exp-18-m2c-palm-roll",
+      "date": "2026-12-05",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "M2D separate cached cohort",
+      "summary": "Palm-roll on another eight subject-07 sequences.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: phase-ordered.\n\nObservation: Apparent 387.19→307.93 mm gain, but cached CNN coordinates were GT-visibility filtered, 41 predictions absent and handedness disagreed with metadata in 28/30 streams.",
+      "outcome": "Downgraded to diagnostic; not a valid independent confirmation.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2D separate cached cohort",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "ms-13-2026-12-06",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-06",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Published corrected research summary through M2E (commit e491fea)",
+      "summary": "Published corrected research summary through M2E (commit e491fea)",
+      "details": "Distinguished invalid GT-visibility-filtered runs (M2D) from independent confirmations.",
+      "outcome": "Committed",
+      "artifact": "git:e491fea",
+      "files": [
+        "git:e491fea"
+      ],
+      "stat": "git-day"
+    },
+    {
+      "id": "exp-20-m2e-frontend-repair",
+      "parent": "exp-19-m2d-separate-cached-coho",
+      "date": "2026-12-06",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "M2E frontend repair",
+      "summary": "Fresh CPU detector and frozen CNN inference without GT-visibility filtering; exploratory side mapping.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: phase-ordered.\n\nObservation: On 1,762 paired frames C0 450.15→392.21 mm palm-roll, all eight groups better; 600 frames still >500 mm, median fit 519.60 ms.",
+      "outcome": "Repair showed a development gain, while side-rule selection on the same cohort blocked independent confirmation.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2E frontend repair",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-21-m2f-frozen-confirmation",
+      "parent": "exp-20-m2e-frontend-repair",
+      "date": "2026-12-07",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "M2F frozen confirmation",
+      "summary": "Fixed mapping and frozen rule on a separate subject-07 cohort.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: report-dated.\n\nObservation: 1,766 paired frames: absolute MPJPE 376.81→273.41 mm, root-relative 77.96→52.14 mm, 8/8 sequence means better; still 315 frames >500 mm, max 1,012.13 mm and ~489.54 ms median fit.",
+      "outcome": "Current geometric development baseline then; not live or unseen-subject validation.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2F frozen confirmation",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "ms-12-2026-12-07",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-07",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "M2F frozen palm-roll confirmation (commit ec1574d)",
+      "summary": "M2F frozen palm-roll confirmation (commit ec1574d)",
+      "details": "1,766 paired subject-07 frames: absolute MPJPE 376.81 → 273.41 mm, root-relative 77.96 → 52.14 mm (8/8 sequences improved). 315 frames still >500 mm; fit ~490 ms median.",
+      "outcome": "Dev baseline",
+      "artifact": "git:ec1574d",
+      "files": [
+        "git:ec1574d"
+      ],
+      "stat": "milestone"
+    },
+    {
+      "id": "exp-22-m2f-tail-audit",
+      "parent": "exp-21-m2f-frozen-confirmation",
+      "date": "2026-12-07",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "M2F tail audit",
+      "summary": "Recount severe frames and inspect streams.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: report-dated.\n\nObservation: 263/315 treatment frames >500 mm had an observation. All five >1,000 mm frames came from `143606 / 932122060857`; first scored state already had ~+761 mm signed Z error.",
+      "outcome": "Gap staleness alone could not explain the tail; seed depth was a major failure.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2F tail audit",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "g5",
+      "parent": "g4",
+      "date": "2026-12-08",
+      "kind": "decision",
+      "tier": 0,
+      "status": "pivot",
+      "topic": "Drop CPU Jacobian Fit",
+      "summary": "Halted reverse-mode Jacobian optimization; pivoted to direct surface updater.",
+      "details": "Jacobian took ~94% of fit time: forward 542 ms vs reverse 549 ms.",
+      "outcome": "Unblocked real-time CPU software loop.",
+      "artifact": "git:d244322..9f40233",
+      "files": [
+        "git:d244322..9f40233"
+      ],
+      "stat": "Decision Hub"
+    },
+    {
+      "id": "exp-24-m2g-seed-fit-split",
+      "parent": "g5",
+      "date": "2026-12-08",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "M2G seed→fit split",
+      "summary": "Replay exact first fit with finite-only masks; separate raw seed, raw W1 fit and half-gain output.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: report-dated.\n\nObservation: Final-state parity 60/60. Mean seed signed Z +240.56 mm; raw fit +~20 mm median Z; half-gain net +~10 mm. No scorable stream's absolute Z improved from seed to output.",
+      "outcome": "Identified depth initialization/fit interaction; no new gain rule justified.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2G seed→fit split",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "ms-11-2026-12-08",
+      "parent": "g5",
+      "date": "2026-12-08",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "M2F tail audit, M2G fixed-side decoder & CPU fit profile (5 commits)",
+      "summary": "M2F tail audit, M2G fixed-side decoder & CPU fit profile (5 commits)",
+      "details": "Commits d244322–9f40233 (current Git HEAD). Restored 486/486 decoder parity via archived side_id. Profiled CPU Jacobian (~94% of fit): forward 542.12 ms vs reverse 548.76 ms — pivoted to direct surface path.",
+      "outcome": "Git HEAD on Dec 08",
+      "artifact": "git:d244322..9f40233",
+      "files": [
+        "git:d244322..9f40233"
+      ],
+      "stat": "milestone"
+    },
+    {
+      "id": "exp-23-m2g-decoder-recheck",
+      "parent": "g5",
+      "date": "2026-12-08",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "M2G decoder recheck",
+      "summary": "Decode saved states with archived fixed `side_id` instead of per-frame labels.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: report-dated.\n\nObservation: 486/486 rows matched M2F to floating-point precision; old wrong-side rule reproduced 118 mismatches >1 mm.",
+      "outcome": "Repaired an audit bug, without claiming tracking improved.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2G decoder recheck",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-25-m2g-cpu-jacobian",
+      "parent": "g5",
+      "date": "2026-12-08",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "M2G CPU Jacobian",
+      "summary": "Same fixed inputs, forward vs reverse differentiation.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: report-dated.\n\nObservation: Exact outputs; forward 542.12 ms median, reverse 548.76 ms. Jacobian was ~94% of sampled stage time.",
+      "outcome": "Do not promote reverse mode; pursue cheap model/direct surface path.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2G CPU Jacobian",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "test-14-m2g-fixed-side-decoder",
+      "parent": "g5",
+      "date": "2026-12-08",
+      "kind": "test",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "M2G fixed-side decoder parity (486 rows)",
+      "summary": "M2G fixed-side decoder parity (486 rows) (pass)",
+      "details": "Archived side_id restored 486/486 floating-point parity after catching 118 wrong-side mismatches >1 mm.",
+      "outcome": "Result: pass",
+      "artifact": "git:d244322..9f40233",
+      "files": [
+        "git:d244322..9f40233"
+      ],
+      "stat": "pass"
+    },
+    {
+      "id": "test-15-m2g-cpu-jacobian-forwa",
+      "parent": "g5",
+      "date": "2026-12-08",
+      "kind": "test",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "M2G CPU Jacobian forward vs reverse",
+      "summary": "M2G CPU Jacobian forward vs reverse (fail)",
+      "details": "Forward 542.12 ms vs reverse 548.76 ms (Jacobian ~94% of fit). No speedup; pivoted to direct surface.",
+      "outcome": "Result: fail",
+      "artifact": "M2G profile",
+      "files": [
+        "M2G profile"
+      ],
+      "stat": "fail"
+    },
+    {
+      "id": "exp-27-m2i-recorded-video-2d",
+      "parent": "exp-26-m2h-cnn-vs-gt-2d",
+      "date": "2026-12-09",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "M2I recorded-video 2D",
+      "summary": "Cached observation replay then later fresh local detector replay through frame source/overlay/API/writer.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: report-dated.\n\nObservation: Cached replay 1,762/2,054 frames rendered, 32.02/85.67 ms median/P95 publication-to-writer age. Owner-reported fresh follow-up processed 1,933/2,054 and fresh A0 on 1,926, with 20.73/36.55 ms detector time.",
+      "outcome": "Presentable recorded-video **2D** prototype, not metric 3D validation or live photon latency.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2I recorded-video 2D",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "ms-10-2026-12-09",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-09",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Live webcam 2D check & M2J GT-seed-Z oracle",
+      "summary": "Live webcam 2D check & M2J GT-seed-Z oracle",
+      "details": "7.86 fresh 2D estimates/s in short live session. M2J GT initial Z dropped palm absolute 245.01 → 106.84 mm (oracle diagnostic only).",
+      "outcome": "Seed Z confirmed",
+      "artifact": "GSFT_LIVE_WEBCAM_AND_M2J_REPORT_20261209.md",
+      "files": [
+        "GSFT_LIVE_WEBCAM_AND_M2J_REPORT_20261209.md"
+      ],
+      "stat": "report"
+    },
+    {
+      "id": "exp-26-m2h-cnn-vs-gt-2d",
+      "parent": "exp-25-m2g-cpu-jacobian",
+      "date": "2026-12-09",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "M2H CNN vs GT-2D",
+      "summary": "Same seeds/solver/gain, swap first-fit observations.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: report-dated.\n\nObservation: C0 half-gain 256.00 vs GT-2D 256.17 mm; palm 245.01 vs 236.63 mm. Reprojection improved while 3D sometimes worsened.",
+      "outcome": "Observation quality was not the sole 3D bottleneck.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2H CNN vs GT-2D",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-28-m2j-gt-seed-z-oracle",
+      "parent": "exp-27-m2i-recorded-video-2d",
+      "date": "2026-12-09",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "M2J GT seed-Z oracle",
+      "summary": "Change only initial Z to GT on 20 scorable streams.",
+      "details": "Section: C. From saved state to camera-only initialization\nDate basis: report-dated.\n\nObservation: Palm half-gain mean absolute 245.01→106.84 mm; all eight sequences improved, but root-relative worsened slightly.",
+      "outcome": "Confirmed depth's contribution; GT seed is not deployable.",
+      "artifact": "EXPERIMENT_LEDGER.md · M2J GT seed-Z oracle",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-29-21-control-oracle-ceilin",
+      "parent": "exp-28-m2j-gt-seed-z-oracle",
+      "date": "2026-12-09",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "gate",
+      "topic": "21-control oracle ceiling",
+      "summary": "Fit held-out frames with GT root/wrist/shape/joints and mesh samples.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: phase-ordered.\n\nObservation: Joint mean roughly 5.88–7.50 mm and vertex mean 7.49–8.90 mm depending on side/shape; surface skinning ~0.629 ms median.",
+      "outcome": "State capacity is sufficient for a pilot; test says nothing about RGB recovery.",
+      "artifact": "EXPERIMENT_LEDGER.md · 21-control oracle ceiling",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "test-13-m2j-gt-initial-z-oracl",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-09",
+      "kind": "test",
+      "tier": 2,
+      "status": "pivot",
+      "topic": "M2J GT initial Z oracle (20 streams)",
+      "summary": "M2J GT initial Z oracle (20 streams) (partial)",
+      "details": "Palm absolute 245.01→106.84 mm (diagnostic oracle only; confirmed depth sensitivity).",
+      "outcome": "Result: partial",
+      "artifact": "M2J report",
+      "files": [
+        "M2J report"
+      ],
+      "stat": "partial"
+    },
+    {
+      "id": "exp-30-rgb-initializer-pilot",
+      "parent": "exp-29-21-control-oracle-ceilin",
+      "date": "2026-12-10",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "RGB initializer pilot",
+      "summary": "MobileNetV3-Small predicts depth, root rotation, q21; 8 epochs, 8,919 train and 1,110 fit-validation crops, subjects 01–06/10.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: phase-ordered.\n\nObservation: In 20-stream/620-frame development replay, depth+rotation arm 237.6→120.2 mm absolute vs palm seed; full-state arm did not improve it. Root-relative remained about 48 mm; W1 still ~548 ms.",
+      "outcome": "Favor depth+rotation seed, not full q21 replacement.",
+      "artifact": "EXPERIMENT_LEDGER.md · RGB initializer pilot",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-31-rgb-initializer-frozen-c",
+      "parent": "exp-30-rgb-initializer-pilot",
+      "date": "2026-12-10",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "RGB initializer frozen confirmation",
+      "summary": "Same checkpoint, separate subject-07 sequences and exact W1 baseline parity.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: phase-ordered.\n\nObservation: 876 paired frames, 30 streams: absolute 443.23→199.97 mm, P95 878.99→405.32, no >500 mm frames; all eight sequence means improved.",
+      "outcome": "Strong same-subject development evidence for depth/rotation, not a deployable tracker.",
+      "artifact": "EXPERIMENT_LEDGER.md · RGB initializer frozen confirmation",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-32-state-to-mesh-bridge-aud",
+      "parent": "exp-31-rgb-initializer-frozen-c",
+      "date": "2026-12-11",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "State-to-mesh bridge audit",
+      "summary": "Direct `HandState` serialization/FK/ManoSurface round trip, PCA bridge and native-left trial.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: phase-ordered.\n\nObservation: Direct path exact; oracle direct mesh ~6 mm joints/8 mm vertices. Frozen q21→MANO-PCA bridge ~122–172 mm vertex error; unverified mirrored-to-native-left conversion ~63–66 mm joint error.",
+      "outcome": "Keep direct surface path; do not integrate PCA bridge or claim native-left parity.",
+      "artifact": "EXPERIMENT_LEDGER.md · State-to-mesh bridge audit",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "g6",
+      "parent": "g5",
+      "date": "2026-12-12",
+      "kind": "decision",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "V7.5 Direct Surface",
+      "summary": "Adopted V7.5 recurrent direct-surface updater as live reference.",
+      "details": "Dropped held-state absolute error 340.29 → 223.86 mm at ~14–16 ms/step.",
+      "outcome": "Live CPU loop hit 21.59 states/s (36.78 ms med).",
+      "artifact": "V7.5 report",
+      "files": [
+        "V7.5 report"
+      ],
+      "stat": "Decision Hub"
+    },
+    {
+      "id": "exp-33-v7-5-direct-surface-upda",
+      "parent": "g6",
+      "date": "2026-12-12",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "V7.5 direct-surface updater",
+      "summary": "Compact recurrent update on render-conditioned prior, right-hand subject-07 streams.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: report-dated.\n\nObservation: 881 scored frames in four groups: initializer held state 340.29→223.86 mm absolute with updater, but root-relative 101.16→108.86 mm worsened; P95 423.74 mm and max 511.18 mm. CPU model step ~14–16 ms, excluding frontend/render.",
+      "outcome": "Became live reference with explicit quality limits.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.5 direct-surface updater",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-36-v7-5-recursive-no-rotati",
+      "parent": "g6",
+      "date": "2026-12-12",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "pivot",
+      "topic": "V7.5 recursive no-rotation",
+      "summary": "Paired replay with every root increment disabled after exact baseline parity.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: phase-ordered.\n\nObservation: Absolute 223.86→225.22 mm and P95 423.74→434.26 worsened; root-relative mean 108.86→101.11 improved.",
+      "outcome": "Mixed result; keep existing rotation update.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.5 recursive no-rotation",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "ms-9-2026-12-12",
+      "parent": "g6",
+      "date": "2026-12-12",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "V7.5 direct-surface recurrent updater becomes live reference",
+      "summary": "V7.5 direct-surface recurrent updater becomes live reference",
+      "details": "881 scored frames across 4 subject-07 groups: initializer held state 340.29 → 223.86 mm absolute. CPU model step ~14–16 ms (excluding frontend/render); root-relative drift remained (108.86 mm).",
+      "outcome": "Live reference",
+      "artifact": "V7.5 run report (2026-12-12)",
+      "files": [
+        "V7.5 run report (2026-12-12)"
+      ],
+      "stat": "milestone"
+    },
+    {
+      "id": "exp-34-v7-5-state-trace-and-see",
+      "parent": "g6",
+      "date": "2026-12-12",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.5 state trace and seed rotation",
+      "summary": "Score 851 observed updates; GT seed-rotation oracle with exact 881-row parity.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: phase-ordered.\n\nObservation: 505/851 updates hurt absolute error. GT seed rotation 223.86→200.96 mm absolute and 108.86→79.35 mm root-relative but only 2/4 sequence-group absolute means improved; orientation drift returned.",
+      "outcome": "Need orientation stability, not another depth clamp or GT-dependent deployment.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.5 state trace and seed rotation",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-35-v7-5-local-rotation-roll",
+      "parent": "g6",
+      "date": "2026-12-12",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.5 local rotation rollback",
+      "summary": "On saved trajectory, retain post-update T/q21 but revert rotation per frame.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: phase-ordered.\n\nObservation: Rollback better on 60.3% absolute and 69.0% root-relative updates; mean changes small.",
+      "outcome": "One-step evidence did not prove recursive benefit.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.5 local rotation rollback",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-39-v7-6-gt-seed-rotation",
+      "parent": "exp-38-v7-6-severe-trace-profil",
+      "date": "2026-12-13",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "V7.6 GT seed rotation",
+      "summary": "Oracle change only seed root rotation after baseline parity.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: report-dated.\n\nObservation: V7.6 206.89→183.78 mm absolute, P95 500.55→341.18, >500 frames 42→0; worst stream still drifted to >100° rotation error later.",
+      "outcome": "Seed helps; recursion remains unstable.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.6 GT seed rotation",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "ms-8-2026-12-13",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-13",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "V7.6 closed-loop recovery pilot & V7.5 60-frame smoke",
+      "summary": "V7.6 closed-loop recovery pilot & V7.5 60-frame smoke",
+      "details": "V7.6 confirmation improved absolute mean (230.96 → 206.89 mm) but kept 42 severe frames unchanged. 60-frame live runtime path/API smoke passed software checks (GET 200 / POST 405).",
+      "outcome": "V7.6 experimental",
+      "artifact": "V7.6 assessment",
+      "files": [
+        "V7.6 assessment",
+        "20261213 smoke dir"
+      ],
+      "stat": "report"
+    },
+    {
+      "id": "exp-37-v7-6-recovery-training",
+      "parent": "exp-36-v7-5-recursive-no-rotati",
+      "date": "2026-12-13",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.6 recovery training",
+      "summary": "Two-epoch closed-loop pilot using fit subjects, separate CPU replays.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: report-dated.\n\nObservation: Original cohort 223.86→203.52 mm absolute; confirmation 230.96→206.89 mm, but 42 severe frames unchanged and root-relative P95 rose.",
+      "outcome": "Freeze experimental checkpoint; V7.5 stays reference.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.6 recovery training",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-38-v7-6-severe-trace-profil",
+      "parent": "exp-37-v7-6-recovery-training",
+      "date": "2026-12-13",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "pivot",
+      "topic": "V7.6 severe trace / profile",
+      "summary": "Replay worst stream and CPU stage profile.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: report-dated.\n\nObservation: Error grew before first gap; 36/42 severe frames still had observations. Sum of serial stage medians ~93 ms; MediaPipe ~39 ms, updater ~14.7 ms, raster ~16.2 ms on two-logical-CPU Colab; initial seed call ~596 ms.",
+      "outcome": "Stage diagnostic, not laptop end-to-end latency. Orientation and global state implicated.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.6 severe trace / profile",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-43-live-v7-5-assembly",
+      "parent": "exp-42-v7-8-frozen-confirmation",
+      "date": "2026-12-13",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "Live V7.5 assembly",
+      "summary": "Frozen initializer, A0, updater, direct surface, local read-only API and recorded-video overlay.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: phase-ordered.\n\nObservation: 60-frame replay 17.36 fresh states/s overall, 21.97/s after first five; API GET 200/POST 405. Mesh followed early then drifted.",
+      "outcome": "Software plumbing succeeded; visual 3D failed.",
+      "artifact": "EXPERIMENT_LEDGER.md · Live V7.5 assembly",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-45-input-mirroring",
+      "parent": "exp-44-first-live-cpu-timing",
+      "date": "2026-12-14",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Input mirroring",
+      "summary": "Same 301-frame right-hand clip original/flipped before detection.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: phase-ordered.\n\nObservation: Left label 301/301 original, Right 301/301 flipped; both initialized 301/301, both drifted. Reflected-back translations diverged greatly.",
+      "outcome": "Mirroring changes detector label but is not a drift fix.",
+      "artifact": "EXPERIMENT_LEDGER.md · Input mirroring",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-48-three-sequence-transform",
+      "parent": "exp-47-calibrated-subject-07-fl",
+      "date": "2026-12-14",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Three-sequence transform/focal A/B/C",
+      "summary": "Original positive fx, flipped negative fx, flipped geometry with positive initializer fx.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: phase-ordered.\n\nObservation: B beat A by 15.9–34.1 mm per sequence; C worsened vs B on all three and root-relative worsened on all 181 frames.",
+      "outcome": "Negative-fx conditioning is a model-input confound; no global rule promoted.",
+      "artifact": "EXPERIMENT_LEDGER.md · Three-sequence transform/focal A/B/C",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "ms-7-2026-12-14",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-14",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Live CPU timing, mirror test, source-dt & focal A/B/C",
+      "summary": "Live CPU timing, mirror test, source-dt & focal A/B/C",
+      "details": "Measured 20.86 fresh states/s and 40.58 ms median read→display-call age on CPU webcam. Ruled out source-time dt mismatch as drift cause; isolated handedness flip & negative-fx confound.",
+      "outcome": "CPU timing verified",
+      "artifact": "20261214 live/mirror/focal outputs",
+      "files": [
+        "20261214 live/mirror/focal outputs"
+      ],
+      "stat": "report"
+    },
+    {
+      "id": "exp-44-first-live-cpu-timing",
+      "parent": "exp-43-live-v7-5-assembly",
+      "date": "2026-12-14",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "First live CPU timing",
+      "summary": "Right-hand webcam section with mesh.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: phase-ordered.\n\nObservation: 326 fresh estimates in 15.63 s (20.86/s); read-to-display-call 40.58/51.56 ms median/P95; detector called hand Left on 323/326 selected frames; mesh floated.",
+      "outcome": "Fast software loop, not validated tracking.",
+      "artifact": "EXPERIMENT_LEDGER.md · First live CPU timing",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-46-source-dt-vs-processing",
+      "parent": "exp-45-input-mirroring",
+      "date": "2026-12-14",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "Source `dt` vs processing `dt`",
+      "summary": "Same clip, both input variants, compare recurrence and independent initializer.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: phase-ordered.\n\nObservation: Source-time `dt` changed states little; recursive reprojection ~424–486 px median, independent initializer ~130–140 px.",
+      "outcome": "Timing mismatch does not explain image drift; recurrence contributes.",
+      "artifact": "EXPERIMENT_LEDGER.md · Source `dt` vs processing `dt`",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-47-calibrated-subject-07-fl",
+      "parent": "exp-46-source-dt-vs-processing",
+      "date": "2026-12-14",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "Calibrated subject-07 flip",
+      "summary": "One 67-scored-frame calibrated sequence with fresh detection.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: phase-ordered.\n\nObservation: Flip improved absolute 424.78→283.42 mm and root rotation 165.60→108.14°, but worsened q21 on all frames.",
+      "outcome": "Development hypothesis only, not global mirror rule.",
+      "artifact": "EXPERIMENT_LEDGER.md · Calibrated subject-07 flip",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "test-10-live-v7-5-cpu-timing-3",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-14",
+      "kind": "test",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "Live V7.5 CPU timing (326 frames)",
+      "summary": "Live V7.5 CPU timing (326 frames) (pass)",
+      "details": "20.86 fresh states/s overall; 40.58/51.56 ms median/P95 read→display-call age. Software timing only.",
+      "outcome": "Result: pass",
+      "artifact": "20261214 live log",
+      "files": [
+        "20261214 live log"
+      ],
+      "stat": "pass"
+    },
+    {
+      "id": "g7",
+      "parent": "g6",
+      "date": "2026-12-15",
+      "kind": "decision",
+      "tier": 0,
+      "status": "nogo",
+      "topic": "Unconditional X/Y Anchor",
+      "summary": "Rejected unconditional wrist X/Y re-anchor; kept OFF by default.",
+      "details": "Helped 51 correct-proxy frames but harmed all 16 wrong-proxy frames (P95 431→515 mm).",
+      "outcome": "Switched live demo to operator click + LOST.",
+      "artifact": "20261215 ablation",
+      "files": [
+        "20261215 ablation"
+      ],
+      "stat": "Decision Hub"
+    },
+    {
+      "id": "ms-6-2026-12-15",
+      "parent": "g7",
+      "date": "2026-12-15",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "nogo",
+      "topic": "Unconditional X/Y wrist re-anchor ablation rejected",
+      "summary": "Unconditional X/Y wrist re-anchor ablation rejected",
+      "details": "Mean 348.57 → 269.90 mm, but P95 worsened 431.74 → 515.26 mm and >500 mm frames rose 0 → 15. 51 proxy-match frames improved; all 16 wrong-proxy frames harmed. Kept OFF by default.",
+      "outcome": "No-go (harm on wrong proxy)",
+      "artifact": "20261215 X/Y ablation",
+      "files": [
+        "20261215 X/Y ablation"
+      ],
+      "stat": "report"
+    },
+    {
+      "id": "exp-49-v7-5-x-y-wrist-anchor-fi",
+      "parent": "g7",
+      "date": "2026-12-15",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.5 X/Y wrist anchor, first cohort",
+      "summary": "Apply translation X/Y correction after each observed update; keep Z/R/q21/hidden.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: report-dated.\n\nObservation: On three cached sequences, 436.50→244.93 mm absolute, all 181 paired frames better, root-relative still ~171 mm.",
+      "outcome": "Promising global-placement intervention, needs safety test under wrong association.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.5 X/Y wrist anchor, first cohort",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-50-matched-proxy-miss-repla",
+      "parent": "g7",
+      "date": "2026-12-15",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "Matched proxy-miss replay",
+      "summary": "New internally matched 74-frame cache, two baseline repeats exact.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: report-dated.\n\nObservation: Mean 348.57→269.90 mm, but P95 431.74→515.26 and 0→15 >500 frames. All 51 proxy-match frames helped; all 16 proxy-disagreement frames harmed.",
+      "outcome": "Unconditional X/Y anchor no-go.",
+      "artifact": "EXPERIMENT_LEDGER.md · Matched proxy-miss replay",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-51-candidate-count-gate",
+      "parent": "exp-50-matched-proxy-miss-repla",
+      "date": "2026-12-16",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "nogo",
+      "topic": "Candidate-count gate",
+      "summary": "Accept anchor only with exactly one candidate.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: phase-ordered.\n\nObservation: On the decisive stream all helpful anchors had two candidates and all harmful anchors one.",
+      "outcome": "Candidate count alone rejected as gate.",
+      "artifact": "EXPERIMENT_LEDGER.md · Candidate-count gate",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-54-manual-selection-and-res",
+      "parent": "exp-53-candidate-aware-state-ma",
+      "date": "2026-12-16",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Manual selection and reset",
+      "summary": "Click target, confirm, LOST/abstain, explicit reselection; paired X/Y and restart controls.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: report-dated.\n\nObservation: Correctly selected stream 370.76→212.84 mm absolute with X/Y, 50 scored pairs; deliberately wrong startup worsened 354.59→577.86 mm. Post-reselection identical fresh seed, X/Y 353.11→202.28 mm over 45 frames but root-relative stayed ~200 mm.",
+      "outcome": "Keep X/Y off by default; restart/withhold mechanism tested on saved streams, multi-sequence safety not established.",
+      "artifact": "EXPERIMENT_LEDGER.md · Manual selection and reset",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "ms-5-2026-12-16",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-16",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Association gate diagnosis & explicit LOST demo protocol",
+      "summary": "Association gate diagnosis & explicit LOST demo protocol",
+      "details": "Rejected candidate-count and causal 265 px wrist gates after cold-start wrong-run poisoning. Adopted operator click-to-select + explicit LOST / mesh withholding as safer runtime protocol.",
+      "outcome": "Safety protocol locked",
+      "artifact": "20261216 association screen",
+      "files": [
+        "20261216 association screen"
+      ],
+      "stat": "report"
+    },
+    {
+      "id": "exp-52-association-feature-caus",
+      "parent": "exp-51-candidate-count-gate",
+      "date": "2026-12-16",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "Association feature / causal wrist gates",
+      "summary": "Fit-subject features and grouped CV, then subject-07 proxy screen.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: phase-ordered.\n\nObservation: Logistic pooled screen retained 97.1% correct and rejected 65.6% wrong, but sequence failures severe. A causal 265 px gate retained 96.7% correct but rejected only 25% wrong on subject 07; a 264.95 px wrong jump poisoned history.",
+      "outcome": "Neither gate safe enough for 3D integration.",
+      "artifact": "EXPERIMENT_LEDGER.md · Association feature / causal wrist gates",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-53-candidate-aware-state-ma",
+      "parent": "exp-52-association-feature-caus",
+      "date": "2026-12-16",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "Candidate-aware state machine",
+      "summary": "Compare all candidates with confirmed wrist history, tentative state, three-frame reconfirmation.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: phase-ordered.\n\nObservation: Training folds had 21/3,370 proxy-wrong selections, but a wrong A0 bootstrap led to a 67-frame wrong run on subject 07.",
+      "outcome": "Good mid-track protection when history correct; unsafe cold start.",
+      "artifact": "EXPERIMENT_LEDGER.md · Candidate-aware state machine",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "test-8-causal-265-px-wrist-ga",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-16",
+      "kind": "test",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "Causal 265 px wrist gate & candidate state machine",
+      "summary": "Causal 265 px wrist gate & candidate state machine (fail)",
+      "details": "Wrong bootstrap caused 67-frame poisoned run; switched demo to explicit operator click + LOST.",
+      "outcome": "Result: fail",
+      "artifact": "20261216 screen",
+      "files": [
+        "20261216 screen"
+      ],
+      "stat": "fail"
+    },
+    {
+      "id": "ms-4-2026-12-19",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-19",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Optical camera / MANO target convention & oracle association audit",
+      "summary": "Optical camera / MANO target convention & oracle association audit",
+      "details": "Official MANO pose decode matched labels to 0.000056 mm mean joint error. Analytic IK through direct surface path achieved ~11.33 mm mean.",
+      "outcome": "Convention verified",
+      "artifact": "20261219 coordinate audit",
+      "files": [
+        "20261219 coordinate audit"
+      ],
+      "stat": "report"
+    },
+    {
+      "id": "exp-55-a0-vs-gt-wrist-oracle-as",
+      "parent": "exp-54-manual-selection-and-res",
+      "date": "2026-12-19",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "A0 vs GT-wrist oracle association",
+      "summary": "Four-sequence matched schedule, select candidate nearest GT wrist only offline.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: report-dated.\n\nObservation: Oracle candidate choice barely changed 3D mean (386.99 vs 387.00 mm under common schedule). A0→common schedule changed update frequency and improved absolute by ~25.76 mm; large errors remained.",
+      "outcome": "Association was not the universal cause of 3D error.",
+      "artifact": "EXPERIMENT_LEDGER.md · A0 vs GT-wrist oracle association",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-56-coordinate-and-target-au",
+      "parent": "exp-55-a0-vs-gt-wrist-oracle-as",
+      "date": "2026-12-19",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "Coordinate and target audit",
+      "summary": "Camera-specific `pose_m`, calibrated betas, optical frame, official MANO decode and analytic IK.",
+      "details": "Section: E. Live integration, source conventions and association\nDate basis: report-dated.\n\nObservation: Official pose decoded joints near 0.000056 mm mean vs labels; IK through direct path ~11.33 mm joint mean. GT-rotation substitution on saved states changed root-relative 184.55→16.77 mm, q21 alone did not help.",
+      "outcome": "Convention passed in audited right-hand stream; RGB root orientation and recurrence were major errors.",
+      "artifact": "EXPERIMENT_LEDGER.md · Coordinate and target audit",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "test-7-official-mano-optical",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-19",
+      "kind": "test",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "Official MANO optical target convention",
+      "summary": "Official MANO optical target convention (pass)",
+      "details": "Decoded joints matched labels within 0.000056 mm mean; analytic IK direct path ~11.33 mm.",
+      "outcome": "Result: pass",
+      "artifact": "20261219 audit",
+      "files": [
+        "20261219 audit"
+      ],
+      "stat": "pass"
+    },
+    {
+      "id": "exp-40-v7-7-rotation-head-fine",
+      "parent": "exp-39-v7-6-gt-seed-rotation",
+      "date": "2026-12-20",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.7 rotation-head fine-tune",
+      "summary": "Freeze all but initializer rotation rows, 8 epochs; compare per-frame and recursive.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: phase-ordered.\n\nObservation: Subject-07 per-frame mean rotation 61.61→61.07°; root-relative 64.92→64.72 mm. Recursive absolute 223.86→223.78 mm, root-relative 108.86→109.64 mm.",
+      "outcome": "No material 3D benefit; no promotion.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.7 rotation-head fine-tune",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "g8",
+      "parent": "g6",
+      "date": "2026-12-21",
+      "kind": "decision",
+      "tier": 0,
+      "status": "pivot",
+      "topic": "GT Rotation Oracle",
+      "summary": "Audited root orientation vs articulation q21 error shares.",
+      "details": "Replacing root rotation alone dropped root-relative error 184.55 → 16.77 mm.",
+      "outcome": "Pinpointed root orientation as #1 bottleneck.",
+      "artifact": "Component audit",
+      "files": [
+        "Component audit"
+      ],
+      "stat": "Decision Hub"
+    },
+    {
+      "id": "ms-3-2026-12-21",
+      "parent": "g8",
+      "date": "2026-12-21",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Saved-state component oracle audit",
+      "summary": "Saved-state component oracle audit",
+      "details": "Substituted GT root rotation into saved four-sequence states: root-relative error dropped 184.55 → 16.77 mm. Isolated root orientation as dominant error component over articulation q21.",
+      "outcome": "Oracle diagnosis",
+      "artifact": "Component audit Colab source",
+      "files": [
+        "Component audit Colab source"
+      ],
+      "stat": "report"
+    },
+    {
+      "id": "test-6-gt-rotation-oracle-com",
+      "parent": "g8",
+      "date": "2026-12-21",
+      "kind": "test",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "GT rotation oracle component audit",
+      "summary": "GT rotation oracle component audit (pass)",
+      "details": "Rotating saved states to GT root lowered root-relative error 184.55→16.77 mm. Pinpointed orientation bottleneck.",
+      "outcome": "Result: pass",
+      "artifact": "Component audit",
+      "files": [
+        "Component audit"
+      ],
+      "stat": "pass"
+    },
+    {
+      "id": "exp-42-v7-8-frozen-confirmation",
+      "parent": "exp-41-v7-8-recurrent-rotation",
+      "date": "2026-12-25",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "nogo",
+      "topic": "V7.8 frozen confirmation",
+      "summary": "Four additional subject-07 groups, 821 scored frames, baseline parity before treatment.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: report-dated.\n\nObservation: Absolute 230.96→221.50 mm, root-relative 79.16→72.76 mm; pooled root-relative P95 170.05→172.04 worsened, 42 >500 frames unchanged.",
+      "outcome": "Mean gain transferred but tail gate failed. V7.5 stayed reference.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.8 frozen confirmation",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-57-v7-8-two-cohort-fair-rep",
+      "parent": "exp-56-coordinate-and-target-au",
+      "date": "2026-12-25",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "nogo",
+      "topic": "V7.8 two-cohort fair replay",
+      "summary": "Fresh-frame vs V7.5/V7.8 on common valid frames and 32 streams.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: report-dated.\n\nObservation: Fresh mean absolute 124.39 mm pilot, 101.89 mm confirmation, below recurrent means. But pilot had 57 >500 frames (55 in one camera); V7.8 confirmation had 43 >500 in another camera.",
+      "outcome": "Complementary failures; no unconditional winner.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.8 two-cohort fair replay",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "ms-2-2026-12-25",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-25",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "pivot",
+      "topic": "V7.8 failure forensics & complementary tail trace",
+      "summary": "V7.8 failure forensics & complementary tail trace",
+      "details": "Verified saved forensic artifacts tracing complementary fresh-frame vs recurrent failures. V7.10/V7.11 (exact Dec day unverified): GT candidate swap cut 573.63 → 237.00 mm (oracle), while auto gate retained 72.8% (<80% gate).",
+      "outcome": "Diagnostic complete",
+      "artifact": "V7.8 fresh-tab follow-up",
+      "files": [
+        "V7.8 fresh-tab follow-up",
+        "V7.10–V7.11 reports"
+      ],
+      "stat": "report"
+    },
+    {
+      "id": "exp-41-v7-8-recurrent-rotation",
+      "parent": "exp-40-v7-7-rotation-head-fine",
+      "date": "2026-12-25",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "V7.8 recurrent rotation recovery",
+      "summary": "Two fixed epochs on fit subjects, train only root-rotation output rows; matched 881-frame pilot.",
+      "details": "Section: D. Direct 21-control surface and RGB initialization\nDate basis: report-dated.\n\nObservation: Absolute 223.86→211.70 mm, root-relative 108.86→88.94 mm, 4 >500 frames→0; root-relative P95 confidence interval included zero.",
+      "outcome": "Freeze experimental; do not promote on pilot alone.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.8 recurrent rotation recovery",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-58-hybrid-restart-signal-sc",
+      "parent": "exp-57-v7-8-two-cohort-fair-rep",
+      "date": "2026-12-25",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "Hybrid/restart signal screen",
+      "summary": "Fit-subject post-gap threshold search.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: phase-ordered.\n\nObservation: Only 17 scorable post-gap observations; saved artifact declared insufficient events and no threshold.",
+      "outcome": "No selective hybrid was run; an interim 53.42 px threshold was withdrawn.",
+      "artifact": "EXPERIMENT_LEDGER.md · Hybrid/restart signal screen",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-59-v7-8-forensic-traces",
+      "parent": "exp-58-hybrid-restart-signal-sc",
+      "date": "2026-12-25",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "V7.8 forensic traces",
+      "summary": "Inspect two decisive right-hand cameras.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: report-dated.\n\nObservation: Fresh-frame wrong stream selected wrist 188–241 px from GT proxy while crop/wrist moved smoothly. V7.8 severe stream was wrong before a three-frame gap and failed to recover when fresh-frame returned near GT.",
+      "outcome": "Needed richer all-candidate evidence; trace alone could not prove identity or root cause.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.8 forensic traces",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "test-4-v7-10-gt-assisted-cand",
+      "parent": "exp-69-rgb-state-corrector",
+      "date": "2026-12-25",
+      "kind": "test",
+      "tier": 2,
+      "status": "pivot",
+      "topic": "V7.10 GT-assisted candidate swap (oracle)",
+      "summary": "V7.10 GT-assisted candidate swap (oracle) (partial)",
+      "details": "573.63→237.00 mm on decisive stream; isolated 16 remaining frames to detector target-hand loss. Oracle only.",
+      "outcome": "Result: partial",
+      "artifact": "V7.10 report",
+      "files": [
+        "V7.10 report"
+      ],
+      "stat": "partial"
+    },
+    {
+      "id": "g9",
+      "parent": "g8",
+      "date": "2026-12-26",
+      "kind": "decision",
+      "tier": 0,
+      "status": "nogo",
+      "topic": "V7.9 Local Feedback",
+      "summary": "Cancelled full-corpus V7.9 training after paired 32-stream replay.",
+      "details": "Spatial image feedback tied matched global-feature control (180.9 vs 180.6 mm).",
+      "outcome": "Avoided wasting compute on zero-gain complexity.",
+      "artifact": "V7.9 report",
+      "files": [
+        "V7.9 report"
+      ],
+      "stat": "Decision Hub"
+    },
+    {
+      "id": "ms-1-2026-12-26",
+      "parent": "g9",
+      "date": "2026-12-26",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "nogo",
+      "topic": "V7.9 local image-feedback pilot & matched global control",
+      "summary": "V7.9 local image-feedback pilot & matched global control",
+      "details": "Trained matched spatially sampled feedback and global-feature control (2 epochs each). 32-stream / 2,336-frame CPU replay: pilot 180.6 vs 180.9 mm; confirmation 203.3 vs 203.4 mm — tied control. Local image feedback added no measurable gain over control; skipped full-corpus training.",
+      "outcome": "No-go (no promotion)",
+      "artifact": "V7.9 complete report",
+      "files": [
+        "V7.9 complete report",
+        "EXPERIMENT_LEDGER.md"
+      ],
+      "stat": "report"
+    },
+    {
+      "id": "exp-61-v7-9-feedback-pilot",
+      "parent": "g9",
+      "date": "2026-12-26",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "V7.9 feedback pilot",
+      "summary": "Train matched spatially sampled image-feedback and globally pooled control (two epochs each), then 32-stream/2,336-frame CPU replay.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: report-dated.\n\nObservation: Pilot control/feedback 180.6/180.9 mm; confirmation 203.3/203.4 mm absolute. Root-relative mean across cohorts worse than V7.8; feedback did not beat control.",
+      "outcome": "No-go for local image-feedback update; no full-corpus training.",
+      "artifact": "EXPERIMENT_LEDGER.md · V7.9 feedback pilot",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-60-targeted-candidate-captu",
+      "parent": "exp-59-v7-8-forensic-traces",
+      "date": "2026-12-27",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Targeted candidate capture / V7.10 parity",
+      "summary": "1,760 frames across 24 streams; save all candidate wrists/landmarks/crops/transform/times.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: phase-ordered.\n\nObservation: Candidate availability 1,361/1,760. Of 592 decisive frames, 194 exact crop matches, 188 pixel mismatches, 72 transform mismatches, 11 candidate mismatches, 127 no archived observation.",
+      "outcome": "New capture was not archived-input parity; no matched model score on it.",
+      "artifact": "EXPERIMENT_LEDGER.md · Targeted candidate capture / V7.10 parity",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "g10",
+      "parent": "g8",
+      "date": "2026-12-28",
+      "kind": "decision",
+      "tier": 0,
+      "status": "gate",
+      "topic": "2D Corrector → Gate 1",
+      "summary": "Rejected 2D landmark state corrector; opened Gate 1 data/measurement plan.",
+      "details": "2D fit improved 37.8→30.7 px but root-relative 3D worsened 58.2→64.1 mm (tail 0→3).",
+      "outcome": "Subjects 08–09 stay sealed pending Gate 1–4.",
+      "artifact": "session:20261228_140358",
+      "files": [
+        "session:20261228_140358"
+      ],
+      "stat": "Decision Hub"
+    },
+    {
+      "id": "exp-66-fresh-frame-live-retry",
+      "parent": "g10",
+      "date": "2026-12-28",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "nogo",
+      "topic": "Fresh-frame live retry",
+      "summary": "Reinitialize each confirmed frame; 777 read/493 fresh states.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: phase-ordered.\n\nObservation: 21.59 fresh states/s confirmed, 36.78/43.07 ms median/P95 read-to-display-call. But median non-wrist landmark residual ~130 px, first confirmed ~148 px.",
+      "outcome": "Removed accumulation but live mesh quality still failed.",
+      "artifact": "EXPERIMENT_LEDGER.md · Fresh-frame live retry",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-69-rgb-state-corrector",
+      "parent": "g10",
+      "date": "2026-12-28",
+      "kind": "experiment",
+      "tier": 1,
+      "status": "nogo",
+      "topic": "RGB state corrector",
+      "summary": "Frozen initializer + 2D landmark vector → bounded T/R/q21 corrections, trained 892 rows and fit-validated on 218, then subject-07 1,553 paired GT-valid frames.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: phase-ordered.\n\nObservation: Absolute mean 86.96→86.66 mm, root-relative 58.20→64.09 mm, severe frames 0→3; MediaPipe reprojection 37.79→30.65 px. Webcam 2D residual 106.57→80.35 px, still visually misaligned.",
+      "outcome": "**No-go** for live or full-corpus training: image fit gain did not become reliable 3D pose.",
+      "artifact": "EXPERIMENT_LEDGER.md · RGB state corrector",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "ms-0-2026-12-28",
+      "parent": "g10",
+      "date": "2026-12-28",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "nogo",
+      "topic": "Instrumented webcam audit, 2D fit ceiling & state corrector no-go",
+      "summary": "Instrumented webcam audit, 2D fit ceiling & state corrector no-go",
+      "details": "12:13 retry: 21.59 fresh states/s while confirmed, 36.78 ms read→display-call median, ~130 px non-wrist residual (visual quality fail). 14:03 session (20261228_140358): 318 frames / 148 confirmed states; 148/148 crop/transform/state parity; mirror reflection worsened alignment. 6-frame 2D fit ceiling dropped residual 107.50 → 6.40 px, proving geometry can fit 2D landmarks. Learned 2D state corrector worsened root-relative 3D (58.20 → 64.09 mm) and severe frames (0 → 3); rejected as no-go.",
+      "outcome": "Parity pass · 3D corrector no-go",
+      "artifact": "session:20261228_121333",
+      "files": [
+        "session:20261228_121333",
+        "session:20261228_140358",
+        "EXPERIMENT_LEDGER.md"
+      ],
+      "stat": "session"
+    },
+    {
+      "id": "exp-65-operator-initialized-v7",
+      "parent": "g10",
+      "date": "2026-12-28",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "Operator-initialized V7.5 live",
+      "summary": "Clicked hand, recurrent update, inspect saved overlays.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: phase-ordered.\n\nObservation: Click confirmed; projected mesh wrist drifted ~84 px by frame 175 and ~145 px by frame 180.",
+      "outcome": "Drift followed successful selection; click path was not the immediate cause.",
+      "artifact": "EXPERIMENT_LEDGER.md · Operator-initialized V7.5 live",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "exp-67-instrumented-webcam-crop",
+      "parent": "g10",
+      "date": "2026-12-28",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "Instrumented webcam/crop audit",
+      "summary": "Save 318 clean frames, candidates, crops, state, projections; 148 confirmed.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: report-dated.\n\nObservation: 148/148 crop/transform and initializer state parity; original non-wrist residual 128.97 px, consistently reflected 140.60 px. Audit logging lowered confirmed fresh rate to 9.30/s and caused a 1.62 s stall.",
+      "outcome": "Crop reconstruction and global mirror did not explain pose error; instrumented timing not clean speed pass.",
+      "artifact": "EXPERIMENT_LEDGER.md · Instrumented webcam/crop audit",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "report-dated"
+    },
+    {
+      "id": "exp-68-six-frame-2d-fit-ceiling",
+      "parent": "g10",
+      "date": "2026-12-28",
+      "kind": "experiment",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "Six-frame 2D fit ceiling",
+      "summary": "Optimize depth, root rotation, q21 to MediaPipe landmarks with fixed shape.",
+      "details": "Section: F. Final comparative, frontend and live pose studies\nDate basis: phase-ordered.\n\nObservation: Mean non-wrist residual 107.50→6.40 px, four/six optimizer convergence flags. Rotation substitution alone 107.50→51.73 px; depth+rotation 27.27 px.",
+      "outcome": "Geometry can explain 2D observations; 2D fit is underconstrained and not 3D GT.",
+      "artifact": "EXPERIMENT_LEDGER.md · Six-frame 2D fit ceiling",
+      "files": [
+        "EXPERIMENT_LEDGER.md",
+        "DATED_DEVELOPMENT_TIMELINE.md"
+      ],
+      "stat": "phase-ordered"
+    },
+    {
+      "id": "test-0-state-corrector-1-553",
+      "parent": "g10",
+      "date": "2026-12-28",
+      "kind": "test",
+      "tier": 2,
+      "status": "nogo",
+      "topic": "State corrector (1,553 paired frames)",
+      "summary": "State corrector (1,553 paired frames) (fail)",
+      "details": "2D fit improved (37.79→30.65 px) but root-relative 3D worsened 58.20→64.09 mm and >500 mm frames 0→3. No-go.",
+      "outcome": "Result: fail",
+      "artifact": "EXPERIMENT_LEDGER.md",
+      "files": [
+        "EXPERIMENT_LEDGER.md"
+      ],
+      "stat": "fail"
+    },
+    {
+      "id": "test-1-webcam-crop-state-pari",
+      "parent": "g10",
+      "date": "2026-12-28",
+      "kind": "test",
+      "tier": 2,
+      "status": "pivot",
+      "topic": "Webcam crop/state parity & 2D fit ceiling",
+      "summary": "Webcam crop/state parity & 2D fit ceiling (partial)",
+      "details": "148/148 crop/state parity passed; 6-frame offline 2D fit 107.50→6.40 px. Live visual residual 128.97 px.",
+      "outcome": "Result: partial",
+      "artifact": "session:20261228_140358",
+      "files": [
+        "session:20261228_140358"
+      ],
+      "stat": "partial"
+    }
+  ],
+  "why": {
+    "filled": false,
+    "placeholder": "Space reserved for why I started GSFT — what pulled me from simple webcam tracking into parametric MANO hand geometry, skinning math, and controlled experiments. I'll fill this in shortly."
+  },
+  "essential": {
+    "headline": "Turning a plain webcam video of a hand into a smooth, articulated 3D surface — measured honestly against what still breaks.",
+    "question": "Can a lightweight CPU-friendly model reconstruct a convincing 3D hand from ordinary camera frames, and where exactly does the math stop working in the wild?",
+    "plainSummary": "Conventional 2D hand trackers lose depth and flicker during fast motion or twisting. GSFT models the hand as a structured 3D puppet (position, rotation, and 21 finger joints) covered in a smooth skin mesh. Drawing the skinned surface is already super fast (~1 ms on CPU), while making the predicted 3D pose stay accurate on unseen live webcams is still the open research challenge.",
+    "points": [
+      {
+        "label": "The Problem",
+        "text": "Flat 2D dots don't tell you how a hand is turned in space. Guessing 3D shape from a single flat photo is ambiguous — many hand angles project to nearly the same pixels."
+      },
+      {
+        "label": "How It Works (Simply)",
+        "text": "A detector finds 21 landmarks, a small neural net estimates an initial 3D hand pose, a smooth mathematical skin wraps around those bones in under a millisecond, and every test session is logged with exact residuals."
+      },
+      {
+        "label": "What Changed After Measuring",
+        "text": "Building a 6-frame optimization check proved the hand geometry itself CAN match 2D landmarks closely (107.5 → 6.4 px), shifting blame away from the mesh and onto how the neural net predicts 3D depth on webcam crops."
+      },
+      {
+        "label": "Honest Failures & Limits",
+        "text": "Several tempting ideas failed under controlled replay: V7.9 local image feedback tied its control, autonomous hand re-selection lost tracks too often (72.8% vs 80% bar), and a learned 2D corrector actually worsened 3D error (58.2 → 64.1 mm). I kept them documented as no-gos."
+      }
+    ],
+    "analogy": "Imagine fitting a wooden artist's mannequin inside a silhouette photo: the mannequin joints move instantaneously (~1 ms), but guessing the exact wrist depth from a single photo without peeking at the sides is the genuinely hard puzzle."
+  },
+  "demo": {
+    "kind": "gif",
+    "src": "./assets/demos/gsft-demo.gif?v=14",
+    "durationSec": 23,
+    "label": "23s Real Project Demo · hm_ex/main.py + MANO_RIGHT.pkl",
+    "caption": "Rendered directly by hm_ex/main.py using real MANO_RIGHT.pkl (778 verts / 1,538 faces), FK skeleton, K-G-R radial whiskers & clearance stalks — followed by real deterministic_simulation.png and phase0_sanity_overlay.png validation outputs.",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Write hello",
+        "pose": "hello"
+      },
+      {
+        "t": 6,
+        "label": "Open / Wave",
+        "pose": "wave"
+      },
+      {
+        "t": 12,
+        "label": "Pinch / Point",
+        "pose": "pinch"
+      },
+      {
+        "t": 17,
+        "label": "Grasp",
+        "pose": "grasp"
+      }
+    ]
+  },
+  "compute": {
+    "title": "Chunked Training on Free Colab T4 & Local CPU Inference.",
+    "summary": "Without dedicated local VRAM, heavy InterHand2.6M and MANO experiments run inside free Google Colab T4 (sm_75, 16 GB) and Kaggle limits while keeping live tracking, FK, skinning, and replay audits lean enough for everyday laptop CPU.",
+    "points": [
+      {
+        "label": "Chunking Around ~4h Limits",
+        "text": "Built resumable chunk runners (phase6_chunk_runner.py, phase6_train_chunks.ps1) and Colab scripts (phase2_oof_gated_refiner_colab.py, phase8_colab_runner.py) so training checkpoints cleanly before session drops."
+      },
+      {
+        "label": "Precomputed Feature Caches",
+        "text": "Cached crops, landmarks, and intermediate dataset tensors (phase8_precompute_cache.py) to avoid burning scarce T4 GPU minutes repeating CPU preprocessing across ablations."
+      },
+      {
+        "label": "CPU-First Runtime Budget",
+        "text": "Direct surface skinning (~0.6-1 ms), 21.59 fresh states/s while confirmed, and offline 32-stream CPU replays allow controlled go/no-go checks locally without waiting for cloud GPU queues."
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-vibe="space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Built to Learn | outrajas.tech (v1.0)</title>
+  <meta name="description" content="Practice and learning systems by Ojas Apratim: Active Recon (63 .py files), CompiSMART (first RAG), and University ERP (24,410 LOC)." />
+  <meta property="og:title" content="Built to Learn | outrajas.tech" />
+  <meta property="og:description" content="Active Recon, CompiSMART, and University ERP with verified repository statistics and source snapshots." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#050608" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=18" />
+</head>
+<body class="has-cinema-stage has-boundless-page has-archive-split">
+  <a class="skip-link" href="#archiveRoot">Skip to learning projects</a>
+  <canvas id="fluidCanvas" class="fluid-bg" aria-hidden="true"></canvas>
+
+  <!-- Right-side pinned live animated pipeline stage (fallback for no local frontend server) -->
+  <div class="archive-bg-stage" id="archiveBgStage" aria-hidden="true">
+    <canvas id="archiveStageCanvas" class="archive-stage-canvas"></canvas>
+    <span class="archive-bg-tag mono" id="archiveBgTag">01 · ACTIVE RECON — LIVE COMPILER ANIMATION</span>
+  </div>
+  <div class="boundless-scrim" aria-hidden="true"></div>
+
+  <header class="site-header header-cinema" id="siteHeader">
+    <a class="brand" href="./index.html" aria-label="outrajas.tech home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>outrajas.tech</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="./index.html">Home</a>
+      <a href="./konnekt.html">Konnekt</a>
+      <a href="./hand-tracker.html">Hand Tracker</a>
+      <a class="is-current" href="./archive.html">Built to Learn</a>
+      <a href="./explorations.html">Explorations</a>
+      <a href="./index.html#contact">Contact</a>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn" id="vibeToggle" type="button"><span class="tool-dot" aria-hidden="true"></span><span id="vibeLabel">Space</span></button>
+      <button class="tool-btn" id="perfToggle" type="button"><span id="perfLabel">Full</span></button>
+      <a class="nav-resume" href="./resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    </div>
+    <i class="scroll-progress" id="scrollProg" aria-hidden="true"></i>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" hidden>
+    <a href="./index.html">Home</a>
+    <a href="./konnekt.html">Konnekt Pipeline</a>
+    <a href="./hand-tracker.html">Hand Tracker</a>
+    <a href="./archive.html">Built to Learn</a>
+    <a href="./explorations.html">Explorations</a>
+    <a href="./index.html#contact">Contact</a>
+    <a href="./resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+  </nav>
+
+  <main class="boundless-main">
+    <section class="boundless-hero">
+      <p class="mono kicker">Practice Archive · Ranked by Engineering Rigour</p>
+      <h1 class="giant-title">Built to Learn</h1>
+      <p class="boundless-summary">Supporting systems that built the habits behind Konnekt and GSFT. Includes verified repository file counts, LOC measurements, real source snapshots on the right, and honest status boundaries.</p>
+      <div class="archive-jumps mono">
+        <a href="#jyada">01 · Active Recon (63 .py / 2,954 LOC)</a>
+        <a href="#compismart">02 · CompiSMART (First RAG)</a>
+        <a href="#erp">03 · University ERP (137 files / 24,410 LOC)</a>
+      </div>
+    </section>
+
+    <div id="archiveRoot" class="boundless-archive-stack" aria-live="polite">
+      <p class="mono muted-txt">Loading practice systems…</p>
+    </div>
+
+    <nav class="boundless-next-bar" aria-label="Premier projects">
+      <a href="./konnekt.html">
+        <span class="mono kicker" style="margin:0;">Premier System 01</span>
+        <strong>Konnekt Pipeline →</strong>
+      </a>
+      <a href="./hand-tracker.html" class="mono text-link">GSFT Hand Tracker ↗</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer mono">
+    <span>© <span id="year">2026</span> Ojas Apratim · outrajas.tech · Release v1.0</span>
+    <span><a href="./index.html">← Home</a></span>
+  </footer>
+
+  <script type="module" src="./scripts/archive_page.js?v=17"></script>
+</body>
+</html>

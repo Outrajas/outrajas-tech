@@ -1,0 +1,419 @@
+{
+  "slug": "compismart",
+  "order": 3,
+  "tier": "learning",
+  "title": "CompiSMART",
+  "short": "CompiSMART RAG",
+  "alias": "First implemented & optimized RAG",
+  "kicker": "FIRST IMPLEMENTED & OPTIMIZED RAG",
+  "summary": "My first end-to-end implemented and optimized RAG application — FastAPI + React/Vite analyzing YouTube videos and Instagram Reels with transcript chunking, BGE embeddings, Qdrant retrieval, and LangGraph citations, refactored to isolate active dataset queries over shared global caches.",
+  "caveat": "Inspected repo is a shallow 1-commit checkout (2026-06-02). Earlier CV percentage claims (40% latency / 30% cost) are omitted here because no verified benchmark log was present in the snapshot.",
+  "repo": "https://github.com/Outrajas/compiSMART",
+  "stack": [
+    "FastAPI",
+    "React",
+    "Vite",
+    "Qdrant",
+    "SQLite",
+    "LangGraph",
+    "LangChain",
+    "Docker"
+  ],
+  "metrics": [
+    {
+      "value": "2",
+      "label": "Platforms",
+      "note": "YouTube + Instagram"
+    },
+    {
+      "value": "2",
+      "label": "Storage layers",
+      "note": "SQLite + Qdrant"
+    },
+    {
+      "value": "2.8 GB",
+      "label": "Docker image note",
+      "note": "Torch/Whisper weight"
+    },
+    {
+      "value": "Missing",
+      "label": "Benchmark log",
+      "note": "shallow snapshot"
+    }
+  ],
+  "architecture": [
+    {
+      "step": "01 Ingest",
+      "detail": "YouTube / Instagram URL"
+    },
+    {
+      "step": "02 Extract",
+      "detail": "Metadata + transcript"
+    },
+    {
+      "step": "03 Cache",
+      "detail": "Global SQLite + BGE embeddings"
+    },
+    {
+      "step": "04 Scope",
+      "detail": "dataset_videos membership filter"
+    },
+    {
+      "step": "05 Retrieve",
+      "detail": "Scoped Qdrant chunks"
+    },
+    {
+      "step": "06 Answer",
+      "detail": "LangGraph + citations"
+    },
+    {
+      "step": "07 Explore",
+      "detail": "React analytics & chat"
+    }
+  ],
+  "learned": [
+    "Why global embedding/transcript caches must be decoupled from active dataset membership to stop cross-session RAG contamination.",
+    "How LangGraph retrieval routing, chunking, and BGE indexing interact with messy real-world platform APIs (YouTube vs Instagram).",
+    "Why Torch/Transformers/Whisper bloat container images (2.8 GB) and must be separated from lightweight API serving."
+  ],
+  "progress": {
+    "percent": 70,
+    "phase": "Learning · First RAG",
+    "next": "Run reproducible latency/cost benchmark log and trim 2.8 GB container image.",
+    "blockers": [
+      "No verified latency/cost benchmark artifact in shallow snapshot.",
+      "2.8 GB image size from Torch/Transformers/Whisper/CUDA dependencies."
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-06-02",
+      "kind": "git-day",
+      "summary": "Visible shallow snapshot commit (88b5699 — Demo cookie support)",
+      "steps": [
+        "Single commit visible in shallow checkout; does not represent complete dev history."
+      ],
+      "artifacts": [
+        "git:88b5699"
+      ],
+      "status": "Snapshot"
+    },
+    {
+      "date": "2026-05-20",
+      "kind": "report",
+      "summary": "Dataset-isolation optimization (date approximate from README)",
+      "steps": [
+        "Added datasets & dataset_videos tables so Dataset B queries never leak Dataset A videos while preserving global transcript/embedding cache reuse."
+      ],
+      "artifacts": [
+        "backend/app/db/sqlite.py",
+        "OVERVIEW_AND_EVIDENCE.md"
+      ],
+      "status": "Implemented"
+    }
+  ],
+  "tests": [
+    {
+      "date": "2026-06-02",
+      "name": "Dataset-scoping architecture review",
+      "result": "pass",
+      "notes": "Source confirms dataset_id filtering across analytics routes and SQLite membership tables.",
+      "artifact": "backend/app/db/sqlite.py"
+    },
+    {
+      "date": "2026-06-02",
+      "name": "End-to-end latency & retrieval benchmark",
+      "result": "partial",
+      "notes": "README sets <10s target; no measured benchmark log present in repo snapshot.",
+      "artifact": "README.md"
+    }
+  ],
+  "sources": [
+    {
+      "label": "GitHub repository (Outrajas/compiSMART)",
+      "url": "https://github.com/Outrajas/compiSMART"
+    },
+    {
+      "label": "Evidence dossier: OVERVIEW_AND_EVIDENCE.md",
+      "url": ""
+    }
+  ],
+  "worklog": [
+    {
+      "date": "2026-06-02",
+      "type": "test",
+      "title": "Dataset-scoping architecture review",
+      "detail": "Source confirms dataset_id filtering across analytics routes and SQLite membership tables.",
+      "badge": "pass"
+    },
+    {
+      "date": "2026-06-02",
+      "type": "test",
+      "title": "End-to-end latency & retrieval benchmark",
+      "detail": "README sets <10s target; no measured benchmark log present in repo snapshot.",
+      "badge": "partial"
+    },
+    {
+      "date": "2026-06-02",
+      "type": "experiment",
+      "title": "Visible shallow snapshot commit (88b5699 — Demo cookie support)",
+      "detail": "Single commit visible in shallow checkout; does not represent complete dev history.",
+      "badge": "git-day"
+    },
+    {
+      "date": "2026-05-20",
+      "type": "note",
+      "title": "Dataset-isolation optimization (date approximate from README)",
+      "detail": "Added datasets & dataset_videos tables so Dataset B queries never leak Dataset A videos while preserving global transcript/embedding cache reuse.",
+      "badge": "report"
+    }
+  ],
+  "steps": [
+    {
+      "id": "arch-0-01-ingest",
+      "parent": null,
+      "date": "2026-05-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "01 Ingest",
+      "summary": "YouTube / Instagram URL",
+      "details": "Core architecture stage `01 Ingest` in CompiSMART: YouTube / Instagram URL.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/compiSMART",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-1-02-extract",
+      "parent": "arch-0-01-ingest",
+      "date": "2026-05-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "02 Extract",
+      "summary": "Metadata + transcript",
+      "details": "Core architecture stage `02 Extract` in CompiSMART: Metadata + transcript.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/compiSMART",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-2-03-cache",
+      "parent": "arch-1-02-extract",
+      "date": "2026-05-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "03 Cache",
+      "summary": "Global SQLite + BGE embeddings",
+      "details": "Core architecture stage `03 Cache` in CompiSMART: Global SQLite + BGE embeddings.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/compiSMART",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-3-04-scope",
+      "parent": "arch-2-03-cache",
+      "date": "2026-05-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "04 Scope",
+      "summary": "dataset_videos membership filter",
+      "details": "Core architecture stage `04 Scope` in CompiSMART: dataset_videos membership filter.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/compiSMART",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-4-05-retrieve",
+      "parent": "arch-3-04-scope",
+      "date": "2026-05-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "05 Retrieve",
+      "summary": "Scoped Qdrant chunks",
+      "details": "Core architecture stage `05 Retrieve` in CompiSMART: Scoped Qdrant chunks.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/compiSMART",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-5-06-answer",
+      "parent": "arch-4-05-retrieve",
+      "date": "2026-05-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "06 Answer",
+      "summary": "LangGraph + citations",
+      "details": "Core architecture stage `06 Answer` in CompiSMART: LangGraph + citations.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/compiSMART",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-6-07-explore",
+      "parent": "arch-5-06-answer",
+      "date": "2026-05-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "07 Explore",
+      "summary": "React analytics & chat",
+      "details": "Core architecture stage `07 Explore` in CompiSMART: React analytics & chat.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/compiSMART",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "ms-1-2026-05-20",
+      "parent": "ms-0-2026-06-02",
+      "date": "2026-05-20",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Dataset-isolation optimization (date approximate from README)",
+      "summary": "Dataset-isolation optimization (date approximate from README)",
+      "details": "Added datasets & dataset_videos tables so Dataset B queries never leak Dataset A videos while preserving global transcript/embedding cache reuse.",
+      "outcome": "Implemented",
+      "artifact": "backend/app/db/sqlite.py",
+      "files": [
+        "backend/app/db/sqlite.py",
+        "OVERVIEW_AND_EVIDENCE.md"
+      ],
+      "stat": "report"
+    },
+    {
+      "id": "learn-0",
+      "parent": "arch-0-01-ingest",
+      "date": "2026-06-02",
+      "kind": "insight",
+      "tier": 1,
+      "status": "pivot",
+      "topic": "Why global embedding/transcript caches must …",
+      "summary": "Why global embedding/transcript caches must be decoupled from active dataset membership to stop cross-session RAG contamination.",
+      "details": "Key engineering takeaway from CompiSMART: Why global embedding/transcript caches must be decoupled from active dataset membership to stop cross-session RAG contamination.",
+      "outcome": "Carried into later flagship builds",
+      "artifact": "CompiSMART",
+      "files": [],
+      "stat": "lesson"
+    },
+    {
+      "id": "learn-1",
+      "parent": "arch-1-02-extract",
+      "date": "2026-06-02",
+      "kind": "insight",
+      "tier": 1,
+      "status": "pivot",
+      "topic": "How LangGraph retrieval routing, chunking, a…",
+      "summary": "How LangGraph retrieval routing, chunking, and BGE indexing interact with messy real-world platform APIs (YouTube vs Instagram).",
+      "details": "Key engineering takeaway from CompiSMART: How LangGraph retrieval routing, chunking, and BGE indexing interact with messy real-world platform APIs (YouTube vs Instagram).",
+      "outcome": "Carried into later flagship builds",
+      "artifact": "CompiSMART",
+      "files": [],
+      "stat": "lesson"
+    },
+    {
+      "id": "learn-2",
+      "parent": "arch-2-03-cache",
+      "date": "2026-06-02",
+      "kind": "insight",
+      "tier": 1,
+      "status": "pivot",
+      "topic": "Why Torch/Transformers/Whisper bloat contain…",
+      "summary": "Why Torch/Transformers/Whisper bloat container images (2.8 GB) and must be separated from lightweight API serving.",
+      "details": "Key engineering takeaway from CompiSMART: Why Torch/Transformers/Whisper bloat container images (2.8 GB) and must be separated from lightweight API serving.",
+      "outcome": "Carried into later flagship builds",
+      "artifact": "CompiSMART",
+      "files": [],
+      "stat": "lesson"
+    },
+    {
+      "id": "ms-0-2026-06-02",
+      "parent": "arch-6-07-explore",
+      "date": "2026-06-02",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Visible shallow snapshot commit (88b5699 — Demo cookie support)",
+      "summary": "Visible shallow snapshot commit (88b5699 — Demo cookie support)",
+      "details": "Single commit visible in shallow checkout; does not represent complete dev history.",
+      "outcome": "Snapshot",
+      "artifact": "git:88b5699",
+      "files": [
+        "git:88b5699"
+      ],
+      "stat": "git-day"
+    },
+    {
+      "id": "test-0",
+      "parent": "ms-1-2026-05-20",
+      "date": "2026-06-02",
+      "kind": "test",
+      "tier": 2,
+      "status": "shipped",
+      "topic": "Dataset-scoping architecture review",
+      "summary": "Dataset-scoping architecture review",
+      "details": "Source confirms dataset_id filtering across analytics routes and SQLite membership tables.",
+      "outcome": "Result: pass",
+      "artifact": "backend/app/db/sqlite.py",
+      "files": [
+        "backend/app/db/sqlite.py"
+      ],
+      "stat": "pass"
+    },
+    {
+      "id": "test-1",
+      "parent": "ms-1-2026-05-20",
+      "date": "2026-06-02",
+      "kind": "test",
+      "tier": 2,
+      "status": "pivot",
+      "topic": "End-to-end latency & retrieval benchmark",
+      "summary": "End-to-end latency & retrieval benchmark",
+      "details": "README sets <10s target; no measured benchmark log present in repo snapshot.",
+      "outcome": "Result: partial",
+      "artifact": "README.md",
+      "files": [
+        "README.md"
+      ],
+      "stat": "partial"
+    }
+  ],
+  "why": {
+    "filled": false,
+    "placeholder": "Space reserved for why I built CompiSMART — my first full attempt at making RAG genuinely usable on messy real-world video content. I'll fill this in shortly."
+  },
+  "essential": {
+    "headline": "My first end-to-end RAG app: ingest YouTube videos and Instagram Reels, cache embeddings cleanly, and answer with citations.",
+    "question": "How do you let users chat over a specific collection of videos without accidentally pulling transcripts from someone else's cached videos?",
+    "plainSummary": "CompiSMART downloads metadata and transcripts from YouTube and Instagram, stores embeddings once in a shared cache, and uses a membership filter so every retrieval query strictly searches only the videos in the active dataset before LangGraph composes a cited answer.",
+    "points": [
+      {
+        "label": "Key Engineering Lesson",
+        "text": "Sharing a global embedding cache saves recomputation, but forgetting to scope vector retrieval by active dataset leaks unrelated answers across sessions."
+      },
+      {
+        "label": "Honest Status",
+        "text": "Closest learning build to production shape, though the local snapshot is a single shallow commit (2026-06-02). Earlier latency/cost percentages are omitted here because no verified benchmark log exists in the checkout, and the 2.8 GB Docker image still bundles heavy Torch/Whisper weights."
+      }
+    ],
+    "analogy": "One central library warehouse holding every book once, plus strict checkout cards ensuring your study desk only quotes from the stack you actually asked for."
+  },
+  "demo": {
+    "kind": "walkthrough",
+    "durationSec": 24,
+    "label": "24s Interactive Architecture Walkthrough",
+    "caption": "Interactive playback of CompiSMART's real ingestion, global cache, dataset scoping, Qdrant retrieval, and LangGraph citation loop."
+  },
+  "snapshot": "./assets/archive/compismart.png"
+}

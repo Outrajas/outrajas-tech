@@ -1,0 +1,185 @@
+{
+  "count": 30,
+  "pages": [
+    {
+      "file": "./assets/pages/01_yc_companies.jpg",
+      "domain": "www.ycombinator.com",
+      "title": "The YC Startup Directory | Y Combinator",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/02_hn_front.jpg",
+      "domain": "news.ycombinator.com",
+      "title": "Hacker News",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/03_wwr_ai.jpg",
+      "domain": "weworkremotely.com",
+      "title": "We Work Remotely: Advanced Remote Job Search",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/04_github_topics_ai.jpg",
+      "domain": "github.com",
+      "title": "machine-learning \u00b7 GitHub Topics \u00b7 GitHub",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/05_github_topics_llm.jpg",
+      "domain": "github.com",
+      "title": "llm \u00b7 GitHub Topics \u00b7 GitHub",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/06_github_topics_cv.jpg",
+      "domain": "github.com",
+      "title": "computer-vision \u00b7 GitHub Topics \u00b7 GitHub",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/07_hf_models.jpg",
+      "domain": "huggingface.co",
+      "title": "Models \u2013 Hugging Face",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/08_hf_datasets.jpg",
+      "domain": "huggingface.co",
+      "title": "Datasets \u2013 Hugging Face",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/09_arxiv_cs_lg.jpg",
+      "domain": "arxiv.org",
+      "title": "Machine Learning",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/10_arxiv_cs_cv.jpg",
+      "domain": "arxiv.org",
+      "title": "Computer Vision and Pattern Recognition",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/11_pytorch.jpg",
+      "domain": "pytorch.org",
+      "title": "PyTorch Foundation - PyTorch",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/12_fastapi.jpg",
+      "domain": "fastapi.tiangolo.com",
+      "title": "FastAPI - FastAPI",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/13_qdrant.jpg",
+      "domain": "qdrant.tech",
+      "title": "Qdrant - Vector Search Engine",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/14_playwright.jpg",
+      "domain": "playwright.dev",
+      "title": "Fast and reliable end-to-end testing for modern web apps | P",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/15_python_docs.jpg",
+      "domain": "docs.python.org",
+      "title": "Python 3.15.3 documentation",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/16_mdn_webgl.jpg",
+      "domain": "developer.mozilla.org",
+      "title": "WebGL: 2D and 3D graphics for the web - Web APIs | MDN",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/17_threejs_docs.jpg",
+      "domain": "threejs.org",
+      "title": "three.js docs",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/18_wiki_ml.jpg",
+      "domain": "en.wikipedia.org",
+      "title": "Machine learning - Wikipedia",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/19_wiki_cv.jpg",
+      "domain": "en.wikipedia.org",
+      "title": "Computer vision - Wikipedia",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/20_wiki_graph.jpg",
+      "domain": "en.wikipedia.org",
+      "title": "Knowledge graph - Wikipedia",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/21_wiki_hand.jpg",
+      "domain": "en.wikipedia.org",
+      "title": "Hand - Wikipedia",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/22_greenhouse_anthropic.jpg",
+      "domain": "job-boards.greenhouse.io",
+      "title": "Jobs at Anthropic",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/23_greenhouse_vercel.jpg",
+      "domain": "job-boards.greenhouse.io",
+      "title": "Jobs at Vercel",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/24_greenhouse_stripe.jpg",
+      "domain": "job-boards.greenhouse.io",
+      "title": "Stripe Careers | Open Roles",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/25_greenhouse_figma.jpg",
+      "domain": "job-boards.greenhouse.io",
+      "title": "Careers at Figma",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/26_ashby_linear.jpg",
+      "domain": "jobs.ashbyhq.com",
+      "title": "Linear Jobs",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/27_ashby_perplexity.jpg",
+      "domain": "jobs.ashbyhq.com",
+      "title": "Perplexity Jobs",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/28_sqlite.jpg",
+      "domain": "www.sqlite.org",
+      "title": "SQLite Home Page",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/29_redis.jpg",
+      "domain": "redis.io",
+      "title": "Redis - Real-time data for agents & apps",
+      "status": 200
+    },
+    {
+      "file": "./assets/pages/30_langgraph.jpg",
+      "domain": "www.langchain.com",
+      "title": "LangGraph: Agent Orchestration Framework for Reliable AI Age",
+      "status": 200
+    }
+  ]
+}

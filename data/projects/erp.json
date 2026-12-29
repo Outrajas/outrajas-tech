@@ -1,0 +1,310 @@
+{
+  "slug": "erp",
+  "order": 5,
+  "tier": "learning",
+  "title": "University ERP",
+  "short": "University ERP",
+  "alias": "soft-dev-and-database",
+  "kicker": "FULL-STACK / SPRING BOOT / ORACLE",
+  "summary": "Role-based campus management monorepo for Admin, Faculty, and Student workflows — student records, attendance, fees, and notifications over Spring Boot JWT API + React/Vite + Oracle SQL.",
+  "caveat": "Architecture and source structure verified; no load test, security audit, or uptime benchmark is claimed.",
+  "repo": "https://github.com/Outrajas/soft-dev-and-database",
+  "stack": [
+    "Java",
+    "Spring Boot",
+    "Spring Security",
+    "JWT",
+    "JPA",
+    "React",
+    "Vite",
+    "Oracle SQL"
+  ],
+  "metrics": [
+    {
+      "value": "137",
+      "label": "Source files",
+      "note": "Java + TS/TSX + SQL"
+    },
+    {
+      "value": "24,410",
+      "label": "Measured LOC",
+      "note": "5.8K Java / 17.9K React"
+    },
+    {
+      "value": "11",
+      "label": "Frontend pages",
+      "note": "React + Vite"
+    },
+    {
+      "value": "3",
+      "label": "Role tiers",
+      "note": "Admin / Faculty / Student"
+    }
+  ],
+  "architecture": [
+    {
+      "step": "01 Roles",
+      "detail": "Admin / Faculty / Student"
+    },
+    {
+      "step": "02 UI",
+      "detail": "React + Vite client"
+    },
+    {
+      "step": "03 Auth",
+      "detail": "Spring Security + JWT"
+    },
+    {
+      "step": "04 API",
+      "detail": "Spring Boot services"
+    },
+    {
+      "step": "05 Data",
+      "detail": "JPA + Oracle schema"
+    },
+    {
+      "step": "06 Modules",
+      "detail": "Records / attendance / fees"
+    }
+  ],
+  "learned": [
+    "Structuring multi-role RBAC cleanly across Spring Security JWT filters, JPA repositories, and React views.",
+    "Designing relational Oracle schemas with normalized student, attendance, and fee tables."
+  ],
+  "progress": {
+    "percent": 80,
+    "phase": "Learning · Full-stack",
+    "next": "Complete as coursework/reference monorepo.",
+    "blockers": [
+      "No automated load or security test report yet."
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-10-20",
+      "kind": "git-day",
+      "summary": "Merged full-stack monorepo (3 commits)",
+      "steps": [
+        "Combined React/Vite frontend, Spring Boot JWT backend, Oracle schema, and architecture READMEs."
+      ],
+      "artifacts": [
+        "git:soft-dev-and-database"
+      ],
+      "status": "Merged"
+    }
+  ],
+  "tests": [
+    {
+      "date": "2026-10-20",
+      "name": "Architecture & role-route review",
+      "result": "partial",
+      "notes": "Source structure confirmed; no load or security-audit test run recorded.",
+      "artifact": "README.md"
+    }
+  ],
+  "sources": [
+    {
+      "label": "GitHub repository (Outrajas/soft-dev-and-database)",
+      "url": "https://github.com/Outrajas/soft-dev-and-database"
+    }
+  ],
+  "worklog": [
+    {
+      "date": "2026-10-20",
+      "type": "test",
+      "title": "Architecture & role-route review",
+      "detail": "Source structure confirmed; no load or security-audit test run recorded.",
+      "badge": "partial"
+    },
+    {
+      "date": "2026-10-20",
+      "type": "experiment",
+      "title": "Merged full-stack monorepo (3 commits)",
+      "detail": "Combined React/Vite frontend, Spring Boot JWT backend, Oracle schema, and architecture READMEs.",
+      "badge": "git-day"
+    }
+  ],
+  "steps": [
+    {
+      "id": "arch-0-01-roles",
+      "parent": null,
+      "date": "2026-10-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "01 Roles",
+      "summary": "Admin / Faculty / Student",
+      "details": "Core architecture stage `01 Roles` in University ERP: Admin / Faculty / Student.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/soft-dev-and-database",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-1-02-ui",
+      "parent": "arch-0-01-roles",
+      "date": "2026-10-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "02 UI",
+      "summary": "React + Vite client",
+      "details": "Core architecture stage `02 UI` in University ERP: React + Vite client.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/soft-dev-and-database",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-2-03-auth",
+      "parent": "arch-1-02-ui",
+      "date": "2026-10-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "03 Auth",
+      "summary": "Spring Security + JWT",
+      "details": "Core architecture stage `03 Auth` in University ERP: Spring Security + JWT.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/soft-dev-and-database",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-3-04-api",
+      "parent": "arch-2-03-auth",
+      "date": "2026-10-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "04 API",
+      "summary": "Spring Boot services",
+      "details": "Core architecture stage `04 API` in University ERP: Spring Boot services.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/soft-dev-and-database",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-4-05-data",
+      "parent": "arch-3-04-api",
+      "date": "2026-10-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "05 Data",
+      "summary": "JPA + Oracle schema",
+      "details": "Core architecture stage `05 Data` in University ERP: JPA + Oracle schema.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/soft-dev-and-database",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "arch-5-06-modules",
+      "parent": "arch-4-05-data",
+      "date": "2026-10-20",
+      "kind": "architecture",
+      "tier": 0,
+      "status": "shipped",
+      "topic": "06 Modules",
+      "summary": "Records / attendance / fees",
+      "details": "Core architecture stage `06 Modules` in University ERP: Records / attendance / fees.",
+      "outcome": "Implemented in repository",
+      "artifact": "https://github.com/Outrajas/soft-dev-and-database",
+      "files": [],
+      "stat": "architecture"
+    },
+    {
+      "id": "learn-0",
+      "parent": "arch-0-01-roles",
+      "date": "2026-10-20",
+      "kind": "insight",
+      "tier": 1,
+      "status": "pivot",
+      "topic": "Structuring multi-role RBAC cleanly across S…",
+      "summary": "Structuring multi-role RBAC cleanly across Spring Security JWT filters, JPA repositories, and React views.",
+      "details": "Key engineering takeaway from University ERP: Structuring multi-role RBAC cleanly across Spring Security JWT filters, JPA repositories, and React views.",
+      "outcome": "Carried into later flagship builds",
+      "artifact": "University ERP",
+      "files": [],
+      "stat": "lesson"
+    },
+    {
+      "id": "learn-1",
+      "parent": "arch-1-02-ui",
+      "date": "2026-10-20",
+      "kind": "insight",
+      "tier": 1,
+      "status": "pivot",
+      "topic": "Designing relational Oracle schemas with nor…",
+      "summary": "Designing relational Oracle schemas with normalized student, attendance, and fee tables.",
+      "details": "Key engineering takeaway from University ERP: Designing relational Oracle schemas with normalized student, attendance, and fee tables.",
+      "outcome": "Carried into later flagship builds",
+      "artifact": "University ERP",
+      "files": [],
+      "stat": "lesson"
+    },
+    {
+      "id": "ms-0-2026-10-20",
+      "parent": "arch-5-06-modules",
+      "date": "2026-10-20",
+      "kind": "milestone",
+      "tier": 1,
+      "status": "shipped",
+      "topic": "Merged full-stack monorepo (3 commits)",
+      "summary": "Merged full-stack monorepo (3 commits)",
+      "details": "Combined React/Vite frontend, Spring Boot JWT backend, Oracle schema, and architecture READMEs.",
+      "outcome": "Merged",
+      "artifact": "git:soft-dev-and-database",
+      "files": [
+        "git:soft-dev-and-database"
+      ],
+      "stat": "git-day"
+    },
+    {
+      "id": "test-0",
+      "parent": "ms-0-2026-10-20",
+      "date": "2026-10-20",
+      "kind": "test",
+      "tier": 2,
+      "status": "pivot",
+      "topic": "Architecture & role-route review",
+      "summary": "Architecture & role-route review",
+      "details": "Source structure confirmed; no load or security-audit test run recorded.",
+      "outcome": "Result: partial",
+      "artifact": "README.md",
+      "files": [
+        "README.md"
+      ],
+      "stat": "partial"
+    }
+  ],
+  "why": {
+    "filled": false,
+    "placeholder": "Space reserved for why I built the University ERP — the moment database theory stopped being slides and became real tables, roles, and auth flows. I'll fill this in shortly."
+  },
+  "essential": {
+    "headline": "My first full-stack build: a role-based university portal connecting React, Spring Boot JWT auth, and Oracle SQL.",
+    "question": "How do Admin, Faculty, and Student workflows share one relational database safely without leaking permissions across roles?",
+    "plainSummary": "Built for database & software engineering coursework, University ERP splits a React/Vite frontend from a Spring Boot API protected by JWT role filters, persisting normalized student records, attendance, fees, and notifications in Oracle SQL.",
+    "points": [
+      {
+        "label": "Key Engineering Lesson",
+        "text": "Good relational schema design and explicit role checks at the API boundary make every downstream screen dramatically simpler to reason about."
+      },
+      {
+        "label": "Honest Status",
+        "text": "Complete coursework reference monorepo. Architecture and source are verified; no automated load test or security audit is claimed."
+      }
+    ],
+    "analogy": "One shared campus records vault with three different keycards — students read their own folder, faculty update attendance, admins manage fees and rosters."
+  },
+  "demo": {
+    "kind": "walkthrough",
+    "durationSec": 24,
+    "label": "24s Interactive Architecture Walkthrough",
+    "caption": "Interactive playback of University ERP's real role-based JWT request path from React UI through Spring Security into Oracle SQL."
+  },
+  "snapshot": "./assets/archive/erp.png"
+}
