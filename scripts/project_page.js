@@ -25,7 +25,7 @@ if (slug === "gsft") {
   qsa("[data-hand-pose]").forEach((btn) => {
     btn.addEventListener("click", () => {
       qsa("[data-hand-pose]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      if (btn.dataset.handPose === "hello") sceneCtrl.writeText?.(DEFAULT_HAND_PHRASE);
+      if (btn.dataset.handPose === "hello") sceneCtrl.writeText?.("hello");
       else if (btn.dataset.handPose === "wave") sceneCtrl.triggerWave();
       else sceneCtrl.setPose(btn.dataset.handPose);
     });
@@ -35,7 +35,7 @@ if (slug === "gsft") {
   if (writeForm && writeInput) {
     writeForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const val = writeInput.value.trim() || DEFAULT_HAND_PHRASE;
+      const val = writeInput.value.trim() || "hello";
       qsa("[data-hand-pose]").forEach((b) => b.classList.remove("is-active"));
       sceneCtrl.writeText?.(val);
     });
@@ -415,7 +415,7 @@ function render(proj) {
   if (demoFrame) {
     unmountDemo = mountDemoPlayer(demoFrame, proj, {
       onPose: (pose) => {
-        if (pose === "hello") sceneCtrl?.writeText?.(DEFAULT_HAND_PHRASE);
+        if (pose === "hello") sceneCtrl?.writeText?.("hello");
         else if (pose === "wave") sceneCtrl?.triggerWave?.();
         else sceneCtrl?.setPose?.(pose);
       },

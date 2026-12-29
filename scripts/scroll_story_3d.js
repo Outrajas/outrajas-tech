@@ -11,7 +11,7 @@
  */
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
-import { buildParticleBrush, createPaintMaskOverlay } from "./brush_sweep.js";
+import { buildParticleBucket, createGlassPaintOverlay } from "./bucket_splash.js";
 
 export const ACTS = [
   {
@@ -262,29 +262,25 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
       const eMat = new THREE.LineBasicMaterial({ color: 0x4dbbcc, transparent: true, opacity: 0 });
       graphGroup.add(new THREE.LineSegments(eGeo, eMat));
 
-      // ---- ACT 04: Thicker Surface-Nets SDF-Skinned Organic MANO Hand Mesh ----
+      // ---- ACT 04: TWO Mirrored Particle MANO Hands + Paint Bucket Splash on Glass Wall ----
       const sculptedHand = buildSculptedHand(THREE, 0.092);
       scene.add(sculptedHand.group);
+      const sculptedHandLeft = buildSculptedHand(THREE, 0.092);
+      scene.add(sculptedHandLeft.group);
 
-      // Act 04: 3D particle paintbrush + full-width horizontal paint-stick overlay mask!
-      const brush = buildParticleBrush(THREE);
-      brush.group.position.set(0.18, 0.62, 0.28);
-      brush.group.rotation.set(0.28, 0.12, -0.46);
-      brush.group.scale.setScalar(1.22);
-      brush.setOpacity(0, vibe);
-      sculptedHand.group.add(brush.group);
+      const bucket = buildParticleBucket(THREE);
+      bucket.setOpacity(0, vibe);
+      scene.add(bucket.group);
 
-      const maskOverlay = createPaintMaskOverlay({
+      const splashOverlay = createGlassPaintOverlay({
         parent: trackEl.querySelector(".story-pin") || trackEl,
         phrase: DEFAULT_HAND_PHRASE,
-        bandYFrac: 0.30,
-        position: "absolute",
-        zIndex: 3,
+        bandYFrac: 0.34,
       });
-      let act4Swept = false;
-      let brushVis = 0;
-      let curCurls = [...POSES.pinch.curls];
-      let smoothHX = -3.4, smoothHY = 0.0;
+      let act4Splashed = false;
+      let bucketVis = 0;
+      let curCurls = [...POSES.grasp.curls];
+      let smoothR = { x: 1.12, y: -0.42 }, smoothL = { x: -1.12, y: -0.42 };
 
       // ---- 11,600 Blazing Barycentric Hand Particles + Cosmic Spiral Vortex ----
       const P_COUNT = 11600;
@@ -523,58 +519,68 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
           }
         }
 
-        // Act 04: Hand + 3D brush formulate together and paint horizontally across the ENTIRE screen!
+        // Act 04: TWO hands formulate holding a paint bucket -> heave paint at the glass screen -> drip & reveal text!
         const isWide = window.innerWidth > 900;
-        const viewHalfH = Math.tan((48 * Math.PI) / 360) * 5.5;
-        const viewHalfW = viewHalfH * camera.aspect;
-        if (smoothP >= 0.74 && !act4Swept) {
-          act4Swept = true;
-          maskOverlay.start(t, { duration: 2.85, hold: 0, fade: 1.0 });
-        } else if (smoothP < 0.62 && act4Swept) {
-          act4Swept = false;
-          maskOverlay.clear();
+        if (smoothP >= 0.74 && !act4Splashed) {
+          act4Splashed = true;
+          splashOverlay.start(t);
+        } else if (smoothP < 0.60 && act4Splashed) {
+          act4Splashed = false;
+          splashOverlay.clear();
         }
-        const bState = maskOverlay.update(t, vibe);
-        const sweeping = bState.sweeping && smoothP >= 0.72;
-        brushVis += ((sweeping ? smoothstep(0.70, 0.80, smoothP) : 0) - brushVis) * 0.14;
-        brush.setOpacity(brushVis, vibe);
+        const sState = splashOverlay.update(t, vibe);
+        const holdingBucket = sState.active && !sState.released && smoothP >= 0.70;
+        const targetBucket = holdingBucket ? smoothstep(0.70, 0.80, smoothP) : (sState.active ? Math.max(0, 1 - sState.impact * 1.4) * smoothstep(0.70, 0.80, smoothP) : 0);
+        bucketVis += (targetBucket - bucketVis) * 0.14;
+        bucket.setOpacity(bucketVis, vibe);
 
-        const targetPose = sweeping ? POSES.pinch : POSES.wave;
+        const targetPose = holdingBucket ? POSES.grasp : POSES.wave;
         for (let i = 0; i < 5; i += 1) curCurls[i] += (targetPose.curls[i] - curCurls[i]) * 0.10;
-        const joints = computeHandJoints(curCurls, targetPose.spread, t, sweeping ? 0.0 : waveAmp);
-        const hScale = isWide ? 1.22 : Math.max(0.68, Math.min(0.90, window.innerWidth / 440));
-        let hX = isWide ? 1.45 : 0.0;
-        let hY = isWide ? -0.36 : 0.02;
-        let hZ = 0.0;
-        let hRotY = -0.22 + mouseX * 0.42 + Math.sin(t * 0.35) * 0.14;
-        let hRotX = -mouseY * 0.20 + 0.08;
-        let hRotZ = smoothstep(0.75, 0.98, smoothP) * Math.sin(t * 2.1) * 0.13;
-        if (sweeping) {
-          const wx = (bState.brushNormX * 2 - 1) * viewHalfW;
-          const wy = (1 - bState.brushNormY * 2) * viewHalfH;
-          hX = wx - 0.58;
-          hY = wy - 1.68;
-          hZ = 0.25;
-          hRotX = -0.14;
-          hRotY = 0.12;
-          hRotZ = -0.26;
-          smoothHX += (hX - smoothHX) * 0.28;
-          smoothHY += (hY - smoothHY) * 0.28;
-        } else {
-          smoothHX += (hX - smoothHX) * 0.07;
-          smoothHY += (hY - smoothHY) * 0.07;
-        }
+        const joints = computeHandJoints(curCurls, targetPose.spread, t, holdingBucket ? 0.0 : waveAmp);
+        const hScale = isWide ? 1.04 : Math.max(0.60, Math.min(0.80, window.innerWidth / 440));
+        const swingY = -sState.windup * 0.42 + sState.heave * 0.62;
+        const swingZ = -sState.windup * 0.65 + sState.heave * 1.35;
+        const tiltX = -0.18 - sState.windup * 0.42 + sState.heave * 1.35;
 
-        sculptedHand.group.position.set(smoothHX, smoothHY, hZ);
-        sculptedHand.group.rotation.set(hRotX, hRotY, hRotZ);
-        sculptedHand.group.scale.setScalar(hScale);
+        const spreadX = holdingBucket ? (isWide ? 0.64 : 0.46) : (isWide ? 1.85 : 0.92);
+        const targetRY = (holdingBucket ? -0.42 : -0.48) + swingY;
+        const targetLX = -spreadX;
+        const targetRX = spreadX;
+        smoothR.x += (targetRX - smoothR.x) * 0.10;
+        smoothR.y += (targetRY - smoothR.y) * 0.10;
+        smoothL.x += (targetLX - smoothL.x) * 0.10;
+        smoothL.y += (targetRY - smoothL.y) * 0.10;
 
-        const surfOpacity = smoothstep(0.87, 0.98, smoothP) * (isPaper ? 0.03 : 0.08);
-        const wireOpacity = smoothstep(0.88, 0.99, smoothP) * (isPaper ? 0.06 : 0.048);
+        sculptedHand.group.position.set(smoothR.x, smoothR.y, swingZ);
+        sculptedHand.group.rotation.set(
+          holdingBucket ? tiltX * 0.55 : -mouseY * 0.20 + 0.08,
+          holdingBucket ? -0.52 : -0.26 + mouseX * 0.35 + Math.sin(t * 0.35) * 0.12,
+          holdingBucket ? 0.18 : Math.sin(t * 2.1) * 0.13,
+        );
+        sculptedHand.group.scale.set(hScale, hScale, hScale);
+
+        sculptedHandLeft.group.position.set(smoothL.x, smoothL.y, swingZ);
+        sculptedHandLeft.group.rotation.set(
+          holdingBucket ? tiltX * 0.55 : -mouseY * 0.20 + 0.08,
+          holdingBucket ? 0.52 : 0.26 + mouseX * 0.35 - Math.sin(t * 0.35) * 0.12,
+          holdingBucket ? -0.18 : -Math.sin(t * 2.1) * 0.13,
+        );
+        sculptedHandLeft.group.scale.set(-hScale, hScale, hScale);
+
+        bucket.group.position.set((smoothL.x + smoothR.x) * 0.5, (smoothL.y + smoothR.y) * 0.5 + 0.32, swingZ + 0.08);
+        bucket.group.rotation.set(tiltX, Math.sin(t * 0.6) * 0.08, 0);
+        bucket.group.scale.setScalar(isWide ? 1.05 : 0.72);
+
+        const surfOpacity = smoothstep(0.82, 0.96, smoothP) * (isPaper ? 0.03 : 0.08);
+        const wireOpacity = smoothstep(0.84, 0.98, smoothP) * (isPaper ? 0.06 : 0.048);
         sculptedHand.update(joints, t, surfOpacity, wireOpacity, vibe);
+        sculptedHandLeft.update(joints, t, surfOpacity, wireOpacity, vibe);
         sculptedHand.group.updateMatrixWorld();
+        sculptedHandLeft.group.updateMatrixWorld();
         const hm = sculptedHand.group.matrixWorld.elements;
+        const hmL = sculptedHandLeft.group.matrixWorld.elements;
         const dynSkin = sculptedHand.getSkinnedPositions();
+        const dynSkinL = sculptedHandLeft.getSkinnedPositions();
 
         const pp = pGeo.getAttribute("position");
         const { vA, vB, vC, wA, wB, wC, jitter } = skinMap;
@@ -596,14 +602,17 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
           let pz = pOrigin[i3 + 2] + (sz - pOrigin[i3 + 2]) * localSwirl;
 
           if (!pKeepSpace[i] && handMatPhase > 0.001) {
+            const useLeft = i % 2 === 1;
+            const dSk = useLeft ? dynSkinL : dynSkin;
+            const m = useLeft ? hmL : hm;
             const a3 = vA[i] * 3, b3 = vB[i] * 3, c3 = vC[i] * 3;
             const ua = wA[i], ub = wB[i], uc = wC[i];
-            const lx = ua * dynSkin[a3] + ub * dynSkin[b3] + uc * dynSkin[c3] + jitter[i3];
-            const ly = ua * dynSkin[a3 + 1] + ub * dynSkin[b3 + 1] + uc * dynSkin[c3 + 1] + jitter[i3 + 1];
-            const lz = ua * dynSkin[a3 + 2] + ub * dynSkin[b3 + 2] + uc * dynSkin[c3 + 2] + jitter[i3 + 2];
-            const wx = hm[0] * lx + hm[4] * ly + hm[8] * lz + hm[12];
-            const wy = hm[1] * lx + hm[5] * ly + hm[9] * lz + hm[13];
-            const wz = hm[2] * lx + hm[6] * ly + hm[10] * lz + hm[14];
+            const lx = ua * dSk[a3] + ub * dSk[b3] + uc * dSk[c3] + jitter[i3];
+            const ly = ua * dSk[a3 + 1] + ub * dSk[b3 + 1] + uc * dSk[c3 + 1] + jitter[i3 + 1];
+            const lz = ua * dSk[a3 + 2] + ub * dSk[b3 + 2] + uc * dSk[c3 + 2] + jitter[i3 + 2];
+            const wx = m[0] * lx + m[4] * ly + m[8] * lz + m[12];
+            const wy = m[1] * lx + m[5] * ly + m[9] * lz + m[13];
+            const wz = m[2] * lx + m[6] * ly + m[10] * lz + m[14];
             const w = smoothstep(pDelay[i] * 0.25, 0.72 + pDelay[i] * 0.28, handMatPhase);
             px = px + (wx - px) * w;
             py = py + (wy - py) * w;
@@ -638,8 +647,9 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         nGeo.dispose(); haloGeo.dispose(); haloMat.dispose();
         eGeo.dispose(); eMat.dispose();
         pGeo.dispose(); pMat.dispose();
-        brush.dispose();
-        maskOverlay.dispose();
+        bucket.dispose();
+        splashOverlay.dispose();
+        sculptedHandLeft.dispose();
         sculptedHand.dispose();
         renderer.dispose();
       };
