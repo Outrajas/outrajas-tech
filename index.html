@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20" />
+  <link rel="stylesheet" href="./styles.css?v=21" />
 </head>
 <body class="has-cinema-stage">
   <a class="skip-link" href="#premier">Skip to projects</a>
@@ -277,7 +277,7 @@
           <article class="exp-entry">
             <header class="exp-head">
               <div><h4>Ada Dramatics Club, MIT Manipal</h4><p class="exp-role">Management Committee Member</p></div>
-              <time class="mono accent-txt">MIT Manipal</time>
+              <time class="mono accent-txt">Aug 2023 - Dec 2024 (1st - 2nd Year)</time>
             </header>
             <div class="exp-prose">
               <p>Participated in theatrical productions and the organisational activities of the club, contributing to managing club operations and teaching and guiding junior members.</p>
@@ -318,6 +318,35 @@
             <h3 class="astro-title" id="astroTitle">Deep-sky stacks, star trails &amp; sky timelapses.</h3>
           </div>
           <p class="astro-snr-note">Stacking <em>N</em> aligned short exposures boosts signal-to-noise ratio roughly by <code>&radic;N</code>: coherent starlight accumulates linearly while random sensor noise cancels in quadrature.</p>
+        </div>
+
+        <div class="astro-compare-band" aria-label="Before and after stacking comparison">
+          <div class="astro-compare" id="astroCompare" style="--split: 50%;">
+            <img class="astro-compare-img astro-compare-after" src="./assets/astro/compare_stacked.jpg" alt="Stacked deep-sky result combined from 72 aligned exposures" loading="lazy" draggable="false" />
+            <img class="astro-compare-img astro-compare-before" src="./assets/astro/compare_raw.jpg" alt="Single unstacked raw sky exposure showing background skyglow and fewer visible stars" loading="lazy" draggable="false" />
+            <span class="astro-compare-label astro-compare-label-left mono">RAW · 1 / 72</span>
+            <span class="astro-compare-label astro-compare-label-right mono">STACKED · 72 FRAMES</span>
+            <div class="astro-compare-divider" aria-hidden="true">
+              <span class="astro-compare-knob">&harr;</span>
+            </div>
+            <input class="astro-compare-range" id="astroCompareRange" type="range" min="0" max="100" value="50" aria-label="Slide to compare single raw exposure against 72-frame stacked result" />
+          </div>
+          <div class="astro-compare-meta">
+            <p class="mono kicker">Before / After · Real Exposure Pair</p>
+            <h4 class="astro-compare-title">One raw frame vs. 72 aligned exposures.</h4>
+            <p class="astro-compare-desc">Drag the divider across the exact same 3000&times;3000 star field captured on December 20, 2024. The single exposure on the left is washed out by skyglow and sensor noise; stacking 72 aligned frames pulls out faint background stars, the dense cluster at the top edge, and subtle dust structure around the central star.</p>
+            <dl class="astro-compare-dl mono">
+              <div><dt>Raw Frame</dt><dd>IMG_20241220_213225.jpg (1 / 72)</dd></div>
+              <div><dt>Stack Output</dt><dd>result.tif (72 aligned frames)</dd></div>
+              <div><dt>Ideal SNR Gain</dt><dd>&radic;72 &approx; 8.49&times; (independent noise)</dd></div>
+              <div><dt>Framing</dt><dd>3000 &times; 3000 px, pixel-matched</dd></div>
+            </dl>
+            <div class="astro-compare-presets mono" role="group" aria-label="Comparison slider presets">
+              <button type="button" class="astro-preset-btn" data-split="15">Show Stacked</button>
+              <button type="button" class="astro-preset-btn is-active" data-split="50">50 / 50</button>
+              <button type="button" class="astro-preset-btn" data-split="85">Show Raw</button>
+            </div>
+          </div>
         </div>
 
         <div class="astro-grid-photos">
@@ -396,6 +425,6 @@
     <span>MIT Manipal (2023-2027) · Zero trackers</span>
   </footer>
 
-  <script type="module" src="./scripts/home.js?v=20"></script>
+  <script type="module" src="./scripts/home.js?v=21"></script>
 </body>
 </html>

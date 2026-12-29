@@ -1,11 +1,16 @@
-# outrajas.tech: Portfolio Release v1.2.0 (2026-12-30)
+# outrajas.tech: Portfolio Release v1.3.0 (2026-12-30)
 
 Standalone static multi-page portfolio hosted on GitHub Pages (`outrajas.tech`).
 
-## Highlights in v1.2.0
-- Added full expanded technical motivation (`Why I Built This`) for **Konnekt** (all 5/5 project motivations now complete).
-- Removed the Transparency Ledger section and homepage chapter-switcher buttons (`01 Ojas` .. `04 GSFT`) and `v1.0` label for a cleaner, production-ready presentation.
-- Updated availability to **January 2027 and later**.
-- Removed **Matrix Theory, Analysis & Time Series** from `explorations.html` and renumbered sections cleanly.
-- Added full-width **Astrophotography & Signal Recovery** showcase (`assets/astro/`) featuring 4 real deep-sky / star-trail photographs and 3 looping sky timelapse GIFs converted from original captures.
-- Enabled GitHub Pages deployment from `main`.
+## Highlights in v1.3.0
+- Added interactive pixel-matched **Before / After Astrophotography Stacking Slider** (`assets/astro/compare_raw.jpg` vs. `assets/astro/compare_stacked.jpg`) comparing 1 single raw exposure (`IMG_20241220_213225.jpg`) against the 72-frame Sequator stack (`result.tif`) with keyboard/touch drag and quick presets.
+- Updated **Ada Dramatics Club, MIT Manipal** tenure to `Aug 2023 - Dec 2024 (1st - 2nd Year)`.
+- Replaced `resume.pdf` with the latest resume (`ojas_apratim.pdf`, Dec 26, 2026).
+- Removed progress wording from the **11-Stage AI Mastery Study Plan** on `explorations.html` so progress remains unmentioned.
+- Enriched `compismart.json` with verified features and stack details from `Outrajas/compiSMART/README.md` (no unverified latency/cost benchmarks added).
+- Bumped cache-buster query strings to `?v=21` across pages referencing updated styles, scripts, or project JSON.
+
+## Previous Releases
+- **v1.2.0:** Full Konnekt motivation, wide astrophotography showcase + timelapse GIFs, clean hero, removed transparency ledger & matrix section, GitHub Pages enabled.
+- **v1.1.0:** Approved motivations, NDA-conscious MadTales.ai copy, expanded club descriptions, site-wide em-dash cleanup.
+- **v1.0.0:** Initial standalone portfolio release.

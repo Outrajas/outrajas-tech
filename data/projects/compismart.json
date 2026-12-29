@@ -13,10 +13,15 @@
     "FastAPI",
     "React",
     "Vite",
+    "Tailwind",
     "Qdrant",
     "SQLite",
     "LangGraph",
     "LangChain",
+    "Groq",
+    "BGE Embeddings",
+    "yt-dlp",
+    "Instaloader",
     "Docker"
   ],
   "metrics": [
@@ -402,6 +407,10 @@
       {
         "label": "Key Engineering Lesson",
         "text": "Sharing a global embedding cache saves recomputation, but forgetting to scope vector retrieval by active dataset leaks unrelated answers across sessions."
+      },
+      {
+        "label": "Verified Features (from GitHub README)",
+        "text": "Computes Engagement Rate ((likes + comments) / views x 100), Hook Score, Views per Follower Ratio, Transcript Coverage, Semantic Density, and Comparative Ranking. Multi-turn chat runs over BAAI/bge-small-en-v1.5 embeddings, Qdrant, LangGraph, and Groq LLM API with Conversational Memory and Source Attribution. Instagram ingestion degrades gracefully via yt-dlp -> Instaloader -> fallback transcript extraction when profile queries are rate-limited."
       },
       {
         "label": "Honest Status",
