@@ -79,16 +79,16 @@ export const DEFAULT_HAND_PHRASE = "hello im ojas welcome to my base of operatio
  * Returns an ordered array of drawing steps `{ a: THREE.Vector3, b: THREE.Vector3, pen: boolean }`
  * centered cleanly at (0, 0), auto-scaled to fit within `maxWidth`, ready for live fingertip tracing!
  */
-export function buildHandwritingSegments(THREE, rawText, maxWidth = 2.45) {
+export function buildHandwritingSegments(THREE, rawText, maxWidth = 2.45, opts = {}) {
   const clean = String(rawText || DEFAULT_HAND_PHRASE).trim().slice(0, 80) || DEFAULT_HAND_PHRASE;
   if (clean.toLowerCase() === "hello") {
     return buildBespokeHello(THREE);
   }
 
   // Smart word wrap for multi-word phrases so long messages stay bold and readable
-  const targetLineLen = clean.length > 34 ? 18 : clean.length > 18 ? 14 : 100;
+  const targetLineLen = opts.singleLine ? 999 : (clean.length > 34 ? 18 : clean.length > 18 ? 14 : 100);
   let lines = [];
-  if (clean.length > 12 && clean.includes(" ")) {
+  if (!opts.singleLine && clean.length > 12 && clean.includes(" ")) {
     const words = clean.split(/\s+/);
     let cur = "";
     for (const w of words) {

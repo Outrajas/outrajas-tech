@@ -1,8 +1,9 @@
-# outrajas.tech: Portfolio Release v1.9.0 (2026-12-30)
+# outrajas.tech: Portfolio Release v1.9.1 (2026-12-30)
 
 Standalone static multi-page portfolio hosted on GitHub Pages (`outrajas.tech`).
 
-## Highlights in v1.9.0
-- **Homepage Act 04 (`index.html`):** Two mirrored 3D particle MANO hands now materialize holding a 3D wireframe/particle **paint bucket** (`scripts/bucket_splash.js`), swing back, and hurl paint right onto the transparent glass screen wall. Multi-lobe glossy coral & cyan paint splatters expand with specular highlights and viscous gravity drips before revealing `"hello im ojas welcome to my base of operations!"` cleanly in italic `Cormorant Garamond`.
-- **Hand Tracker (`hand-tracker.html`):** Removed all paint/brush/banner elements and restored the clean single right-sided 3D particle MANO hand waving on load, preserving all poses (`Hello`, `Open`, `Wave`, `Pinch`, `Point`, `Grasp`) and custom right-side index-finger writing (`Write →`).
-- Deleted deprecated `scripts/brush_sweep.js` and bumped cache-buster query strings to `?v=27`.
+## Highlights in v1.9.1
+- **Hand-First Timing Fix (`scroll_story_3d.js`):** The 3D paint bucket now materializes only AFTER both mirrored MANO hands reach full materialization (`handMatPhase >= 0.80` / throw starts at `handMatPhase >= 0.94`), with a calm `0.55s` bucket-hold beat before swinging back and throwing paint.
+- **Squeegee Wipe Reveal (`bucket_splash.js`):** All excess paint splatters, drips, and satellite beads are cleanly wiped away left-to-right across the glass wall after splashing, leaving **only the written words** on screen.
+- **Handwritten Cursive Font Restored (`bucket_splash.js` + `cursive_font.js`):** The revealed phrase `"hello im ojas welcome to my base of operations!"` now uses the exact dual-glow procedural cursive handwriting strokes from `hand-tracker.html` (rendered in two wide horizontal lines spanning the screen cleanly).
+- Bumped `index.html` script cache-buster to `?v=28`.

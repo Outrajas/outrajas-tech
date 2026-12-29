@@ -1,13 +1,14 @@
 /**
- * outrajas.tech | Two-Hand 3D Particle Paint Bucket + Viscous Glass-Wall Splash Overlay
+ * outrajas.tech | Two-Hand 3D Particle Paint Bucket + Glass Splash + Wipe-to-Handwriting
  *
  * Used strictly on Homepage Act 04:
- *   1) 3D wireframe + particle paint bucket held between two mirrored MANO hands
- *   2) Hands swing back together, then hurl/tilt the bucket at the camera (transparent glass wall)
- *   3) Flying paint sheet rockets forward -> slams onto the glass wall as organic multi-lobe
- *      coral & cyan glossy splatters with viscous gravity drips running down the screen
- *   4) Crisp, clean editorial text fades in once the paint sticks to the glass
+ *   1) Both mirrored MANO hands materialize FIRST, then the 3D paint bucket forms between them
+ *   2) Hands pause briefly holding the bucket visibly, wind back, then heave paint at the glass wall
+ *   3) Glossy coral & cyan paint splatters slam onto the glass and drip downward briefly
+ *   4) A clean horizontal squeegee wipe sweeps across left -> right, WIPING AWAY all excess paint
+ *      splatters & drips, leaving ONLY the glowing handwritten cursive words (cursive_font.js)
  */
+import { buildHandwritingSegments } from "./cursive_font.js";
 
 function mulberry32(seed) {
   let a = seed;
@@ -31,7 +32,6 @@ export function buildParticleBucket(THREE) {
   const group = new THREE.Group();
   const rng = mulberry32(771234);
 
-  // Tapered open cylinder body
   const bodyGeo = new THREE.CylinderGeometry(0.46, 0.36, 0.72, 22, 5, true);
   const bodyMat = new THREE.MeshBasicMaterial({
     color: 0xd9d2c4,
@@ -40,17 +40,14 @@ export function buildParticleBucket(THREE) {
     opacity: 0,
     side: THREE.DoubleSide,
   });
-  const body = new THREE.Mesh(bodyGeo, bodyMat);
-  group.add(body);
+  group.add(new THREE.Mesh(bodyGeo, bodyMat));
 
-  // Thick metal rim ring + bottom ring
   const rimGeo = new THREE.TorusGeometry(0.46, 0.022, 8, 28);
   rimGeo.rotateX(Math.PI / 2);
   rimGeo.translate(0, 0.36, 0);
   const rimMat = new THREE.MeshBasicMaterial({ color: 0xeee6d5, transparent: true, opacity: 0 });
   group.add(new THREE.Mesh(rimGeo, rimMat));
 
-  // Bail handle arching upward
   const bailGeo = new THREE.TorusGeometry(0.47, 0.015, 6, 22, Math.PI);
   bailGeo.translate(0, 0.36, 0);
   const bailMat = new THREE.MeshBasicMaterial({ color: 0xbcb4a4, transparent: true, opacity: 0 });
@@ -58,7 +55,6 @@ export function buildParticleBucket(THREE) {
   bail.rotation.x = 0.55;
   group.add(bail);
 
-  // Glowing liquid paint pool inside the top of the bucket
   const poolGeo = new THREE.CircleGeometry(0.43, 24);
   poolGeo.rotateX(-Math.PI / 2);
   poolGeo.translate(0, 0.24, 0);
@@ -68,10 +64,8 @@ export function buildParticleBucket(THREE) {
     opacity: 0,
     side: THREE.DoubleSide,
   });
-  const pool = new THREE.Mesh(poolGeo, poolMat);
-  group.add(pool);
+  group.add(new THREE.Mesh(poolGeo, poolMat));
 
-  // Particles covering bucket shell + shimmering liquid top
   const N = 620;
   const pos = new Float32Array(N * 3);
   const mix = new Float32Array(N);
@@ -79,7 +73,6 @@ export function buildParticleBucket(THREE) {
   for (let i = 0; i < N; i += 1) {
     const a = rng() * Math.PI * 2;
     if (i < 420) {
-      // Bucket wall
       const h = (rng() - 0.5) * 0.72;
       const frac = (h + 0.36) / 0.72;
       const r = 0.36 + frac * 0.10 + (rng() - 0.5) * 0.015;
@@ -89,7 +82,6 @@ export function buildParticleBucket(THREE) {
       mix[i] = 0.85;
       size[i] = 1.6 + rng() * 1.4;
     } else {
-      // Paint surface inside bucket
       const r = Math.sqrt(rng()) * 0.42;
       pos[i * 3] = Math.cos(a) * r;
       pos[i * 3 + 1] = 0.25 + (rng() - 0.5) * 0.03;
@@ -173,12 +165,14 @@ export function buildParticleBucket(THREE) {
 }
 
 /**
- * Full-screen glossy viscous paint splash + gravity drips + clean phrase reveal on the glass wall.
+ * Full-screen viscous paint splash -> clean squeegee wipe removes ALL excess paint ->
+ * leaves ONLY the crisp glowing handwritten cursive words (cursive_font.js)!
  */
 export function createGlassPaintOverlay({
+  THREE,
   parent,
   phrase = "hello im ojas welcome to my base of operations!",
-  bandYFrac = 0.34,
+  bandYFrac = 0.28,
 } = {}) {
   const host = parent || document.body;
   const canvas = document.createElement("canvas");
@@ -195,11 +189,35 @@ export function createGlassPaintOverlay({
   const ctx = canvas.getContext("2d");
   const rng = mulberry32(20261231);
 
+  // Build exact handwritten cursive segments from cursive_font.js (2 clean wide horizontal lines!)
+  const cursiveLines = [
+    buildHandwritingSegments(THREE, "hello im ojas", 1.0, { singleLine: true }),
+    buildHandwritingSegments(THREE, "welcome to my base of operations!", 1.0, { singleLine: true }),
+  ];
+
+  // Precompute normalized bounding boxes for crisp responsive horizontal centering
+  const lineMetrics = cursiveLines.map((segs) => {
+    let minX = 999, maxX = -999, minY = 999, maxY = -999;
+    for (const s of segs) {
+      if (!s.pen) continue;
+      minX = Math.min(minX, s.a.x, s.b.x);
+      maxX = Math.max(maxX, s.a.x, s.b.x);
+      minY = Math.min(minY, s.a.y, s.b.y);
+      maxY = Math.max(maxY, s.a.y, s.b.y);
+    }
+    return {
+      segs,
+      w: Math.max(0.01, maxX - minX),
+      h: Math.max(0.01, maxY - minY),
+      cx: (minX + maxX) * 0.5,
+      cy: (minY + maxY) * 0.5,
+    };
+  });
+
   let cssW = 1, cssH = 1, dpr = 1;
   let active = false;
   let startTime = 0;
 
-  // Normalized organic splatter blobs (multi-lobe Fourier contours + radial tendrils + beads)
   const blobs = [];
   const droplets = [];
   const drips = [];
@@ -209,15 +227,14 @@ export function createGlassPaintOverlay({
     droplets.length = 0;
     drips.length = 0;
 
-    // 7 main overlapping viscous paint blobs forming a dramatic wide splash across the upper-center glass
     const seeds = [
-      { cx: 0.50, cy: 0.33, rx: 0.24, ry: 0.14, hue: 0, delay: 0.00 },
-      { cx: 0.32, cy: 0.30, rx: 0.16, ry: 0.11, hue: 1, delay: 0.04 },
-      { cx: 0.68, cy: 0.32, rx: 0.17, ry: 0.11, hue: 0, delay: 0.05 },
-      { cx: 0.18, cy: 0.36, rx: 0.11, ry: 0.08, hue: 0, delay: 0.09 },
-      { cx: 0.82, cy: 0.35, rx: 0.11, ry: 0.09, hue: 1, delay: 0.08 },
-      { cx: 0.44, cy: 0.43, rx: 0.12, ry: 0.08, hue: 1, delay: 0.07 },
-      { cx: 0.59, cy: 0.24, rx: 0.11, ry: 0.08, hue: 0, delay: 0.06 },
+      { cx: 0.50, cy: 0.29, rx: 0.24, ry: 0.14, hue: 0, delay: 0.00 },
+      { cx: 0.32, cy: 0.27, rx: 0.16, ry: 0.11, hue: 1, delay: 0.04 },
+      { cx: 0.68, cy: 0.28, rx: 0.17, ry: 0.11, hue: 0, delay: 0.05 },
+      { cx: 0.18, cy: 0.32, rx: 0.11, ry: 0.08, hue: 0, delay: 0.09 },
+      { cx: 0.82, cy: 0.32, rx: 0.11, ry: 0.09, hue: 1, delay: 0.08 },
+      { cx: 0.44, cy: 0.39, rx: 0.12, ry: 0.08, hue: 1, delay: 0.07 },
+      { cx: 0.59, cy: 0.21, rx: 0.11, ry: 0.08, hue: 0, delay: 0.06 },
     ];
     seeds.forEach((s) => {
       const lobes = Array.from({ length: 5 }, (_, k) => ({
@@ -233,29 +250,27 @@ export function createGlassPaintOverlay({
       blobs.push({ ...s, lobes, arms });
     });
 
-    // Satellite airborne splatter beads thrown around the rim
-    for (let i = 0; i < 64; i += 1) {
+    for (let i = 0; i < 60; i += 1) {
       const ang = rng() * Math.PI * 2;
       const dist = 0.18 + rng() * 0.34;
       droplets.push({
         cx: 0.50 + Math.cos(ang) * dist * 1.35,
-        cy: 0.34 + Math.sin(ang) * dist * 0.62,
-        r: 2.5 + rng() * 9.5,
+        cy: 0.30 + Math.sin(ang) * dist * 0.62,
+        r: 2.5 + rng() * 9.0,
         hue: rng() < 0.58 ? 0 : rng() < 0.90 ? 1 : 2,
         delay: 0.04 + rng() * 0.14,
       });
     }
 
-    // 32 viscous gravity drips sliding slowly down the transparent glass from lower splatter edges
-    for (let i = 0; i < 32; i += 1) {
-      const u = 0.14 + (i / 31) * 0.72 + (rng() - 0.5) * 0.025;
+    for (let i = 0; i < 30; i += 1) {
+      const u = 0.14 + (i / 29) * 0.72 + (rng() - 0.5) * 0.025;
       drips.push({
         xFrac: Math.max(0.06, Math.min(0.94, u)),
-        y0Frac: 0.31 + Math.sin(u * Math.PI) * 0.08 + (rng() - 0.5) * 0.07,
-        maxLenFrac: 0.10 + rng() * 0.34,
-        w: 4.5 + rng() * 11.5,
-        speed: 0.065 + rng() * 0.14,
-        delay: 0.18 + rng() * 0.75,
+        y0Frac: 0.28 + Math.sin(u * Math.PI) * 0.07 + (rng() - 0.5) * 0.06,
+        maxLenFrac: 0.10 + rng() * 0.30,
+        w: 4.5 + rng() * 11.0,
+        speed: 0.08 + rng() * 0.16,
+        delay: 0.14 + rng() * 0.55,
         hue: i % 3 === 0 ? 1 : 0,
         wobble: rng() * Math.PI * 2,
       });
@@ -319,35 +334,104 @@ export function createGlassPaintOverlay({
     ctx.closePath();
   }
 
+  function drawCursivePhrase(clipRightX, isPaper) {
+    if (clipRightX <= 0) return;
+    const isNarrow = cssW < 760;
+    const targetW = cssW * (isNarrow ? 0.88 : 0.78);
+    // Uniform scale based on wider line 2 ("welcome to my base of operations!") so letter weight matches!
+    const pxScale = targetW / Math.max(0.01, lineMetrics[1].w);
+    const maxLineH = Math.max(lineMetrics[0].h, lineMetrics[1].h) * pxScale;
+    const clampedScale = Math.min(pxScale, (isNarrow ? 54 : 88) / Math.max(0.01, lineMetrics[0].h));
+    const lineGap = Math.max(54, Math.min(108, maxLineH * 1.48));
+    const centerY = cssH * bandYFrac;
+    const lw = Math.max(2.0, Math.min(4.2, cssW / 380));
+
+    function strokePass(color, width, offsetX, offsetY, glowBlur, glowCol) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, clipRightX, cssH);
+      ctx.clip();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      if (glowBlur > 0) {
+        ctx.shadowColor = glowCol;
+        ctx.shadowBlur = glowBlur;
+      }
+      lineMetrics.forEach((lm, idx) => {
+        const yOff = centerY + (idx === 0 ? -lineGap * 0.52 : lineGap * 0.52);
+        const sc = clampedScale;
+        ctx.beginPath();
+        for (const s of lm.segs) {
+          if (!s.pen) continue;
+          const x1 = cssW * 0.5 + (s.a.x - lm.cx) * sc + offsetX;
+          const y1 = yOff - (s.a.y - lm.cy) * sc + offsetY;
+          const x2 = cssW * 0.5 + (s.b.x - lm.cx) * sc + offsetX;
+          const y2 = yOff - (s.b.y - lm.cy) * sc + offsetY;
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+        }
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // Exact signature dual-stroke handwritten cursive glow from hand-tracker.html!
+    strokePass(
+      isPaper ? "rgba(22,21,15,0.22)" : "rgba(255,106,43,0.52)",
+      lw + 0.8,
+      2.2,
+      2.2,
+      isPaper ? 0 : 10,
+      "rgba(255,106,43,0.55)",
+    );
+    strokePass(
+      isPaper ? "#c8331b" : "#7ff6ff",
+      lw,
+      0,
+      0,
+      isPaper ? 0 : 12,
+      "rgba(127,246,255,0.58)",
+    );
+  }
+
   /**
-   * Returns { active, windup, heave, released, impact }.
+   * Timeline (starts ONLY after both hands are materialized!):
+   *   0.00..0.55s: Pause holding bucket calmly between both solid hands
+   *   0.55..1.05s: Both hands swing bucket back (windup)
+   *   1.00..1.55s: Both hands heave & tilt bucket forward at the glass wall (heave)
+   *   1.22..1.54s: Flying paint sheet hurtles into the glass
+   *   1.50..2.55s: Glossy coral/cyan paint splatters expand + drip viscously down glass
+   *   2.55..3.75s: Clean horizontal squeegee wipe sweeps left->right, WIPING AWAY all excess
+   *                paint splatters & drips, leaving ONLY the glowing cursive handwritten words!
    */
   function update(t, vibe = "space") {
     if (!active) {
       ctx.clearRect(0, 0, cssW, cssH);
-      return { active: false, windup: 0, heave: 0, released: false, impact: 0 };
+      return { active: false, windup: 0, heave: 0, released: false, impact: 0, wiped: false };
     }
     const isPaper = vibe === "paper";
     const dt = Math.max(0, t - startTime);
 
-    // Phase timeline:
-    //   0.00..0.55s: both hands draw the bucket back (windup)
-    //   0.45..1.05s: both hands heave/tilt bucket right toward the glass wall (heave)
-    //   0.72..1.02s: flying paint sheet hurtles toward the screen
-    //   0.98s+:      SLAM onto transparent glass wall, organic splats expand + viscous drips run down
-    //   2.10..3.10s: crisp headline text fades in cleanly over the stuck paint
-    const windup = smoothstep(0.0, 0.45, dt) * (1 - smoothstep(0.45, 0.85, dt));
-    const heave = smoothstep(0.42, 0.88, dt) * (1 - smoothstep(1.35, 2.25, dt));
-    const impact = smoothstep(0.95, 1.18, dt);
-    const flyP = dt >= 0.68 && dt <= 1.04 ? (dt - 0.68) / 0.36 : -1;
+    const windup = smoothstep(0.55, 0.98, dt) * (1 - smoothstep(0.98, 1.35, dt));
+    const heave = smoothstep(0.95, 1.40, dt) * (1 - smoothstep(1.90, 2.70, dt));
+    const flyP = dt >= 1.22 && dt <= 1.56 ? (dt - 1.22) / 0.34 : -1;
+    const impact = smoothstep(1.48, 1.72, dt);
+
+    const wipeRaw = Math.max(0, Math.min(1, (dt - 2.55) / 1.20));
+    const wipeEased = wipeRaw < 0.5
+      ? 2 * wipeRaw * wipeRaw
+      : 1 - Math.pow(-2 * wipeRaw + 2, 2) / 2;
+    const wipeX = wipeRaw <= 0 ? -40 : wipeEased * (cssW + 40);
 
     ctx.clearRect(0, 0, cssW, cssH);
 
-    // 1) Flying paint arc rushing right into the camera/glass wall
+    // 1) Flying paint arc rushing right into the glass wall
     if (flyP >= 0) {
       const fScale = 0.08 + Math.pow(flyP, 1.8) * 0.92;
       const fx = cssW * 0.5;
-      const fy = cssH * (0.68 - Math.sin(flyP * Math.PI * 0.65) * 0.34);
+      const fy = cssH * (0.68 - Math.sin(flyP * Math.PI * 0.65) * 0.38);
       const rg = ctx.createRadialGradient(fx, fy, 4, fx, fy, cssW * 0.24 * fScale);
       rg.addColorStop(0, isPaper ? "rgba(200,51,27,0.88)" : "rgba(255,140,82,0.92)");
       rg.addColorStop(0.55, isPaper ? "rgba(20,114,133,0.58)" : "rgba(56,217,245,0.68)");
@@ -360,15 +444,18 @@ export function createGlassPaintOverlay({
       ctx.restore();
     }
 
-    // 2) Thick glossy paint splatters + viscous gravity drips stuck to the glass wall!
-    if (impact > 0.001) {
-      const dripClock = Math.max(0, dt - 1.02);
+    // 2) Excess paint splatters & drips - clipped strictly to [wipeX .. cssW] so squeegee WIPES them away!
+    if (impact > 0.001 && wipeX < cssW) {
+      const dripClock = Math.max(0, dt - 1.54);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(Math.max(0, wipeX), 0, cssW - Math.max(0, wipeX), cssH);
+      ctx.clip();
 
-      // Draw drips first behind rim highlights so they flow seamlessly out of the blobs
       drips.forEach((d) => {
         const lt = dripClock - d.delay;
         if (lt <= 0) return;
-        const p = 1 - Math.exp(-lt * (1.2 + d.speed * 4.5));
+        const p = 1 - Math.exp(-lt * (1.4 + d.speed * 4.5));
         const len = p * d.maxLenFrac * cssH;
         const x = d.xFrac * cssW + Math.sin(lt * 1.4 + d.wobble) * 1.8;
         const y0 = d.y0Frac * cssH;
@@ -382,7 +469,7 @@ export function createGlassPaintOverlay({
         dg.addColorStop(1, cols.mid);
 
         ctx.save();
-        ctx.globalAlpha = 0.86;
+        ctx.globalAlpha = 0.84;
         ctx.fillStyle = dg;
         ctx.beginPath();
         ctx.moveTo(x - half * 1.08, y0);
@@ -391,8 +478,6 @@ export function createGlassPaintOverlay({
         ctx.quadraticCurveTo(x + neck, y0 + len * 0.55, x + half * 1.08, y0);
         ctx.closePath();
         ctx.fill();
-
-        // Glossy wet specular bead on the falling drop tip
         ctx.fillStyle = "rgba(255,255,255,0.42)";
         ctx.beginPath();
         ctx.ellipse(x - half * 0.25, y1 - half * 0.15, half * 0.22, half * 0.34, -0.25, 0, Math.PI * 2);
@@ -400,9 +485,8 @@ export function createGlassPaintOverlay({
         ctx.restore();
       });
 
-      // Main overlapping viscous blobs + tendrils
       blobs.forEach((b) => {
-        const bp = smoothstep(b.delay, b.delay + 0.24, Math.max(0, dt - 0.95));
+        const bp = smoothstep(b.delay, b.delay + 0.22, Math.max(0, dt - 1.48));
         if (bp <= 0.01) return;
         const scale = 0.28 + (1 - Math.pow(1 - bp, 3)) * 0.72;
         const bx = b.cx * cssW;
@@ -416,13 +500,11 @@ export function createGlassPaintOverlay({
         bg.addColorStop(1, cols.lo);
 
         ctx.save();
-        ctx.globalAlpha = bp * (isPaper ? 0.68 : 0.66);
-        // Subtle thick shadow behind glass paint so it floats above the dark cosmos
-        ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
-        ctx.shadowBlur = 18;
+        ctx.globalAlpha = bp * (isPaper ? 0.68 : 0.68);
+        ctx.shadowColor = "rgba(0, 0, 0, 0.5)";
+        ctx.shadowBlur = 16;
         ctx.fillStyle = bg;
 
-        // Smooth curved viscous splatter arms radiating from the blob
         b.arms.forEach((arm) => {
           const ax = bx + Math.cos(arm.ang) * rx * arm.len * scale;
           const ay = by + Math.sin(arm.ang) * ry * arm.len * scale;
@@ -443,7 +525,6 @@ export function createGlassPaintOverlay({
         drawBlobPath(bx, by, rx, ry, b, scale);
         ctx.fill();
 
-        // Glossy wet-paint specular highlight along top-left rim
         ctx.shadowBlur = 0;
         ctx.globalAlpha = bp * 0.26;
         ctx.fillStyle = "#ffffff";
@@ -453,13 +534,12 @@ export function createGlassPaintOverlay({
         ctx.restore();
       });
 
-      // Satellite droplets stuck across the glass
       droplets.forEach((dr) => {
-        const dp = smoothstep(dr.delay, dr.delay + 0.18, Math.max(0, dt - 0.96));
+        const dp = smoothstep(dr.delay, dr.delay + 0.18, Math.max(0, dt - 1.50));
         if (dp <= 0.01) return;
         const cols = paintColors(dr.hue, isPaper);
         ctx.save();
-        ctx.globalAlpha = dp * 0.85;
+        ctx.globalAlpha = dp * 0.84;
         ctx.fillStyle = cols.mid;
         ctx.beginPath();
         ctx.arc(dr.cx * cssW, dr.cy * cssH, dr.r * dp, 0, Math.PI * 2);
@@ -470,42 +550,24 @@ export function createGlassPaintOverlay({
         ctx.fill();
         ctx.restore();
       });
+
+      ctx.restore();
     }
 
-    // 3) Crisp clean site typography fading in AFTER the paint sticks to the glass!
-    const textVis = smoothstep(1.85, 2.75, dt);
-    if (textVis > 0.01) {
-      const isNarrow = cssW < 760;
-      const lines = isNarrow
-        ? ["hello im ojas", "welcome to my base of operations!"]
-        : [phrase];
-      let lo = 18, hi = isNarrow ? 44 : 74, best = lo;
-      const targetW = cssW * (isNarrow ? 0.88 : 0.84);
-      for (let k = 0; k < 12; k += 1) {
-        const mid = (lo + hi) * 0.5;
-        ctx.font = `italic 500 ${mid.toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
-        const w = Math.max(...lines.map((l) => ctx.measureText(l).width));
-        if (w <= targetW) { best = mid; lo = mid; } else { hi = mid; }
-      }
-      ctx.save();
-      ctx.globalAlpha = textVis;
-      ctx.font = `italic 500 ${best.toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const cy = cssH * bandYFrac;
-      const lh = best * 1.16;
+    // 3) ONLY the glowing handwritten cursive words STAY behind the wipe!
+    if (wipeRaw > 0) {
+      drawCursivePhrase(wipeX, isPaper);
+    }
 
-      // Soft dark legibility backing so crisp white text reads effortlessly over bright coral/cyan paint
-      ctx.shadowColor = isPaper ? "rgba(236, 234, 226, 0.92)" : "rgba(4, 5, 8, 0.94)";
-      ctx.shadowBlur = 24;
-      ctx.fillStyle = isPaper ? "#16150f" : "#f7f4ec";
-      lines.forEach((line, i) => {
-        const y = cy + (i - (lines.length - 1) * 0.5) * lh;
-        ctx.fillText(line, cssW * 0.5, y);
-        // Second crisp pass for punchy contrast
-        ctx.shadowBlur = 8;
-        ctx.fillText(line, cssW * 0.5, y);
-      });
+    // 4) Sleek translucent squeegee bar gliding right across the glass edge during wipe
+    if (wipeRaw > 0 && wipeRaw < 0.995) {
+      ctx.save();
+      const wg = ctx.createLinearGradient(wipeX - 18, 0, wipeX + 6, 0);
+      wg.addColorStop(0, "rgba(127,246,255,0)");
+      wg.addColorStop(0.7, isPaper ? "rgba(200,51,27,0.45)" : "rgba(127,246,255,0.55)");
+      wg.addColorStop(1, "rgba(255,255,255,0.92)");
+      ctx.fillStyle = wg;
+      ctx.fillRect(wipeX - 18, 0, 24, cssH);
       ctx.restore();
     }
 
@@ -513,8 +575,9 @@ export function createGlassPaintOverlay({
       active: true,
       windup,
       heave,
-      released: dt >= 0.72,
+      released: dt >= 1.24,
       impact,
+      wiped: wipeRaw >= 1.0,
     };
   }
 

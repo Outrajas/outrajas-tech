@@ -273,9 +273,10 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
       scene.add(bucket.group);
 
       const splashOverlay = createGlassPaintOverlay({
+        THREE,
         parent: trackEl.querySelector(".story-pin") || trackEl,
         phrase: DEFAULT_HAND_PHRASE,
-        bandYFrac: 0.34,
+        bandYFrac: 0.28,
       });
       let act4Splashed = false;
       let bucketVis = 0;
@@ -519,19 +520,22 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
           }
         }
 
-        // Act 04: TWO hands formulate holding a paint bucket -> heave paint at the glass screen -> drip & reveal text!
+        // Act 04: Hands materialize FIRST -> bucket appears calmly between them -> heave paint -> squeegee wipes away all excess leaving ONLY handwritten cursive words!
         const isWide = window.innerWidth > 900;
-        if (smoothP >= 0.74 && !act4Splashed) {
+        if (handMatPhase >= 0.94 && !act4Splashed) {
           act4Splashed = true;
           splashOverlay.start(t);
-        } else if (smoothP < 0.60 && act4Splashed) {
+        } else if (smoothP < 0.62 && act4Splashed) {
           act4Splashed = false;
           splashOverlay.clear();
         }
         const sState = splashOverlay.update(t, vibe);
-        const holdingBucket = sState.active && !sState.released && smoothP >= 0.70;
-        const targetBucket = holdingBucket ? smoothstep(0.70, 0.80, smoothP) : (sState.active ? Math.max(0, 1 - sState.impact * 1.4) * smoothstep(0.70, 0.80, smoothP) : 0);
-        bucketVis += (targetBucket - bucketVis) * 0.14;
+        const handsReadyForBucket = handMatPhase >= 0.80;
+        const holdingBucket = (!sState.active && handsReadyForBucket) || (sState.active && !sState.released);
+        const targetBucket = holdingBucket
+          ? smoothstep(0.80, 0.96, handMatPhase)
+          : (sState.active ? Math.max(0, 1 - sState.impact * 1.6) * smoothstep(0.80, 0.96, handMatPhase) : 0);
+        bucketVis += (targetBucket - bucketVis) * 0.12;
         bucket.setOpacity(bucketVis, vibe);
 
         const targetPose = holdingBucket ? POSES.grasp : POSES.wave;
