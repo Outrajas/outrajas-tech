@@ -24,7 +24,6 @@ export function initBlackHoleAura() {
   let tx = -400, ty = -400;
   let cx = -400, cy = -400;
   let active = false;
-  let raf = 0;
 
   const MAGNET_SEL = ".btn, .premier-card, .pose-btn, .subtab, .chip-btn, .archive-strip, .story-step-btn";
   let lastMagnet = null;
@@ -38,23 +37,22 @@ export function initBlackHoleAura() {
     }
   }
 
-  function tick() {
-    cx += (tx - cx) * 0.22;
-    cy += (ty - cy) * 0.22;
+  function applyAuraPos() {
     if (active && !isCalm) {
       aura.style.opacity = "1";
       aura.style.transform = `translate3d(${(cx - 28).toFixed(1)}px, ${(cy - 28).toFixed(1)}px, 0)`;
     } else {
       aura.style.opacity = "0";
     }
-    raf = requestAnimationFrame(tick);
   }
-  raf = requestAnimationFrame(tick);
 
   window.addEventListener("pointermove", (e) => {
     tx = e.clientX;
     ty = e.clientY;
+    cx = tx;
+    cy = ty;
     active = true;
+    applyAuraPos();
 
     if (isCalm) { clearMagnet(); return; }
 
@@ -78,6 +76,7 @@ export function initBlackHoleAura() {
 
   document.addEventListener("pointerleave", () => {
     active = false;
+    applyAuraPos();
     clearMagnet();
   });
 

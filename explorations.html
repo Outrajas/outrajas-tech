@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Explorations: What I'm Studying &amp; Learning | outrajas.tech</title>
-  <meta name="description" content="What Ojas Apratim is actively studying: an 11-stage AI study plan, passive OSINT concepts, primary textbooks, and open questions." />
+  <meta name="description" content="What Ojas Apratim is actively studying: astrophotography stacking, 11-stage AI study plan, passive OSINT concepts, primary textbooks, and rabbit holes." />
   <meta property="og:title" content="Explorations | outrajas.tech" />
-  <meta property="og:description" content="Structured self-study across mathematics, statistics, machine learning, passive OSINT concepts, and epistemology." />
+  <meta property="og:description" content="Structured self-study across mathematics, statistics, machine learning, astrophotography, passive OSINT concepts, and epistemology." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#050608" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=22" />
+  <link rel="stylesheet" href="./styles.css?v=23" />
 </head>
-<body class="has-cinema-stage has-boundless-page has-archive-split">
+<body class="has-cinema-stage has-boundless-page has-archive-split explorations-grid-page">
   <a class="skip-link" href="#expMain">Skip to explorations</a>
   <canvas id="fluidCanvas" class="fluid-bg" aria-hidden="true"></canvas>
   <div class="boundless-scrim" aria-hidden="true"></div>
@@ -52,217 +52,254 @@
     <a href="./resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
   </nav>
 
-  <main class="boundless-main" id="expMain">
-    <section class="boundless-hero">
-      <p class="mono kicker">Study Log · Curriculum · Reading &amp; Concepts</p>
+  <main class="boundless-main exp-bento-main" id="expMain">
+    <section class="boundless-hero exp-compact-hero">
+      <p class="mono kicker">Study Log · Curriculum · Reading · Observations</p>
       <h1 class="giant-title">Explorations</h1>
-      <p class="boundless-summary">What I am actively studying and working through rather than what I have already shipped: my 11-stage AI study plan, passive OSINT concepts, primary texts, and open questions.</p>
-      <p class="boundless-caveat"><strong>Note ·</strong> This page tracks active study plans and working notes, not completed publications. Project writeups and cloud compute optimizations live on their respective project pages.</p>
+      <p class="boundless-summary">A dense grid of what I actively study and observe: astrophotography signal recovery, passive OSINT concepts, primary texts, an 11-stage AI study plan, and the rabbit holes that keep pulling me back in.</p>
       <div class="archive-jumps mono">
-        <a href="#astro">01 · Astrophotography Mosaic</a>
-        <a href="#ai-plan">02 · 11-Stage AI Study Plan</a>
-        <a href="#osint-concepts">03 · OSINT Concepts</a>
-        <a href="#sources">04 · Primary Texts Shelf</a>
+        <a href="#astro-preview">01 · Astrophotography Viewer</a>
+        <a href="#osint-concepts">02 · OSINT Hygiene</a>
+        <a href="#sources">03 · Primary Texts</a>
+        <a href="#ai-plan">04 · 11-Stage AI Plan</a>
         <a href="#map">05 · Concept Map</a>
-        <a href="#questions">06 · Open Questions</a>
+        <a href="#rabbit-holes">06 · Rabbit Holes</a>
       </div>
     </section>
 
-    <!-- 01. COMPACT FULL-WIDTH RECTANGULAR ASTROPHOTOGRAPHY MOSAIC -->
-    <section class="exp-block-sec astro-mosaic-sec" id="astro" aria-labelledby="astroTitle">
-      <div class="section-head astro-mosaic-head">
-        <div>
-          <p class="mono kicker">01 · Astrophotography &amp; Signal Recovery · Actual Captures</p>
-          <h2 class="section-h2" id="astroTitle">Deep-sky stacks, raw comparison &amp; full-length timelapses.</h2>
+    <!-- ROW 1: FULL-WIDTH 3-COLUMN BENTO (Astro Moving Preview + OSINT + Shelf) -->
+    <section class="exp-bento-row3" aria-label="Astrophotography, OSINT concepts, and primary texts">
+      <!-- 01. MOVING ASTROPHOTOGRAPHY PREVIEW TAB -> OPENS WINDOW-IN-WINDOW -->
+      <article class="bento-card bento-astro-card" id="astro-preview">
+        <div class="bento-head">
+          <span class="mono accent-txt">01 · Astrophotography</span>
+          <span class="mono muted-txt">12 Captures · 4 GIFs</span>
         </div>
-        <p class="astro-snr-note">Stacking <em>N</em> aligned short exposures boosts SNR roughly by <code>&radic;N</code>. Drag the slider on <code>full.tif</code> vs. its verified raw frame (<code>zip2</code>, 1 of 38).</p>
-      </div>
+        <button type="button" class="astro-preview-window" id="openAstroModal" aria-haspopup="dialog" aria-controls="astroWindowModal">
+          <span class="astro-win-chrome mono" aria-hidden="true">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span>observatory / gallery-preview</span>
+            <span class="accent-txt">OPEN &nearr;</span>
+          </span>
+          <span class="astro-cascade-viewport" aria-hidden="true">
+            <span class="astro-cascade-track">
+              <img src="./assets/astro/compare_stacked.jpg" alt="" />
+              <img src="./assets/astro/sample_final_trails.jpg" alt="" />
+              <img src="./assets/astro/sample_output_trees.jpg" alt="" />
+              <img src="./assets/astro/sample_6bresult.jpg" alt="" />
+              <img src="./assets/astro/sample_zip1_cluster.jpg" alt="" />
+              <img src="./assets/astro/astro_trails_trees.jpg" alt="" />
+              <img src="./assets/astro/astro_trails_pole.jpg" alt="" />
+              <img src="./assets/astro/sample_field_01.jpg" alt="" />
+              <!-- duplicate slice for seamless continuous cascade loop -->
+              <img src="./assets/astro/compare_stacked.jpg" alt="" />
+              <img src="./assets/astro/sample_final_trails.jpg" alt="" />
+              <img src="./assets/astro/sample_output_trees.jpg" alt="" />
+              <img src="./assets/astro/sample_6bresult.jpg" alt="" />
+            </span>
+          </span>
+          <span class="astro-preview-overlay">
+            <strong>Deep-sky stacks, raw comparison &amp; timelapses.</strong>
+            <span class="mono">Click to open full window-in-window viewer (includes full.tif vs zip2 raw slider &amp; 4 full-length GIFs) &rarr;</span>
+          </span>
+        </button>
+      </article>
 
-      <!-- Quadrant Row 1: Interactive full.tif Slider + 2x2 Quadrant Stills (equal height, zero gaps) -->
-      <div class="astro-mosaic-top">
-        <div class="astro-tile astro-tile-compare" id="astroCompare" style="--split: 50%;" aria-label="Before and after stacking comparison">
-          <img class="astro-compare-img astro-compare-after" src="./assets/astro/compare_stacked.jpg" alt="Aligned 38-frame Milky Way and Andromeda stack (samples/full.tif)" loading="lazy" draggable="false" />
-          <img class="astro-compare-img astro-compare-before" src="./assets/astro/compare_raw.jpg" alt="Single raw unstacked frame (zip2/IMG_20251220_194752.jpg)" loading="lazy" draggable="false" />
-          <span class="astro-compare-label astro-compare-label-left mono">RAW · zip2 (1/38)</span>
-          <span class="astro-compare-label astro-compare-label-right mono">ALIGNED · full.tif</span>
-          <div class="astro-compare-divider" aria-hidden="true">
-            <span class="astro-compare-knob">&harr;</span>
+      <!-- 02. OSINT CONCEPTS -->
+      <article class="bento-card" id="osint-concepts">
+        <div class="bento-head">
+          <span class="mono accent-txt">02 · OSINT &amp; Hygiene</span>
+          <span class="mono muted-txt">Conceptual Study</span>
+        </div>
+        <h2 class="bento-title">Public Data Verification</h2>
+        <div class="bento-mini-list">
+          <div class="bento-mini-row">
+            <span class="mono accent-txt">Passive vs. Active</span>
+            <p>Search indexes, CT logs, and archives vs. direct probing; DNS, HTTP semantics, and rate-limit etiquette.</p>
           </div>
-          <input class="astro-compare-range" id="astroCompareRange" type="range" min="0" max="100" value="50" aria-label="Slide to compare raw frame zip2/IMG_20251220_194752.jpg against aligned samples/full.tif" />
-          <div class="astro-tile-bar mono">
-            <span>full.tif vs IMG_20251220_194752 (&radic;38 &approx; 6.16&times; ideal SNR)</span>
-            <div class="astro-compare-presets">
-              <button type="button" class="astro-preset-btn" data-split="15">Stacked</button>
-              <button type="button" class="astro-preset-btn is-active" data-split="50">50/50</button>
-              <button type="button" class="astro-preset-btn" data-split="85">Raw</button>
-            </div>
+          <div class="bento-mini-row">
+            <span class="mono accent-txt">Entity Resolution</span>
+            <p>Multi-part public suffix domain checks, proximity-bounded attribution, and cross-source corroboration over naive regex.</p>
+          </div>
+          <div class="bento-mini-row">
+            <span class="mono accent-txt">Strict Boundaries</span>
+            <p>Excluding personal social profiles, breach dumps, credential scraping, and robots.txt bypasses.</p>
           </div>
         </div>
+      </article>
 
-        <div class="astro-quad-2x2">
-          <figure class="astro-tile">
-            <img src="./assets/astro/sample_final_trails.jpg" alt="Blue-white circular star trails (samples/final.tif)" loading="lazy" />
-            <figcaption class="mono">final.tif · Star trails</figcaption>
-          </figure>
-          <figure class="astro-tile">
-            <img src="./assets/astro/sample_output_trees.jpg" alt="Deep blue star trails above silhouetted trees (samples/output.jpg)" loading="lazy" />
-            <figcaption class="mono">output.jpg · Treeline arcs</figcaption>
-          </figure>
-          <figure class="astro-tile">
-            <img src="./assets/astro/sample_6bresult.jpg" alt="72-frame aligned deep-sky stack (stack6b / 6bresult.jpg)" loading="lazy" />
-            <figcaption class="mono">6bresult.jpg · 72-frame stack</figcaption>
-          </figure>
-          <figure class="astro-tile">
-            <img src="./assets/astro/sample_zip1_cluster.jpg" alt="Deep-sky starfield stack (zip1/full.tif)" loading="lazy" />
-            <figcaption class="mono">zip1/full.tif · Star cluster</figcaption>
-          </figure>
+      <!-- 03. PRIMARY TEXTS & LECTURE SHELF -->
+      <article class="bento-card" id="sources">
+        <div class="bento-head">
+          <span class="mono accent-txt">03 · Study Shelf</span>
+          <span class="mono muted-txt">PDFs &amp; Lectures</span>
         </div>
-      </div>
-
-      <!-- Quadrant Row 2: 4-Across Full-Length Max-Quality Timelapse GIFs -->
-      <div class="astro-mosaic-row4">
-        <figure class="astro-tile">
-          <img src="./assets/astro/timelapse_andromeda.gif" alt="Full-length Andromeda and starfield timelapse GIF (7.20s)" loading="lazy" />
-          <figcaption class="mono">Timelapse 01 · 7.20s (108f · 640px)</figcaption>
-        </figure>
-        <figure class="astro-tile">
-          <img src="./assets/astro/timelapse_star_rotation.gif" alt="Full-length blue-hour sky rotation timelapse GIF (5.20s)" loading="lazy" />
-          <figcaption class="mono">Timelapse 02 · 5.20s (78f · 640px)</figcaption>
-        </figure>
-        <figure class="astro-tile">
-          <img src="./assets/astro/timelapse_streak.gif" alt="Full-length dense starfield with orbital streak GIF (3.80s)" loading="lazy" />
-          <figcaption class="mono">Timelapse 03 · 3.80s (57f · 640px)</figcaption>
-        </figure>
-        <figure class="astro-tile">
-          <img src="./assets/astro/timelapse_twilight.gif" alt="Full-length twilight sky drift timelapse GIF (8.91s)" loading="lazy" />
-          <figcaption class="mono">Timelapse 04 · 8.91s (107f · 640px)</figcaption>
-        </figure>
-      </div>
-
-      <!-- Quadrant Row 3: 4-Across Additional Captures Extending Cleanly in Scroll -->
-      <div class="astro-mosaic-row4">
-        <figure class="astro-tile">
-          <img src="./assets/astro/astro_trails_trees.jpg" alt="Circumpolar star trails above treeline" loading="lazy" />
-          <figcaption class="mono">Treeline trails · Composite</figcaption>
-        </figure>
-        <figure class="astro-tile">
-          <img src="./assets/astro/astro_trails_pole.jpg" alt="Celestial pole rotation arcs" loading="lazy" />
-          <figcaption class="mono">Celestial pole · Rotation arcs</figcaption>
-        </figure>
-        <figure class="astro-tile">
-          <img src="./assets/astro/sample_field_01.jpg" alt="Deep starfield capture IMG_20241228_013116" loading="lazy" />
-          <figcaption class="mono">Starfield 01 · Dec 28, 2024</figcaption>
-        </figure>
-        <figure class="astro-tile">
-          <img src="./assets/astro/sample_field_02.jpg" alt="Deep starfield with streak IMG_20241228_021304" loading="lazy" />
-          <figcaption class="mono">Starfield 02 · Streak capture</figcaption>
-        </figure>
-      </div>
+        <h2 class="bento-title">Books &amp; Courses</h2>
+        <ul class="bento-shelf mono">
+          <li><strong>Axler, LADR</strong><span>Basis-free linear maps, invariant subspaces &amp; spectral structure.</span></li>
+          <li><strong>Deisenroth et al., MML</strong><span>Matrix calculus, probability &amp; geometric ML foundations.</span></li>
+          <li><strong>Hammack, Book of Proof</strong><span>Direct, contrapositive &amp; induction proof discipline.</span></li>
+          <li><strong>MIT 6.042J / 18.650 / 18.655</strong><span>Discrete math, MLE, testing, information bounds &amp; delta method.</span></li>
+          <li><strong>Goodfellow, Murphy &amp; Parr/Howard</strong><span>Autograd, sequence gradients, SSL vision &amp; optimization.</span></li>
+          <li><strong>MIT Manipal Matrix Theory</strong><span>Jordan form, spectral decomposition, quadratic forms &amp; pseudoinverse.</span></li>
+        </ul>
+      </article>
     </section>
 
-    <!-- 02. 11-STAGE AI MASTERY STUDY PLAN -->
-    <section class="exp-block-sec" id="ai-plan" aria-labelledby="aiPlanTitle">
-      <div class="section-head">
-        <p class="mono kicker">02 · Structured Self-Study · ai_mastery (v4)</p>
-        <h2 class="section-h2" id="aiPlanTitle">11-Stage AI Mastery Study Plan.</h2>
-      </div>
-      <p class="exp-lead">A self-contained offline study cockpit indexing <strong>35 source PDFs (4,575 unique pages)</strong>. Every unit follows one loop: <strong>theory and proof, hand derivation, from-scratch implementation without autocomplete, numerical check, and written failure diagnosis.</strong></p>
+    <!-- ROW 2: FULL-WIDTH 2-COLUMN BENTO (12-Tile AI Mastery Grid + Concept Map) -->
+    <section class="exp-bento-row2" aria-label="AI Mastery Study Plan and Concept Map">
+      <!-- 04. 11-STAGE AI MASTERY STUDY PLAN AS 3x4 ZERO-GAP GRID -->
+      <article class="bento-card bento-plan-card" id="ai-plan">
+        <div class="bento-head">
+          <span class="mono accent-txt">04 · Structured Self-Study · ai_mastery (v4)</span>
+          <span class="mono muted-txt">35 PDFs · 4,575 Pages</span>
+        </div>
+        <h2 class="bento-title">11-Stage AI Mastery Study Plan.</h2>
+        <div class="stage-grid">
+          <div class="stage-tile"><div class="st-top mono"><span>01</span><span>3-4w · NumPy</span></div><h3>Linear Algebra &amp; Matrix Calculus</h3><p>Subspaces, RREF, Modified GS QR, eigenvalues, low-rank SVD, trace differentials.</p></div>
+          <div class="stage-tile"><div class="st-top mono"><span>02</span><span>3-4w · NumPy</span></div><h3>Probability &amp; Math Stats</h3><p>CLT, Hoeffding bounds, MLE, Fisher info, Cramer-Rao, James-Stein, BH/BY FDR, MCMC.</p></div>
+          <div class="stage-tile"><div class="st-top mono"><span>03</span><span>3-4w · NumPy</span></div><h3>Convex Opt &amp; Classical ML</h3><p>Duality, KKT, proximal methods, Lasso, IRLS logistic, ECE/Brier, causal DAGs.</p></div>
+          <div class="stage-tile"><div class="st-top mono"><span>04</span><span>2-3w · NP/PT</span></div><h3>Autograd &amp; Training Dynamics</h3><p>Reverse-mode engine, float64 parity, strides, RNN/LSTM BPTT, double descent, bf16.</p></div>
+          <div class="stage-tile"><div class="st-top mono"><span>05</span><span>2-3w · PyTorch</span></div><h3>Computer Vision &amp; ViT</h3><p>im2col conv &amp; max-pool grads, CNN vs ResNet vs ViT (AugReg), U-Net mIoU/Dice.</p></div>
+          <div class="stage-tile"><div class="st-top mono"><span>06</span><span>3-4w · PyTorch</span></div><h3>Language Models &amp; Transformers</h3><p>Byte BPE, MinHash/13-gram checks, RoPE, RMSNorm, SwiGLU, GQA, KV cache, MoE.</p></div>
+          <div class="stage-tile"><div class="st-top mono"><span>07</span><span>2-3w · PyTorch</span></div><h3>Generative Models</h3><p>Variational inference, VAE collapse, flows, EBMs, score matching, DDPM, flow matching.</p></div>
+          <div class="stage-tile"><div class="st-top mono"><span>08</span><span>3-4w · PyTorch</span></div><h3>SSL Vision &amp; World Models</h3><p>CLIP, DINO, MAE, I-JEPA, V-JEPA/2; erank collapse, alignment/uniformity, rollouts.</p></div>
+          <div class="stage-tile"><div class="st-top mono"><span>09</span><span>4-5w · PyTorch</span></div><h3>RL &amp; LLM Post-Training</h3><p>Tabular DP/Q, DQN, GAE/PPO, offline RL, SFT, LoRA, DPO, GRPO/RLVR rewards.</p></div>
+          <div class="stage-tile"><div class="st-top mono"><span>10</span><span>3-4w · CUDA</span></div><h3>Systems &amp; GPU Kernels</h3><p>fp32/bf16/fp8 roofline, DDP/FSDP/TP/PP/EP math, profiling, tiled CUDA GEMM.</p></div>
+          <div class="stage-tile"><div class="st-top mono"><span>11</span><span>4-6w · Craft</span></div><h3>Research Craft &amp; Capstone</h3><p>Pre-registration, interpretability, two controlled reproductions, one falsifiable test.</p></div>
+          <div class="stage-tile stage-tile-rule"><div class="st-top mono"><span>LOOP</span><span>NO AUTOCOMPLETE</span></div><h3>Method &amp; Rule</h3><p>Proof, hand derivation, from-scratch code, numerical check, failure diagnosis. Pure NumPy through Gate 4A.</p></div>
+        </div>
+      </article>
 
-      <div class="table-scroll">
-        <table class="test-table exp-plan-table">
-          <thead>
-            <tr><th>Stage</th><th>Topics &amp; Learning Milestones</th><th>Mode</th><th>Est.</th></tr>
-          </thead>
-          <tbody>
-            <tr><td class="mono accent-txt">01</td><td><strong>Linear Algebra &amp; Matrix Calculus:</strong> Subspaces, RREF/null-space, Modified GS QR, eigenvalues, power iteration, low-rank SVD, trace differentials.</td><td class="mono">NumPy</td><td class="mono">3-4w</td></tr>
-            <tr><td class="mono accent-txt">02</td><td><strong>Probability &amp; Math Stats:</strong> LLN/CLT, Hoeffding bounds, MLE, Fisher info, Cramer-Rao, James-Stein vs MAP, BH/PRDS/BY FDR, entropy/KL, MCMC.</td><td class="mono">NumPy</td><td class="mono">3-4w</td></tr>
-            <tr><td class="mono accent-txt">03</td><td><strong>Convex Opt &amp; Classical ML:</strong> Convex sets, duality, KKT, proximal methods, coordinate-descent Lasso, IRLS logistic, calibration (ECE/Brier), causality DAGs.</td><td class="mono">NumPy</td><td class="mono">3-4w</td></tr>
-            <tr><td class="mono accent-txt">04</td><td><strong>Autograd &amp; Training Dynamics:</strong> Reverse-mode tensor engine, PyTorch float64 parity, strides, RNNs/LSTMs/BPTT, double descent, AMP/bf16.</td><td class="mono">NumPy/PT</td><td class="mono">2-3w</td></tr>
-            <tr><td class="mono accent-txt">05</td><td><strong>Computer Vision &amp; ViT:</strong> <code>im2col</code> conv &amp; max-pool gradients, CNN vs ResNet vs compact ViT (AugReg), U-Net mIoU/Dice segmentation.</td><td class="mono">PyTorch</td><td class="mono">2-3w</td></tr>
-            <tr><td class="mono accent-txt">06</td><td><strong>Language Models &amp; Transformers:</strong> Byte-level BPE, MinHash/13-gram leakage checks, RoPE, RMSNorm, SwiGLU, GQA, KV cache, MoE, scaling laws.</td><td class="mono">PyTorch</td><td class="mono">3-4w</td></tr>
-            <tr><td class="mono accent-txt">07</td><td><strong>Generative Models:</strong> Variational inference, VAE posterior collapse, normalizing flows, EBMs, score matching, DDPM &amp; flow matching.</td><td class="mono">PyTorch</td><td class="mono">2-3w</td></tr>
-            <tr><td class="mono accent-txt">08</td><td><strong>SSL Vision &amp; World Models:</strong> CLIP, DINO, MAE, I-JEPA, V-JEPA/2; representation collapse (<code>erank</code>, alignment/uniformity), latent rollouts.</td><td class="mono">PyTorch</td><td class="mono">3-4w</td></tr>
-            <tr><td class="mono accent-txt">09</td><td><strong>RL &amp; LLM Post-Training:</strong> Tabular DP/Q-learning, DQN, GAE/PPO, offline RL, SFT, LoRA, Bradley-Terry DPO, GRPO/RLVR verifiable rewards.</td><td class="mono">PyTorch</td><td class="mono">4-5w</td></tr>
-            <tr><td class="mono accent-txt">10</td><td><strong>Systems &amp; GPU Kernels:</strong> fp32/fp16/bf16/fp8 roofline, DDP/FSDP/TP/PP/EP collective math, memory-bound profiling, tiled CUDA C++ GEMM.</td><td class="mono">CUDA</td><td class="mono">3-4w</td></tr>
-            <tr><td class="mono accent-txt">11</td><td><strong>Research Craft &amp; Capstone:</strong> Pre-registration, interpretability, two controlled reproductions, one original falsifiable hypothesis.</td><td class="mono">Research</td><td class="mono">4-6w</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="interests-note mono muted-txt">Learning rule: pure Python/NumPy through Gate 4A (SciPy/sklearn strictly as post-hoc oracles).</p>
+      <!-- 05. INTERCONNECTED CONCEPT MAP -->
+      <article class="bento-card bento-map-card" id="map">
+        <div class="bento-head">
+          <span class="mono accent-txt">05 · Connections</span>
+          <span class="mono muted-txt">Interactive Graph</span>
+        </div>
+        <h2 class="bento-title">Interconnected Concept Map.</h2>
+        <div id="knowledgeMap" class="km-wrap"></div>
+        <div id="mapInspector" class="km-inspector" aria-live="polite"></div>
+      </article>
     </section>
 
-    <!-- 03. OSINT CONCEPTS (STUDY PERSPECTIVE, NOT PROJECT BRAG) -->
-    <section class="exp-block-sec" id="osint-concepts" aria-labelledby="osintTitle">
-      <div class="section-head">
-        <p class="mono kicker">03 · Information Gathering &amp; Verification Concepts</p>
-        <h2 class="section-h2" id="osintTitle">Studying OSINT &amp; Public Data Hygiene.</h2>
+    <!-- ROW 3: SNIPPET LEDGER - RABBIT HOLES & EXISTENTIAL QUESTIONS -->
+    <section class="bento-card rabbit-ledger-sec" id="rabbit-holes" aria-labelledby="rhTitle">
+      <div class="bento-head">
+        <span class="mono accent-txt">06 · Snippet Ledger · Unresolved Detours</span>
+        <span class="mono muted-txt">Working Notes</span>
       </div>
-      <p class="exp-lead">Outside pure ML theory, I study how public web intelligence works conceptually: how structured identity is recovered from fragmented sources, where false positives creep in, and where ethical/technical boundaries must sit.</p>
-      <div class="exp-three-grid">
-        <article class="exp-card-bare">
-          <span class="mono accent-txt">Passive vs. Active</span>
-          <h3>Public Index Reconnaissance</h3>
-          <p>Distinguishing passive sources (search indexes, certificate transparency logs, archival snapshots) from direct probing, and understanding DNS, HTTP status semantics, and rate-limit etiquette.</p>
-        </article>
-        <article class="exp-card-bare">
-          <span class="mono accent-txt">Entity Resolution</span>
-          <h3>Corroboration Over Guessing</h3>
-          <p>Why domain alignment (multi-part public suffixes), proximity-bounded attribution, and cross-source corroboration beat naive regex matching when preventing false identity merges.</p>
-        </article>
-        <article class="exp-card-bare">
-          <span class="mono accent-txt">Scope &amp; Ethics</span>
-          <h3>Strict Professional Boundaries</h3>
-          <p>Deliberately excluding personal social profiles, breach dumps, credential scraping, and robots.txt bypasses. Precision and provenance matter more than raw recall.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 04. PRIMARY TEXTS & LECTURE SHELF -->
-    <section class="exp-block-sec" id="sources" aria-labelledby="srcTitle">
-      <div class="section-head">
-        <p class="mono kicker">04 · Verified Study Shelf (Local PDFs &amp; Lectures)</p>
-        <h2 class="section-h2" id="srcTitle">Books &amp; Courses I Work From.</h2>
-      </div>
-      <ul class="exp-list shelf-list">
-        <li><strong>Sheldon Axler, Linear Algebra Done Right:</strong> basis-free intuition for linear maps, invariant subspaces, and spectral structure.</li>
-        <li><strong>Deisenroth, Faisal &amp; Ong, Mathematics for Machine Learning:</strong> matrix calculus, probability, and geometric ML foundations.</li>
-        <li><strong>Richard Hammack, Book of Proof:</strong> direct, contrapositive, and induction proof discipline.</li>
-        <li><strong>MIT 6.042J, 18.650 &amp; 18.655:</strong> discrete foundations, parametric inference, MLE, hypothesis testing, information inequalities, and delta method.</li>
-        <li><strong>Goodfellow et al. (Deep Learning), Murphy Advanced &amp; Parr/Howard (Matrix Calculus):</strong> autograd, sequence gradients, SSL vision, and optimization diagnostics.</li>
-        <li><strong>Matrix Theory Lecture Notes (MIT Manipal):</strong> Jordan Canonical Form, Spectral Decomposition, Quadratic Forms, and Moore-Penrose inverse.</li>
-      </ul>
-    </section>
-
-    <!-- 05. CONCEPT MAP -->
-    <section class="exp-block-sec" id="map" aria-labelledby="mapTitle">
-      <div class="section-head">
-        <p class="mono kicker">05 · How Study Areas Connect</p>
-        <h2 class="section-h2" id="mapTitle">Interconnected Concept Map.</h2>
-      </div>
-      <div id="knowledgeMap" class="km-wrap"></div>
-      <div id="mapInspector" class="km-inspector" aria-live="polite"></div>
-    </section>
-
-    <!-- 06. OPEN QUESTIONS -->
-    <section class="exp-block-sec" id="questions" aria-labelledby="qTitle">
-      <div class="section-head">
-        <p class="mono kicker">06 · Questions I Keep Returning To</p>
-        <h2 class="section-h2" id="qTitle">Open Intellectual Threads.</h2>
-      </div>
-      <ul class="exp-list">
-        <li>When does a mathematical abstraction clarify a problem, and when does it hide assumptions we should confront directly?</li>
-        <li>What distinguishes genuine representation learning from compressed interpolation under distribution shift?</li>
-        <li>How can indirect, noisy observations (telescopes, cameras, public web indexes) be combined with honest uncertainty bounds?</li>
-        <li>How do you design empirical benchmarks that expose failure modes early instead of rewarding convenient proxy metrics?</li>
-      </ul>
+      <h2 class="bento-title" id="rhTitle">Rabbit holes and existential questions I keep falling into.</h2>
+      <ol class="rabbit-ledger">
+        <li><span class="mono rh-id">RH-01</span><span class="rh-q">If a model predicts perfectly without capturing the underlying mechanism, did it understand anything or just memorize a sharper shadow?</span><span class="mono rh-tag">epistemology</span></li>
+        <li><span class="mono rh-id">RH-02</span><span class="rh-q">Where is the exact line between a clarifying mathematical abstraction and a convenient assumption hiding real-world failure?</span><span class="mono rh-tag">math / proof</span></li>
+        <li><span class="mono rh-id">RH-03</span><span class="rh-q">What distinguishes genuine representation learning from compressed interpolation the moment the test distribution tilts?</span><span class="mono rh-tag">ml / ssl</span></li>
+        <li><span class="mono rh-id">RH-04</span><span class="rh-q">When we can only observe the universe through noisy photons, cameras, and fragmented indexes, how honest can our certainty bounds ever be?</span><span class="mono rh-tag">astro / osint</span></li>
+        <li><span class="mono rh-id">RH-05</span><span class="rh-q">Why do absurdly simple symmetries keep reappearing across physics, linear algebra, and neural optimization?</span><span class="mono rh-tag">symmetry</span></li>
+        <li><span class="mono rh-id">RH-06</span><span class="rh-q">Are we building benchmarks to discover how our systems fail, or quietly optimizing proxy scores until they stop disagreeing with us?</span><span class="mono rh-tag">empiricism</span></li>
+      </ol>
     </section>
   </main>
+
+  <!-- WINDOW-IN-WINDOW MODAL: FULL ASTROPHOTOGRAPHY OBSERVATORY VIEWER -->
+  <div class="astro-modal-backdrop" id="astroWindowModal" role="dialog" aria-modal="true" aria-labelledby="astroModalTitle" hidden>
+    <div class="astro-modal-window">
+      <header class="astro-modal-chrome mono">
+        <div class="win-title-group">
+          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="astroModalTitle">observatory / astrophotography-gallery (12 captures · 4 full-length GIFs)</span>
+        </div>
+        <button type="button" class="astro-modal-close mono" id="closeAstroModal" aria-label="Close astrophotography window">&times; Close (ESC)</button>
+      </header>
+      <div class="astro-modal-body">
+        <p class="astro-modal-note mono muted-txt">Stacking <em>N</em> aligned frames boosts SNR by roughly <code>&radic;N</code>. Drag the slider comparing <code>samples/full.tif</code> against its verified raw exposure <code>zip2/IMG_20251220_194752.jpg</code> (1 of 38).</p>
+
+        <div class="astro-mosaic-top">
+          <div class="astro-tile astro-tile-compare" id="astroCompare" style="--split: 50%;" aria-label="Before and after stacking comparison">
+            <img class="astro-compare-img astro-compare-after" data-src="./assets/astro/compare_stacked.jpg" alt="Aligned 38-frame Milky Way and Andromeda stack (samples/full.tif)" draggable="false" />
+            <img class="astro-compare-img astro-compare-before" data-src="./assets/astro/compare_raw.jpg" alt="Single raw unstacked frame (zip2/IMG_20251220_194752.jpg)" draggable="false" />
+            <span class="astro-compare-label astro-compare-label-left mono">RAW · zip2 (1/38)</span>
+            <span class="astro-compare-label astro-compare-label-right mono">ALIGNED · full.tif</span>
+            <div class="astro-compare-divider" aria-hidden="true">
+              <span class="astro-compare-knob">&harr;</span>
+            </div>
+            <input class="astro-compare-range" id="astroCompareRange" type="range" min="0" max="100" value="50" aria-label="Slide to compare raw frame zip2/IMG_20251220_194752.jpg against aligned samples/full.tif" />
+            <div class="astro-tile-bar mono">
+              <span>full.tif vs IMG_20251220_194752 (&radic;38 &approx; 6.16&times; ideal SNR)</span>
+              <div class="astro-compare-presets">
+                <button type="button" class="astro-preset-btn" data-split="15">Stacked</button>
+                <button type="button" class="astro-preset-btn is-active" data-split="50">50/50</button>
+                <button type="button" class="astro-preset-btn" data-split="85">Raw</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="astro-quad-2x2">
+            <figure class="astro-tile">
+              <img data-src="./assets/astro/sample_final_trails.jpg" alt="Blue-white circular star trails (samples/final.tif)" />
+              <figcaption class="mono">final.tif · Star trails</figcaption>
+            </figure>
+            <figure class="astro-tile">
+              <img data-src="./assets/astro/sample_output_trees.jpg" alt="Deep blue star trails above silhouetted trees (samples/output.jpg)" />
+              <figcaption class="mono">output.jpg · Treeline arcs</figcaption>
+            </figure>
+            <figure class="astro-tile">
+              <img data-src="./assets/astro/sample_6bresult.jpg" alt="72-frame aligned deep-sky stack (stack6b / 6bresult.jpg)" />
+              <figcaption class="mono">6bresult.jpg · 72-frame stack</figcaption>
+            </figure>
+            <figure class="astro-tile">
+              <img data-src="./assets/astro/sample_zip1_cluster.jpg" alt="Deep-sky starfield stack (zip1/full.tif)" />
+              <figcaption class="mono">zip1/full.tif · Star cluster</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="astro-mosaic-row4">
+          <figure class="astro-tile">
+            <img data-src="./assets/astro/timelapse_andromeda.gif" alt="Full-length Andromeda and starfield timelapse GIF (7.20s)" />
+            <figcaption class="mono">Timelapse 01 · 7.20s (108f · 640px)</figcaption>
+          </figure>
+          <figure class="astro-tile">
+            <img data-src="./assets/astro/timelapse_star_rotation.gif" alt="Full-length blue-hour sky rotation timelapse GIF (5.20s)" />
+            <figcaption class="mono">Timelapse 02 · 5.20s (78f · 640px)</figcaption>
+          </figure>
+          <figure class="astro-tile">
+            <img data-src="./assets/astro/timelapse_streak.gif" alt="Full-length dense starfield with orbital streak GIF (3.80s)" />
+            <figcaption class="mono">Timelapse 03 · 3.80s (57f · 640px)</figcaption>
+          </figure>
+          <figure class="astro-tile">
+            <img data-src="./assets/astro/timelapse_twilight.gif" alt="Full-length twilight sky drift timelapse GIF (8.91s)" />
+            <figcaption class="mono">Timelapse 04 · 8.91s (107f · 640px)</figcaption>
+          </figure>
+        </div>
+
+        <div class="astro-mosaic-row4">
+          <figure class="astro-tile">
+            <img data-src="./assets/astro/astro_trails_trees.jpg" alt="Circumpolar star trails above treeline" />
+            <figcaption class="mono">Treeline trails · Composite</figcaption>
+          </figure>
+          <figure class="astro-tile">
+            <img data-src="./assets/astro/astro_trails_pole.jpg" alt="Celestial pole rotation arcs" />
+            <figcaption class="mono">Celestial pole · Rotation arcs</figcaption>
+          </figure>
+          <figure class="astro-tile">
+            <img data-src="./assets/astro/sample_field_01.jpg" alt="Deep starfield capture IMG_20241228_013116" />
+            <figcaption class="mono">Starfield 01 · Dec 28, 2024</figcaption>
+          </figure>
+          <figure class="astro-tile">
+            <img data-src="./assets/astro/sample_field_02.jpg" alt="Deep starfield with streak IMG_20241228_021304" />
+            <figcaption class="mono">Starfield 02 · Streak capture</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer mono">
     <span>© <span id="year">2026</span> Ojas Apratim · outrajas.tech</span>
     <span><a href="./index.html">← Home</a></span>
   </footer>
 
-  <script type="module" src="./scripts/explorations_page.js?v=22"></script>
+  <script type="module" src="./scripts/explorations_page.js?v=23"></script>
 </body>
 </html>

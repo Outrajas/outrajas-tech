@@ -156,6 +156,7 @@ export function mountManoGreeter({ phrase = DEFAULT_HAND_PHRASE } = {}) {
         disposed = true;
         cancelAnimationFrame(raf);
         window.removeEventListener("resize", resize);
+        window.removeEventListener("scroll", onScrollHide);
         pGeo.dispose(); pMat.dispose();
         tGeo.dispose(); tMat.dispose(); tGlowMat.dispose();
         spark.geometry.dispose(); spark.material.dispose();
@@ -163,6 +164,10 @@ export function mountManoGreeter({ phrase = DEFAULT_HAND_PHRASE } = {}) {
         renderer.dispose();
         host.remove();
       };
+      const onScrollHide = () => {
+        if (window.scrollY > 140) finish();
+      };
+      window.addEventListener("scroll", onScrollHide, { passive: true });
       cleanup = finish;
 
       const tick = () => {

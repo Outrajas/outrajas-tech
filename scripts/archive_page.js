@@ -2,13 +2,35 @@ import { initSiteShell, qs, qsa, esc } from "./site.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 import { initArchiveStage } from "./archive_stage.js";
-import { mountManoGreeter } from "./mano_greeter.js";
 
 initSiteShell();
-mountManoGreeter();
 
 const container = qs("#archiveRoot");
-const stageCtrl = initArchiveStage(qs("#archiveStageCanvas"), qs("#archiveBgTag"));
+const stageCanvas = qs("#archiveStageCanvas");
+const stageImg = qs("#archiveStageImg");
+const stageTag = qs("#archiveBgTag");
+const stageCtrl = initArchiveStage(stageCanvas, stageTag);
+const STAGE_SHOTS = {
+  compismart: { src: "./assets/archive/compismart.png?v=23", label: "02 · COMPISMART: UI PREVIEW (MOCKED DEMO DATA)" },
+  erp:        { src: "./assets/archive/erp.png?v=23",        label: "03 · UNIVERSITY ERP: STUDENT PORTAL DEMO UI" },
+};
+let activeShotSlug = "jyada";
+function syncArchiveStage(slug) {
+  if (slug === activeShotSlug) return;
+  activeShotSlug = slug;
+  const shot = STAGE_SHOTS[slug];
+  if (shot && stageImg && stageCanvas) {
+    stageCanvas.hidden = true;
+    stageImg.src = shot.src;
+    stageImg.hidden = false;
+    if (stageTag) stageTag.textContent = shot.label;
+  } else {
+    if (stageImg) stageImg.hidden = true;
+    if (stageCanvas) stageCanvas.hidden = false;
+    stageCtrl.setProject(slug);
+    if (stageTag) stageTag.textContent = "01 · ACTIVE RECON: LIVE COMPILER ANIMATION";
+  }
+}
 let viewMode = "both"; // "both" | "essential" | "rigour"
 let loadedProjects = [];
 let cleanups = [];
@@ -103,7 +125,7 @@ function renderArchive() {
 
           <p class="boundless-summary">${esc(p.summary)}</p>
           ${p.metrics?.length ? `<div class="archive-stats-row">${p.metrics.map((m) => `<div class="as-stat"><span class="as-val">${esc(m.value)}</span><span class="as-lbl mono">${esc(m.label)}</span></div>`).join("")}</div>` : ""}
-          ${p.snapshot ? `<figure class="archive-snap-inline"><img src="${esc(p.snapshot)}" alt="${esc(p.title)} verified repository snapshot" loading="lazy" /><figcaption class="mono muted-txt">Verified snapshot · ${esc(p.title)} (source tree, measured stats &amp; real excerpt)</figcaption></figure>` : ""}
+          ${p.snapshot ? `<figure class="archive-snap-inline"><img src="${esc(p.snapshot)}?v=23" alt="${esc(p.title)} UI preview" loading="lazy" /><figcaption class="mono muted-txt">${p.slug === "jyada" ? "Verified snapshot · Active Recon" : "Frontend UI preview (mocked demo data) · " + esc(p.title)}</figcaption></figure>` : ""}
           ${stack ? `<p class="proj-stack mono">${stack}</p>` : ""}
           ${p.caveat ? `<p class="boundless-caveat"><strong>Boundary ·</strong> ${esc(p.caveat)}</p>` : ""}
 
@@ -151,7 +173,7 @@ function renderArchive() {
       const dist = Math.abs(el.getBoundingClientRect().top - 160);
       if (dist < bestDist) { bestDist = dist; best = p; }
     });
-    if (best?.slug) stageCtrl.setProject(best.slug);
+    if (best?.slug) syncArchiveStage(best.slug);
   };
   window.addEventListener("scroll", updateBg, { passive: true });
   updateBg();

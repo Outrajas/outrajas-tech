@@ -4,6 +4,50 @@ import { mountManoGreeter } from "./mano_greeter.js";
 initSiteShell();
 mountManoGreeter();
 
+// Window-in-window Astrophotography Gallery Modal (hydrates heavy GIFs on demand when opened)
+(() => {
+  const openBtn = qs("#openAstroModal");
+  const modal = qs("#astroWindowModal");
+  const closeBtn = qs("#closeAstroModal");
+  if (!openBtn || !modal) return;
+
+  let hydrated = false;
+  function hydrateMedia() {
+    if (hydrated) return;
+    hydrated = true;
+    modal.querySelectorAll("img[data-src]").forEach((img) => {
+      img.src = img.getAttribute("data-src");
+      img.removeAttribute("data-src");
+    });
+  }
+
+  function openModal() {
+    hydrateMedia();
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    closeBtn?.focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    openBtn.focus();
+  }
+
+  openBtn.addEventListener("click", openModal);
+  closeBtn?.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  if (window.location.hash === "#astro") {
+    openModal();
+  }
+})();
+
 // Interactive before/after astrophotography stacking comparison slider (samples/full.tif vs zip2 raw)
 (() => {
   const wrap = qs("#astroCompare");
@@ -27,17 +71,17 @@ mountManoGreeter();
   applySplit(range.value || 50);
 })();
 
-// Interconnected Concept Map focused on study disciplines & theory (zero SVD widget)
+// Interconnected Concept Map focused on study disciplines & theory
 const MAP_NODES = [
   { id: "la",     x: 110, y: 120, r: 15, label: "Linear Algebra",      group: "math",    desc: "Subspaces, QR/SVD, eigenvalues, spectral theorem, and numerical conditioning.", links: [["Stage 01 Plan", "#ai-plan"], ["Primary Texts", "#sources"]] },
-  { id: "prob",   x: 265, y: 78,  r: 14, label: "Probability & Stats", group: "math",   desc: "MLE, Fisher information, James-Stein shrinkage, FDR control, and Monte Carlo basics.", links: [["Stage 02 Plan", "#ai-plan"], ["Primary Texts", "#sources"]] },
-  { id: "opt",    x: 420, y: 118, r: 15, label: "Convex Opt & ML",     group: "ml",     desc: "Duality, KKT, proximal methods, calibration (ECE/Brier), and causal DAGs.", links: [["Stage 03 Plan", "#ai-plan"]] },
-  { id: "astro",  x: 140, y: 245, r: 12, label: "Astronomy & SNR",     group: "science", desc: "Deep-sky image stacking, photon signal vs. readout noise, and √N averaging.", links: [["Astrophotography Grid", "#astro"]] },
-  { id: "epist",  x: 295, y: 215, r: 13, label: "Epistemology",        group: "phil",   desc: "Scientific realism, falsifiability, sealed evaluation, and justification under uncertainty.", links: [["Open Questions", "#questions"]] },
-  { id: "osint",  x: 465, y: 240, r: 14, label: "OSINT & Hygiene",     group: "sys",    desc: "Passive reconnaissance, CT logs, entity corroboration, and strict professional boundaries.", links: [["OSINT Concepts", "#osint-concepts"]] },
-  { id: "dl",     x: 615, y: 165, r: 14, label: "DL / SSL / LLMs",     group: "ml",     desc: "Autograd, ViT, RoPE/GQA Transformers, diffusion/flow matching, DINO/JEPA, and RLVR.", links: [["Stages 04-09", "#ai-plan"]] },
-  { id: "sys",    x: 595, y: 290, r: 13, label: "GPU & Systems",       group: "sys",    desc: "Roofline models, collective communication math, memory-bound profiling, and CUDA kernels.", links: [["Stage 10 Plan", "#ai-plan"]] },
-  { id: "drama",  x: 345, y: 315, r: 11, label: "Theatre & Clarity",   group: "craft",  desc: "Stage work and clear technical communication through Ada Dramatics Club.", links: [["Background", "./index.html#about"]] },
+  { id: "prob",   x: 265, y: 78,  r: 14, label: "Probability & Stats", group: "math",    desc: "MLE, Fisher information, James-Stein shrinkage, FDR control, and Monte Carlo basics.", links: [["Stage 02 Plan", "#ai-plan"], ["Primary Texts", "#sources"]] },
+  { id: "opt",    x: 420, y: 118, r: 15, label: "Convex Opt & ML",     group: "ml",      desc: "Duality, KKT, proximal methods, calibration (ECE/Brier), and causal DAGs.", links: [["Stage 03 Plan", "#ai-plan"]] },
+  { id: "astro",  x: 140, y: 245, r: 12, label: "Astronomy & SNR",     group: "science", desc: "Deep-sky image stacking, photon signal vs. readout noise, and √N averaging.", links: [["Astro Gallery", "#astro-preview"]] },
+  { id: "epist",  x: 295, y: 215, r: 13, label: "Epistemology",        group: "phil",    desc: "Scientific realism, falsifiability, sealed evaluation, and justification under uncertainty.", links: [["Rabbit Holes", "#rabbit-holes"]] },
+  { id: "osint",  x: 465, y: 240, r: 14, label: "OSINT & Hygiene",     group: "sys",     desc: "Passive reconnaissance, CT logs, entity corroboration, and strict professional boundaries.", links: [["OSINT Concepts", "#osint-concepts"]] },
+  { id: "dl",     x: 615, y: 165, r: 14, label: "DL / SSL / LLMs",     group: "ml",      desc: "Autograd, ViT, RoPE/GQA Transformers, diffusion/flow matching, DINO/JEPA, and RLVR.", links: [["Stages 04-09", "#ai-plan"]] },
+  { id: "sys",    x: 595, y: 290, r: 13, label: "GPU & Systems",       group: "sys",     desc: "Roofline models, collective communication math, memory-bound profiling, and CUDA kernels.", links: [["Stage 10 Plan", "#ai-plan"]] },
+  { id: "drama",  x: 345, y: 315, r: 11, label: "Theatre & Clarity",   group: "craft",   desc: "Stage work and clear technical communication through Ada Dramatics Club.", links: [["Background", "./index.html#about"]] },
 ];
 
 const MAP_EDGES = [

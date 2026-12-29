@@ -1,16 +1,13 @@
-# outrajas.tech: Portfolio Release v1.4.0 (2026-12-30)
+# outrajas.tech: Portfolio Release v1.5.0 (2026-12-30)
 
 Standalone static multi-page portfolio hosted on GitHub Pages (`outrajas.tech`).
 
-## Highlights in v1.4.0
-- Moved the **Astrophotography & Signal Recovery** showcase off the homepage into **`explorations.html`** as a compact, full-width, zero-gap rectangular multi-quadrant mosaic (`2×2` stills beside the interactive comparison slider + `4`-across full-length GIF row + `4`-across capture row).
-- Replaced the Before/After comparison pair with **`samples/full.tif`** (aligned 38-frame Milky Way + Andromeda stack) matched against its verified raw exposure **`zip2/IMG_20251220_194752.jpg`** (`r = +0.5177`).
-- Rebuilt all timelapse GIFs at **100% full original duration** and crisp `640×640` 256-color custom palettes (`bayer_scale=3`), plus added the 4th full-length twilight timelapse (`timelapse_twilight.gif`, `8.91s`).
-- Updated the **3D MANO particle hand** to write `"hello im ojas welcome to my base of operations!"` by default on **every page** (hero Act 04 on `index.html`, full backdrop on `hand-tracker.html` and `step.html?project=gsft`, and lightweight auto-fading `mano_greeter.js` overlay on `konnekt.html`, `archive.html`, `explorations.html`, and non-`gsft` `step.html`), with smart multi-line wrapping and faster writing speed (`~2.5-2.9s`).
-- Bumped cache-buster query strings to `?v=22`.
-
-## Previous Releases
-- **v1.3.0:** Initial `stack6b` before/after slider, Ada Dramatics tenure, updated `resume.pdf`, AI Mastery progress wording removed, CompiSMART README details.
-- **v1.2.0:** Konnekt motivation, wide astro gallery, clean hero, GitHub Pages enabled.
-- **v1.1.0:** Approved motivations, NDA-safe MadTales.ai copy, expanded clubs, em-dash cleanup.
-- **v1.0.0:** Initial standalone portfolio release.
+## Highlights in v1.5.0
+- Fixed **Built to Learn** hand-overlay leak by removing `mountManoGreeter()` from `archive_page.js` and auto-dismissing the floating greeter on scroll (`scrollY > 140`) on other secondary pages.
+- Fixed **black-hole cursor aura lag** in `blackhole.js` by applying `translate3d` directly on `pointermove` instead of lerping at `0.22` per frame.
+- Rebuilt **`explorations.html`** as a dense, full-width bento grid with zero empty voids:
+  - **01 Astrophotography:** compact moving cascading preview tab (`observatory / gallery-preview`) that opens a **window-in-window modal** containing the interactive `full.tif` vs. `zip2` slider, 2x2 stills, 4 full-length `640px` GIFs (hydrated on demand when opened), and 4 additional captures.
+  - **02 OSINT Hygiene**, **03 Study Shelf**, **04 11-Stage AI Plan** (3x4 zero-gap tile grid), and **05 Concept Map** laid out cleanly edge-to-edge.
+  - **06 Rabbit holes and existential questions I keep falling into:** compact snippet ledger replacing Open Intellectual Threads.
+- Captured real rendered frontend demo screenshots for **CompiSMART** (`assets/archive/compismart.png`) and **University ERP** (`assets/archive/erp.png`) by running their actual React/Vite apps with mocked demo data (temp clones deleted afterward). **Active Recon** remains unchanged with its live compiler animation.
+- Bumped cache-buster query strings to `?v=23`.
