@@ -180,7 +180,7 @@ async function loadArchive() {
   try {
     loadedProjects = await Promise.all(
       PRIORITY.map(async (item) => {
-        const res = await fetch(`./data/projects/${item.slug}.json?v=19`);
+        const res = await fetch(`./data/projects/${item.slug}.json?v=20`);
         if (!res.ok) throw new Error(`HTTP ${res.status} (${item.slug})`);
         const data = await res.json();
         return { ...data, _badge: item.badge };

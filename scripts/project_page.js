@@ -462,7 +462,7 @@ function render(proj) {
 (async () => {
   if (!rootEl || !slug) return;
   try {
-    const res = await fetch(`./data/projects/${slug}.json?v=19`);
+    const res = await fetch(`./data/projects/${slug}.json?v=20`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     render(await res.json());
   } catch (err) {
