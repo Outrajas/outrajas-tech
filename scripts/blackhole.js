@@ -1,5 +1,5 @@
 /**
- * outrajas.tech — Global Black-Hole / Void Cursor Aura
+ * outrajas.tech | Global Black-Hole / Void Cursor Aura
  *
  * Present on every page:
  *   - Soft obsidian event-horizon ring trailing the cursor smoothly

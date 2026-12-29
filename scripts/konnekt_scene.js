@@ -1,5 +1,5 @@
 /**
- * outrajas.tech — Clean, Focused Right-Anchored 3D Backdrop for konnekt.html
+ * outrajas.tech | Clean, Focused Right-Anchored 3D Backdrop for konnekt.html
  *
  * Crisp & uncluttered on the unblurred RIGHT side while scrolling:
  *   - Upper scroll: sharper real web pages gliding cleanly into the fetch pipeline (no messy wires)
@@ -164,7 +164,7 @@ export function initKonnektBackdrop(canvas) {
       });
       const eGeo = new THREE.BufferGeometry();
       eGeo.setAttribute("position", new THREE.BufferAttribute(ePos, 3));
-      // Quiet, clean architectural graph — NO jumping dots, NO frantic blinking beads!
+      // Quiet, clean architectural graph - NO jumping dots, NO frantic blinking beads!
       const eMat = new THREE.LineBasicMaterial({ color: 0x4dbbcc, transparent: true, opacity: 0.22 });
       graphGroup.add(new THREE.LineSegments(eGeo, eMat));
 

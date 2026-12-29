@@ -5,7 +5,7 @@
   "short": "Konnekt Pipeline",
   "alias": "majdoori (local repo name)",
   "kicker": "LOCAL-FIRST PIPELINE / WEB SYSTEMS / LLM OPS",
-  "summary": "Self-hosted job discovery, company/people research, evidence-gated email provenance, structured LLM drafting, and explicit human review before send — audited across 22,524 run_log rows.",
+  "summary": "Self-hosted job discovery, company/people research, evidence-gated email provenance, structured LLM drafting, and explicit human review before send, audited across 22,524 run_log rows.",
   "caveat": "Aggregate operational counts come from cumulative local runs, not hiring conversion. Private recipient records and raw outreach CSVs are strictly excluded from this public hub.",
   "repo": "https://github.com/Outrajas/konnekt",
   "stack": [
@@ -636,7 +636,7 @@
       "date": "2026-12-14",
       "name": "D0c intermediate single-company E2E run",
       "result": "fail",
-      "notes": "28m08s timeout/stall with 0 drafts produced — exposed Qwythos latency, Groq JSON mode errors, Ollama thinking stall, and port-25 hang.",
+      "notes": "28m08s timeout/stall with 0 drafts produced; exposed Qwythos latency, Groq JSON mode errors, Ollama thinking stall, and port-25 hang.",
       "artifact": "docs/D0_REPORT.md"
     }
   ],
@@ -869,7 +869,7 @@
       "date": "2026-12-14",
       "type": "test",
       "title": "D0c intermediate single-company E2E run",
-      "detail": "28m08s timeout/stall with 0 drafts produced — exposed Qwythos latency, Groq JSON mode errors, Ollama thinking stall, and port-25 hang.",
+      "detail": "28m08s timeout/stall with 0 drafts produced; exposed Qwythos latency, Groq JSON mode errors, Ollama thinking stall, and port-25 hang.",
       "badge": "fail"
     },
     {
@@ -1071,7 +1071,7 @@
     {
       "date": "2026-12-13",
       "type": "commit",
-      "title": "chore(boards): Phase C triage — 4 live India boards, 5 zero-match, 4 policy-blocked, 6 EU/US deferred",
+      "title": "chore(boards): Phase C triage; 4 live India boards, 5 zero-match, 4 policy-blocked, 6 EU/US deferred",
       "detail": "commit bebc4af",
       "badge": "docs"
     },
@@ -4807,8 +4807,8 @@
       "kind": "commit",
       "tier": 2,
       "status": "shipped",
-      "topic": "chore(boards): Phase C triage — 4 live India boards, 5 zero-match, 4 policy-blocked, 6 EU/US deferred",
-      "summary": "Commit bebc4af on 2026-12-13: chore(boards): Phase C triage — 4 live India boards, 5 zero-match, 4 policy-blocked, 6 EU/US deferred",
+      "topic": "chore(boards): Phase C triage; 4 live India boards, 5 zero-match, 4 policy-blocked, 6 EU/US deferred",
+      "summary": "Commit bebc4af on 2026-12-13: chore(boards): Phase C triage; 4 live India boards, 5 zero-match, 4 policy-blocked, 6 EU/US deferred",
       "details": "Git revision bebc4af modified 21 file(s). Diff summary: 21 files changed, 8668 insertions(+), 29 deletions(-). Recorded directly from the repository commit history.",
       "outcome": "21 files changed, 8668 insertions(+), 29 deletions(-)",
       "artifact": "git:bebc4af",
@@ -4979,7 +4979,7 @@
       "status": "nogo",
       "topic": "D0c intermediate single-company E2E run",
       "summary": "Test / Audit (FAIL): D0c intermediate single-company E2E run",
-      "details": "28m08s timeout/stall with 0 drafts produced — exposed Qwythos latency, Groq JSON mode errors, Ollama thinking stall, and port-25 hang.",
+      "details": "28m08s timeout/stall with 0 drafts produced; exposed Qwythos latency, Groq JSON mode errors, Ollama thinking stall, and port-25 hang.",
       "outcome": "Result: fail",
       "artifact": "docs/D0_REPORT.md",
       "files": [
@@ -6131,10 +6131,10 @@
   ],
   "why": {
     "filled": false,
-    "placeholder": "Space reserved for why I built Konnekt — the personal frustration, curiosity, and moment that sparked turning job discovery into a local-first research pipeline. I'll fill this in shortly."
+    "placeholder": "Motivation writeup for Konnekt is being formalised separately and will be added here soon."
   },
   "essential": {
-    "headline": "A careful research assistant that finds real roles and the people behind them — and never hits send without me.",
+    "headline": "A careful research assistant that finds real roles and the people behind them, and never hits send without me.",
     "question": "Can a single laptop search public web pages, figure out which company and role facts are actually trustworthy, and keep an honest audit trail of every guess and mistake?",
     "plainSummary": "Konnekt searches public job boards and company websites, reads the relevant pages, and builds a linked map connecting each company, open role, person, and the exact web page backing each claim. Instead of blindly blasting templated emails, it separates verified facts from weak guesses and pauses for human approval before anything leaves my inbox.",
     "points": [
@@ -6148,7 +6148,7 @@
       },
       {
         "label": "What Changed After Measuring",
-        "text": "My first audit scored 47/100 and proved I wasn't losing to anti-bot shields — I was losing to my own duplicate loops, poisoned dictionary URLs, and 28.5-second local LLM stalls. Fixing those raised readiness to 83/100."
+        "text": "My first audit scored 47/100 and proved I wasn't losing to anti-bot shields; I was losing to my own duplicate loops, poisoned dictionary URLs, and 28.5-second local LLM stalls. Fixing those raised readiness to 83/100."
       },
       {
         "label": "Honest Failures & Limits",
@@ -6162,7 +6162,7 @@
     "src": "./assets/demos/konnekt-demo.gif?v=14",
     "durationSec": 24,
     "label": "24s Real Log Replay · Website Jumps, Tier 1→3 & Qwythos-9B",
-    "caption": "Replayed verbatim from real Konnekt execution logs (bench_10_o7_live.log, ats_top15_o9c_live.log, postprocess_deep_live.log) with personal emails strictly redacted — paired with real captured page thumbnails as the crawler hops and escalates.",
+    "caption": "Replayed verbatim from real Konnekt execution logs (bench_10_o7_live.log, ats_top15_o9c_live.log, postprocess_deep_live.log) with personal emails strictly redacted; paired with real captured page thumbnails as the crawler hops and escalates.",
     "chapters": [
       {
         "t": 0,

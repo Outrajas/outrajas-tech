@@ -1,5 +1,5 @@
 /**
- * outrajas.tech — Home Page Continuous 4-Act Sci-Fi 3D Journey
+ * outrajas.tech | Home Page Continuous 4-Act Sci-Fi 3D Journey
  *
  * Visually matched to the exact high-craft art direction of Konnekt & Hand Tracker:
  *   01 (0.00 -> 0.28): Crisp gliding real web pages (no noisy crossing wires)

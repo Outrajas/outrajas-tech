@@ -1,11 +1,11 @@
 /**
- * outrajas.tech — Seamless Anatomical MANO-Style Hand Mesh
+ * outrajas.tech | Seamless Anatomical MANO-Style Hand Mesh
  *
  * Extracted once at startup (~25-45 ms) via Surface Nets over a smooth-min (smin)
  * anatomical Signed Distance Field (palm hollow, thenar/hypothenar pads, metacarpal
  * arch, interdigital thumb/finger webbing, tapered elliptical phalanges, knuckle pads,
  * domed fingertips, and wrist cuff), then rigged with real 4-influence Linear Blend
- * Skinning (LBS) over the 21 articulated landmarks — zero cylinders, zero spheres, zero seams!
+ * Skinning (LBS) over the 21 articulated landmarks - zero cylinders, zero spheres, zero seams!
  */
 
 export const BONES = [
@@ -115,7 +115,7 @@ function sdEllipsoid(px, py, pz, cx, cy, cz, rx, ry, rz) {
   return k0 * (k0 - 1.0) / k1;
 }
 
-// Continuous anatomical right-hand SDF — fuller, thicker sculpted MANO proportions
+// Continuous anatomical right-hand SDF - fuller, thicker sculpted MANO proportions
 function handSDF(px, py, pz) {
   // Fuller wrist / distal forearm cuff
   let d = sdEllipsoid(px, py, pz, 0.01, -1.52, -0.02, 0.50, 0.65, 0.305);

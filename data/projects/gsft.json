@@ -74,7 +74,7 @@
     "phase": "Research · Active Gate 1",
     "next": "Gate 1: capture controlled single-hand webcam dataset with clean crops, intrinsics, side annotation & projected joints.",
     "blockers": [
-      "Live non-wrist residual ~128.97 px — camera-domain 3D initializer pose gate still open.",
+      "Live non-wrist residual ~128.97 px; camera-domain 3D initializer pose gate still open.",
       "Autonomous target association rejected at 72.8% retention (<80% gate) and detection loss.",
       "Subjects 08–09 remain sealed until a single frozen configuration passes Gate 4."
     ]
@@ -103,7 +103,7 @@
       "summary": "V7.9 local image-feedback pilot & matched global control",
       "steps": [
         "Trained matched spatially sampled feedback and global-feature control (2 epochs each).",
-        "32-stream / 2,336-frame CPU replay: pilot 180.6 vs 180.9 mm; confirmation 203.3 vs 203.4 mm — tied control.",
+        "32-stream / 2,336-frame CPU replay: pilot 180.6 vs 180.9 mm; confirmation 203.3 vs 203.4 mm (tied control).",
         "Local image feedback added no measurable gain over control; skipped full-corpus training."
       ],
       "artifacts": [
@@ -237,7 +237,7 @@
       "summary": "M2F tail audit, M2G fixed-side decoder & CPU fit profile (5 commits)",
       "steps": [
         "Commits d244322–9f40233 (current Git HEAD). Restored 486/486 decoder parity via archived side_id.",
-        "Profiled CPU Jacobian (~94% of fit): forward 542.12 ms vs reverse 548.76 ms — pivoted to direct surface path."
+        "Profiled CPU Jacobian (~94% of fit): forward 542.12 ms vs reverse 548.76 ms; pivoted to direct surface path."
       ],
       "artifacts": [
         "git:d244322..9f40233"
@@ -543,7 +543,7 @@
       "date": "2026-12-26",
       "type": "note",
       "title": "V7.9 local image-feedback pilot & matched global control",
-      "detail": "Trained matched spatially sampled feedback and global-feature control (2 epochs each).; 32-stream / 2,336-frame CPU replay: pilot 180.6 vs 180.9 mm; confirmation 203.3 vs 203.4 mm — tied control.",
+      "detail": "Trained matched spatially sampled feedback and global-feature control (2 epochs each).; 32-stream / 2,336-frame CPU replay: pilot 180.6 vs 180.9 mm; confirmation 203.3 vs 203.4 mm (tied control).",
       "badge": "report"
     },
     {
@@ -704,7 +704,7 @@
       "date": "2026-12-08",
       "type": "experiment",
       "title": "M2F tail audit, M2G fixed-side decoder & CPU fit profile (5 commits)",
-      "detail": "Commits d244322–9f40233 (current Git HEAD). Restored 486/486 decoder parity via archived side_id.; Profiled CPU Jacobian (~94% of fit): forward 542.12 ms vs reverse 548.76 ms — pivoted to direct surface path.",
+      "detail": "Commits d244322–9f40233 (current Git HEAD). Restored 486/486 decoder parity via archived side_id.; Profiled CPU Jacobian (~94% of fit): forward 542.12 ms vs reverse 548.76 ms; pivoted to direct surface path.",
       "badge": "milestone"
     },
     {
@@ -1731,7 +1731,7 @@
       "status": "shipped",
       "topic": "M2F tail audit, M2G fixed-side decoder & CPU fit profile (5 commits)",
       "summary": "M2F tail audit, M2G fixed-side decoder & CPU fit profile (5 commits)",
-      "details": "Commits d244322–9f40233 (current Git HEAD). Restored 486/486 decoder parity via archived side_id. Profiled CPU Jacobian (~94% of fit): forward 542.12 ms vs reverse 548.76 ms — pivoted to direct surface path.",
+      "details": "Commits d244322–9f40233 (current Git HEAD). Restored 486/486 decoder parity via archived side_id. Profiled CPU Jacobian (~94% of fit): forward 542.12 ms vs reverse 548.76 ms; pivoted to direct surface path.",
       "outcome": "Git HEAD on Dec 08",
       "artifact": "git:d244322..9f40233",
       "files": [
@@ -2755,7 +2755,7 @@
       "status": "nogo",
       "topic": "V7.9 local image-feedback pilot & matched global control",
       "summary": "V7.9 local image-feedback pilot & matched global control",
-      "details": "Trained matched spatially sampled feedback and global-feature control (2 epochs each). 32-stream / 2,336-frame CPU replay: pilot 180.6 vs 180.9 mm; confirmation 203.3 vs 203.4 mm — tied control. Local image feedback added no measurable gain over control; skipped full-corpus training.",
+      "details": "Trained matched spatially sampled feedback and global-feature control (2 epochs each). 32-stream / 2,336-frame CPU replay: pilot 180.6 vs 180.9 mm; confirmation 203.3 vs 203.4 mm (tied control). Local image feedback added no measurable gain over control; skipped full-corpus training.",
       "outcome": "No-go (no promotion)",
       "artifact": "V7.9 complete report",
       "files": [
@@ -2962,17 +2962,18 @@
     }
   ],
   "why": {
-    "filled": false,
-    "placeholder": "Space reserved for why I started GSFT — what pulled me from simple webcam tracking into parametric MANO hand geometry, skinning math, and controlled experiments. I'll fill this in shortly."
+    "filled": true,
+    "text": "The idea started with a rather mundane moment during my second year of college. While eating, I found myself wishing I could simply use my hand as a computer cursor without having to reach for a mouse. Then it occurred to me: I'm an engineer. I could probably build that.\n\nThat curiosity introduced me to Human-Computer Interaction and OpenCV, and eventually turned into a much larger exploration of computer vision and hand tracking.\n\nI initially approached the problem without deep learning. My intention was to build a deterministic tracking system using classical computer vision techniques, keeping inference lightweight enough to run on my relatively low-end Intel i5 laptop without a dedicated GPU. I spent considerable time experimenting with contours, geometric constraints, skeletal representations, and temporal tracking.\n\nEventually, I realised that a purely deterministic approach had limitations that were difficult to overcome robustly. This led me towards deep learning, but with a different architectural philosophy: rather than predicting an entirely new hand representation on every frame, I wanted to preserve a persistent, simulated hand throughout the tracking lifecycle and train a lightweight model to update and move that representation based on visual observations.\n\nThe project evolved from a simple desire for hands-free cursor control into an exploration of human-computer interaction, geometric modelling, computer vision, and lightweight learned representations.",
+    "framing": "Framing note: The full persistent-hand architecture described here is the long-term research objective and has not yet been fully trained or deployed."
   },
   "essential": {
-    "headline": "Turning a plain webcam video of a hand into a smooth, articulated 3D surface — measured honestly against what still breaks.",
+    "headline": "Turning a plain webcam video of a hand into a smooth, articulated 3D surface, measured honestly against what still breaks.",
     "question": "Can a lightweight CPU-friendly model reconstruct a convincing 3D hand from ordinary camera frames, and where exactly does the math stop working in the wild?",
     "plainSummary": "Conventional 2D hand trackers lose depth and flicker during fast motion or twisting. GSFT models the hand as a structured 3D puppet (position, rotation, and 21 finger joints) covered in a smooth skin mesh. Drawing the skinned surface is already super fast (~1 ms on CPU), while making the predicted 3D pose stay accurate on unseen live webcams is still the open research challenge.",
     "points": [
       {
         "label": "The Problem",
-        "text": "Flat 2D dots don't tell you how a hand is turned in space. Guessing 3D shape from a single flat photo is ambiguous — many hand angles project to nearly the same pixels."
+        "text": "Flat 2D dots don't tell you how a hand is turned in space. Guessing 3D shape from a single flat photo is ambiguous: many hand angles project to nearly the same pixels."
       },
       {
         "label": "How It Works (Simply)",
@@ -2994,7 +2995,7 @@
     "src": "./assets/demos/gsft-demo.gif?v=14",
     "durationSec": 23,
     "label": "23s Real Project Demo · hm_ex/main.py + MANO_RIGHT.pkl",
-    "caption": "Rendered directly by hm_ex/main.py using real MANO_RIGHT.pkl (778 verts / 1,538 faces), FK skeleton, K-G-R radial whiskers & clearance stalks — followed by real deterministic_simulation.png and phase0_sanity_overlay.png validation outputs.",
+    "caption": "Rendered directly by hm_ex/main.py using real MANO_RIGHT.pkl (778 verts / 1,538 faces), FK skeleton, K-G-R radial whiskers & clearance stalks, followed by real deterministic_simulation.png and phase0_sanity_overlay.png validation outputs.",
     "chapters": [
       {
         "t": 0,

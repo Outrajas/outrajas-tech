@@ -1,5 +1,5 @@
 /**
- * outrajas.tech — Live Working Architecture Animation Stage (archive.html)
+ * outrajas.tech | Live Working Architecture Animation Stage (archive.html)
  *
  * Right-side pinned canvas rendering smooth, real-time animated system diagrams
  * for the three Built to Learn projects (since no live frontend server runs locally):
@@ -19,9 +19,9 @@ export function initArchiveStage(canvas, tagEl) {
   let destroyed = false;
 
   const TAGS = {
-    jyada:      "01 · ACTIVE RECON — LIVE COMPILER ANIMATION",
-    compismart: "02 · COMPISMART — SCOPED RAG FILTER ANIMATION",
-    erp:        "03 · UNIVERSITY ERP — 3-ROLE JWT FLOW ANIMATION",
+    jyada:      "01 · ACTIVE RECON: LIVE COMPILER ANIMATION",
+    compismart: "02 · COMPISMART: SCOPED RAG FILTER ANIMATION",
+    erp:        "03 · UNIVERSITY ERP: 3-ROLE JWT FLOW ANIMATION",
   };
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -53,7 +53,7 @@ const root = qs("#stepRoot");
     const parent = step.parent ? steps.find((s) => s.id === step.parent) : null;
     const children = steps.filter((s) => s.parent === step.id).slice(0, 12);
 
-    document.title = `${step.topic} — ${proj.title} · outrajas.tech`;
+    document.title = `${step.topic} - ${proj.title} · outrajas.tech`;
 
     const filesHtml = (step.files || []).length
       ? `<ul class="step-files mono">${step.files.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`

@@ -57,11 +57,21 @@ function renderArchive() {
           )
           .join("");
 
-        const whyHtml = p.why ? `
+        const whyHtml = p.why ? (() => {
+          const filled = Boolean(p.why.filled && p.why.text);
+          const body = filled
+            ? p.why.text.split(/\n{2,}/).map((para) => `<p class="why-slot-text">${esc(para)}</p>`).join("")
+            : `<p class="why-slot-text is-placeholder">${esc(p.why.placeholder || "")}</p>`;
+          const framing = p.why.framing
+            ? `<p class="why-framing mono muted-txt">${esc(p.why.framing)}</p>`
+            : "";
+          return `
           <div class="why-slot-sec why-slot-compact" data-slot="why-${esc(p.slug)}">
-            <span class="mono kicker accent-txt" style="margin:0 0 4px;">Why I Built This · Personal Note Slot</span>
-            <p class="why-slot-text is-placeholder">${esc(p.why.text || p.why.placeholder)}</p>
-          </div>` : "";
+            <span class="mono kicker accent-txt" style="margin:0 0 8px;">${filled ? "Why I Built This" : "Why I Built This · Pending"}</span>
+            ${body}
+            ${framing}
+          </div>`;
+        })() : "";
 
         const essHtml = p.essential && showEss ? `
           <div class="essential-compact">
@@ -170,7 +180,7 @@ async function loadArchive() {
   try {
     loadedProjects = await Promise.all(
       PRIORITY.map(async (item) => {
-        const res = await fetch(`./data/projects/${item.slug}.json?v=17`);
+        const res = await fetch(`./data/projects/${item.slug}.json?v=19`);
         if (!res.ok) throw new Error(`HTTP ${res.status} (${item.slug})`);
         const data = await res.json();
         return { ...data, _badge: item.badge };

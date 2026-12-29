@@ -1,5 +1,5 @@
 /**
- * outrajas.tech — Procedural Single-Stroke Script / Cursive Handwriting Engine
+ * outrajas.tech | Procedural Single-Stroke Script / Cursive Handwriting Engine
  *
  * Converts ANY short text string (a–z, 0–9, space, punctuation) into smooth
  * 3D Catmull-Rom stroke polylines with penDown flags so the live 3D particle

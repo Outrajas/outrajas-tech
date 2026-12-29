@@ -6,7 +6,7 @@
   "short": "University ERP",
   "alias": "soft-dev-and-database",
   "kicker": "FULL-STACK / SPRING BOOT / ORACLE",
-  "summary": "Role-based campus management monorepo for Admin, Faculty, and Student workflows — student records, attendance, fees, and notifications over Spring Boot JWT API + React/Vite + Oracle SQL.",
+  "summary": "Role-based campus management monorepo for Admin, Faculty, and Student workflows: student records, attendance, fees, and notifications over Spring Boot JWT API + React/Vite + Oracle SQL.",
   "caveat": "Architecture and source structure verified; no load test, security audit, or uptime benchmark is claimed.",
   "repo": "https://github.com/Outrajas/soft-dev-and-database",
   "stack": [
@@ -281,8 +281,8 @@
     }
   ],
   "why": {
-    "filled": false,
-    "placeholder": "Space reserved for why I built the University ERP — the moment database theory stopped being slides and became real tables, roles, and auth flows. I'll fill this in shortly."
+    "filled": true,
+    "text": "This project began as a university assignment, but I decided to take it considerably further than the minimum requirements.\n\nI remember a professor commenting that our college website was a particularly good example of how not to build a website. That observation stuck with me, and I thought it would be an interesting challenge to approach the assignment from the opposite direction: instead of simply completing a database-oriented academic exercise, why not build something that demonstrates how a well-structured university platform could work?\n\nI used the opportunity to explore the practical engineering behind a university management system, including database relationships, backend architecture, API design, and frontend integration.\n\nWhat began as an assignment became an exercise in building something more complete, maintainable, and worthwhile than the original requirements demanded."
   },
   "essential": {
     "headline": "My first full-stack build: a role-based university portal connecting React, Spring Boot JWT auth, and Oracle SQL.",
@@ -298,7 +298,7 @@
         "text": "Complete coursework reference monorepo. Architecture and source are verified; no automated load test or security audit is claimed."
       }
     ],
-    "analogy": "One shared campus records vault with three different keycards — students read their own folder, faculty update attendance, admins manage fees and rosters."
+    "analogy": "One shared campus records vault with three different keycards: students read their own folder, faculty update attendance, admins manage fees and rosters."
   },
   "demo": {
     "kind": "walkthrough",

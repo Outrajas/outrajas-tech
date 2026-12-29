@@ -37,7 +37,7 @@ PROJECTS_OUT = DATA_DIR / "projects"
 DATE_RE = re.compile(r"\b(20\d{2}-\d{2}-\d{2})\b")
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 
-LOG_TEMPLATE = """# {title} — Dev Log
+LOG_TEMPLATE = """# {title}; Dev Log
 
 Fill in dated entries below. Re-run `python portfolio/scripts/ingest_projects.py` to update the portfolio tab automatically.
 
@@ -288,7 +288,7 @@ def build_konnekt() -> dict[str, Any]:
             "date": "2026-12-14",
             "name": "D0c intermediate single-company E2E run",
             "result": "fail",
-            "notes": "28m08s timeout/stall with 0 drafts produced — exposed Qwythos latency, Groq JSON mode errors, Ollama thinking stall, and port-25 hang.",
+            "notes": "28m08s timeout/stall with 0 drafts produced; exposed Qwythos latency, Groq JSON mode errors, Ollama thinking stall, and port-25 hang.",
             "artifact": "docs/D0_REPORT.md",
         },
         {
@@ -309,7 +309,7 @@ def build_konnekt() -> dict[str, Any]:
         "short": "Konnekt Pipeline",
         "alias": "majdoori (local repo name)",
         "kicker": "LOCAL-FIRST PIPELINE / WEB SYSTEMS / LLM OPS",
-        "summary": "Self-hosted job discovery, company/people research, evidence-gated email provenance, structured LLM drafting, and explicit human review before send — audited across 22,524 run_log rows.",
+        "summary": "Self-hosted job discovery, company/people research, evidence-gated email provenance, structured LLM drafting, and explicit human review before send, audited across 22,524 run_log rows.",
         "caveat": "Aggregate operational counts come from cumulative local runs, not hiring conversion. Private recipient records and raw outreach CSVs are strictly excluded from this public hub.",
         "repo": "https://github.com/Outrajas/konnekt",
         "stack": ["Python", "SQLite", "Playwright", "Patchright", "Groq", "Ollama", "SearXNG", "pytest", "ruff"],
@@ -383,7 +383,7 @@ def build_gsft() -> dict[str, Any]:
             "summary": "V7.9 local image-feedback pilot & matched global control",
             "steps": [
                 "Trained matched spatially sampled feedback and global-feature control (2 epochs each).",
-                "32-stream / 2,336-frame CPU replay: pilot 180.6 vs 180.9 mm; confirmation 203.3 vs 203.4 mm — tied control.",
+                "32-stream / 2,336-frame CPU replay: pilot 180.6 vs 180.9 mm; confirmation 203.3 vs 203.4 mm (tied control).",
                 "Local image feedback added no measurable gain over control; skipped full-corpus training.",
             ],
             "artifacts": ["V7.9 complete report", "EXPERIMENT_LEDGER.md"],
@@ -494,7 +494,7 @@ def build_gsft() -> dict[str, Any]:
             "summary": "M2F tail audit, M2G fixed-side decoder & CPU fit profile (5 commits)",
             "steps": [
                 "Commits d244322–9f40233 (current Git HEAD). Restored 486/486 decoder parity via archived side_id.",
-                "Profiled CPU Jacobian (~94% of fit): forward 542.12 ms vs reverse 548.76 ms — pivoted to direct surface path.",
+                "Profiled CPU Jacobian (~94% of fit): forward 542.12 ms vs reverse 548.76 ms; pivoted to direct surface path.",
             ],
             "artifacts": ["git:d244322..9f40233"],
             "status": "Git HEAD on Dec 08",
@@ -642,7 +642,7 @@ def build_gsft() -> dict[str, Any]:
             "phase": "Research · Active Gate 1",
             "next": "Gate 1: capture controlled single-hand webcam dataset with clean crops, intrinsics, side annotation & projected joints.",
             "blockers": [
-                "Live non-wrist residual ~128.97 px — camera-domain 3D initializer pose gate still open.",
+                "Live non-wrist residual ~128.97 px; camera-domain 3D initializer pose gate still open.",
                 "Autonomous target association rejected at 72.8% retention (<80% gate) and detection loss.",
                 "Subjects 08–09 remain sealed until a single frozen configuration passes Gate 4.",
             ],
@@ -682,7 +682,7 @@ def load_secondary_projects() -> list[dict[str, Any]]:
             "short": "CompiSMART RAG",
             "alias": "First implemented & optimized RAG",
             "kicker": "FIRST IMPLEMENTED & OPTIMIZED RAG",
-            "summary": "My first end-to-end implemented and optimized RAG application — FastAPI + React/Vite analyzing YouTube videos and Instagram Reels with transcript chunking, BGE embeddings, Qdrant retrieval, and LangGraph citations, refactored to isolate active dataset queries over shared global caches.",
+            "summary": "My first end-to-end implemented and optimized RAG application: FastAPI + React/Vite analyzing YouTube videos and Instagram Reels with transcript chunking, BGE embeddings, Qdrant retrieval, and LangGraph citations, refactored to isolate active dataset queries over shared global caches.",
             "caveat": "Inspected repo is a shallow 1-commit checkout (2026-06-02). Earlier CV percentage claims (40% latency / 30% cost) are omitted here because no verified benchmark log was present in the snapshot.",
             "repo": "https://github.com/Outrajas/compiSMART",
             "stack": ["FastAPI", "React", "Vite", "Qdrant", "SQLite", "LangGraph", "LangChain", "Docker"],
@@ -719,7 +719,7 @@ def load_secondary_projects() -> list[dict[str, Any]]:
                 {
                     "date": "2026-06-02",
                     "kind": "git-day",
-                    "summary": "Visible shallow snapshot commit (88b5699 — Demo cookie support)",
+                    "summary": "Visible shallow snapshot commit (88b5699: Demo cookie support)",
                     "steps": ["Single commit visible in shallow checkout; does not represent complete dev history."],
                     "artifacts": ["git:88b5699"],
                     "status": "Snapshot",
@@ -781,10 +781,10 @@ def load_secondary_projects() -> list[dict[str, Any]]:
             "timeline": [
                 {"date": "2026-10-20", "kind": "git-day", "summary": "Repository cleanup", "steps": ["Reorganized source tree and removed tracked caches/weights."], "artifacts": ["git:jyada_aalas"], "status": "Cleaned"},
                 {"date": "2026-06-18", "kind": "git-day", "summary": "Model & pipeline refinements (Jun 15–18)", "steps": ["Iterated semantic_compiler and style-continuation modules."], "artifacts": ["src/semantic_compiler/main.py"], "status": "Iterated"},
-                {"date": "2026-06-10", "kind": "milestone", "summary": "Repository started — switched from denoising to style continuation", "steps": ["Established pdf_ingestor.py, corpus cleaning, and incremental dataset direction."], "artifacts": ["pdf_ingestor.py"], "status": "Started"},
+                {"date": "2026-06-10", "kind": "milestone", "summary": "Repository started; switched from denoising to style continuation", "steps": ["Established pdf_ingestor.py, corpus cleaning, and incremental dataset direction."], "artifacts": ["pdf_ingestor.py"], "status": "Started"},
             ],
             "tests": [
-                {"date": "2026-10-20", "name": "Evaluator benchmark status", "result": "partial", "notes": "src/evaluator.py contains placeholder functions — excluded from published metrics pending real evaluation.", "artifact": "src/evaluator.py"},
+                {"date": "2026-10-20", "name": "Evaluator benchmark status", "result": "partial", "notes": "src/evaluator.py contains placeholder functions (excluded from published metrics pending real evaluation).", "artifact": "src/evaluator.py"},
             ],
             "sources": [
                 {"label": "GitHub repository (Outrajas/jyada_aalas)", "url": "https://github.com/Outrajas/jyada_aalas"},
@@ -798,7 +798,7 @@ def load_secondary_projects() -> list[dict[str, Any]]:
             "short": "University ERP",
             "alias": "soft-dev-and-database",
             "kicker": "FULL-STACK / SPRING BOOT / ORACLE",
-            "summary": "Role-based campus management monorepo for Admin, Faculty, and Student workflows — student records, attendance, fees, and notifications over Spring Boot JWT API + React/Vite + Oracle SQL.",
+            "summary": "Role-based campus management monorepo for Admin, Faculty, and Student workflows: student records, attendance, fees, and notifications over Spring Boot JWT API + React/Vite + Oracle SQL.",
             "caveat": "Architecture and source structure verified; no load test, security audit, or uptime benchmark is claimed.",
             "repo": "https://github.com/Outrajas/soft-dev-and-database",
             "stack": ["Java", "Spring Boot", "Spring Security", "JWT", "JPA", "React", "Vite", "Oracle SQL"],
@@ -928,7 +928,7 @@ def parse_generic_project_folder(folder: Path, order: int) -> dict[str, Any]:
         "alias": folder.name,
         "kicker": "AUTO-INGESTED PROJECT",
         "summary": summary,
-        "caveat": "" if has_structured else "Generated LOG.md template in this folder — fill it and re-run ingest_projects.py.",
+        "caveat": "" if has_structured else "Generated LOG.md template in this folder; fill it and re-run ingest_projects.py.",
         "repo": "",
         "stack": [],
         "metrics": [
@@ -951,12 +951,12 @@ def main() -> None:
     PROJECTS_OUT.mkdir(parents=True, exist_ok=True)
     projects: list[dict[str, Any]] = []
 
-    # Tab 1: Konnekt (current majdoori repo) — Premier Project
+    # Tab 1: Konnekt (current majdoori repo); Premier Project
     konnekt = build_konnekt()
     konnekt["tier"] = "premier"
     projects.append(konnekt)
 
-    # Tab 2: GSFT Hand Tracker (hero animation project, absorbs AirMousePro & MediaPipe cursor) — Premier Project
+    # Tab 2: GSFT Hand Tracker (hero animation project, absorbs AirMousePro & MediaPipe cursor); Premier Project
     gsft = build_gsft()
     gsft["tier"] = "premier"
     projects.append(gsft)

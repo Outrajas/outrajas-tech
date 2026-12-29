@@ -219,8 +219,8 @@ function renderInspector(sel) {
     </div>
     <div class="ti-grid">
       <div><span class="mono muted-txt">Decision</span><p>${esc(sel.decision || sel.topic)}</p></div>
-      <div><span class="mono muted-txt">Evidence</span><p>${esc((sel.why || "—").slice(0, 220))}</p></div>
-      <div><span class="mono muted-txt">Outcome</span><p>${esc(sel.outcome || "—")}</p></div>
+      <div><span class="mono muted-txt">Evidence</span><p>${esc((sel.why || "-").slice(0, 220))}</p></div>
+      <div><span class="mono muted-txt">Outcome</span><p>${esc(sel.outcome || "-")}</p></div>
     </div>
   `;
 }
@@ -263,7 +263,7 @@ function render(proj) {
     <section class="essential-sec" aria-labelledby="essTitle">
       <p class="mono kicker">Essential Terms · Plain-Language Brief</p>
       <h2 class="ess-headline" id="essTitle">${esc(ess.headline)}</h2>
-      <p class="ess-question"><strong>The question &mdash;</strong> ${esc(ess.question)}</p>
+      <p class="ess-question"><strong>The question:</strong> ${esc(ess.question)}</p>
       <p class="ess-body">${esc(ess.plainSummary)}</p>
       <dl class="ess-points">
         ${(ess.points || []).map((pt) => `
@@ -275,11 +275,21 @@ function render(proj) {
       ${ess.analogy ? `<p class="ess-analogy"><em>${esc(ess.analogy)}</em></p>` : ""}
     </section>` : "";
 
-  const whyHtml = proj.why ? `
+  const whyHtml = proj.why ? (() => {
+    const filled = Boolean(proj.why.filled && proj.why.text);
+    const body = filled
+      ? proj.why.text.split(/\n{2,}/).map((p) => `<p class="why-slot-text">${esc(p)}</p>`).join("")
+      : `<p class="why-slot-text is-placeholder">${esc(proj.why.placeholder || "")}</p>`;
+    const framing = proj.why.framing
+      ? `<p class="why-framing mono muted-txt">${esc(proj.why.framing)}</p>`
+      : "";
+    return `
     <section class="why-slot-sec" data-slot="why-${esc(proj.slug)}" aria-label="Why I built this">
-      <span class="mono kicker accent-txt" style="margin:0 0 6px;">Why I Built This · Personal Note Slot</span>
-      <p class="why-slot-text ${proj.why.filled ? "" : "is-placeholder"}">${esc(proj.why.text || proj.why.placeholder)}</p>
-    </section>` : "";
+      <span class="mono kicker accent-txt" style="margin:0 0 10px;">${filled ? "Why I Built This" : "Why I Built This · Pending"}</span>
+      ${body}
+      ${framing}
+    </section>`;
+  })() : "";
 
   const demoHtml = proj.demo ? `
     <section class="demo-sec" aria-label="Project demonstration">
@@ -452,7 +462,7 @@ function render(proj) {
 (async () => {
   if (!rootEl || !slug) return;
   try {
-    const res = await fetch(`./data/projects/${slug}.json?v=17`);
+    const res = await fetch(`./data/projects/${slug}.json?v=19`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     render(await res.json());
   } catch (err) {

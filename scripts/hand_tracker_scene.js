@@ -1,5 +1,5 @@
 /**
- * outrajas.tech — Dense Particle-First Right-Pinned Interactive MANO Hand (hand-tracker.html)
+ * outrajas.tech | Dense Particle-First Right-Pinned Interactive MANO Hand (hand-tracker.html)
  *
  * - Thicker anatomical SDF-skinned hand formed completely by 9,600 blazing barycentric star particles
  * - Ultra-low-contrast faint contour lines emerge softly AFTER particles finish assembling

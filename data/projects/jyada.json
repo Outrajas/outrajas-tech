@@ -106,7 +106,7 @@
     {
       "date": "2026-06-10",
       "kind": "milestone",
-      "summary": "Repository started — switched from denoising to style continuation",
+      "summary": "Repository started; switched from denoising to style continuation",
       "steps": [
         "Established pdf_ingestor.py, corpus cleaning, and incremental dataset direction."
       ],
@@ -121,7 +121,7 @@
       "date": "2026-10-20",
       "name": "Evaluator benchmark status",
       "result": "partial",
-      "notes": "src/evaluator.py contains placeholder functions — excluded from published metrics pending real evaluation.",
+      "notes": "src/evaluator.py contains placeholder functions (excluded from published metrics pending real evaluation).",
       "artifact": "src/evaluator.py"
     }
   ],
@@ -136,7 +136,7 @@
       "date": "2026-10-20",
       "type": "test",
       "title": "Evaluator benchmark status",
-      "detail": "src/evaluator.py contains placeholder functions — excluded from published metrics pending real evaluation.",
+      "detail": "src/evaluator.py contains placeholder functions (excluded from published metrics pending real evaluation).",
       "badge": "partial"
     },
     {
@@ -156,7 +156,7 @@
     {
       "date": "2026-06-10",
       "type": "experiment",
-      "title": "Repository started — switched from denoising to style continuation",
+      "title": "Repository started; switched from denoising to style continuation",
       "detail": "Established pdf_ingestor.py, corpus cleaning, and incremental dataset direction.",
       "badge": "milestone"
     }
@@ -259,8 +259,8 @@
       "kind": "milestone",
       "tier": 1,
       "status": "shipped",
-      "topic": "Repository started — switched from denoising to style continuation",
-      "summary": "Repository started — switched from denoising to style continuation",
+      "topic": "Repository started; switched from denoising to style continuation",
+      "summary": "Repository started; switched from denoising to style continuation",
       "details": "Established pdf_ingestor.py, corpus cleaning, and incremental dataset direction.",
       "outcome": "Started",
       "artifact": "pdf_ingestor.py",
@@ -342,7 +342,7 @@
       "status": "pivot",
       "topic": "Evaluator benchmark status",
       "summary": "Evaluator benchmark status",
-      "details": "src/evaluator.py contains placeholder functions — excluded from published metrics pending real evaluation.",
+      "details": "src/evaluator.py contains placeholder functions (excluded from published metrics pending real evaluation).",
       "outcome": "Result: partial",
       "artifact": "src/evaluator.py",
       "files": [
@@ -352,13 +352,14 @@
     }
   ],
   "why": {
-    "filled": false,
-    "placeholder": "Space reserved for why I built Active Recon / Jyada Aalas — what annoyed me about messy PDFs and why I tried modelling them like a compiler. I'll fill this in shortly."
+    "filled": true,
+    "text": "Active Reconstruction originated from a somewhat personal academic frustration. While submitting assignments, including work I had written myself, I noticed substantial portions being flagged as AI-generated. As someone who frequently follows developments in frontier research, I became curious about whether generated text possessed identifiable structural characteristics beyond its literal meaning.\n\nI began exploring the idea that text could be decomposed into a representation of its underlying semantic and relational structure, rather than being treated as an uninterrupted sequence of words.\n\nThis led to the development of a compiler-inspired extraction architecture involving semantic breakdown, NLP-based extraction, entity resolution, numerical and structural relationship extraction, and graph-based knowledge representation. The central idea was to construct an intermediate semantic representation that could preserve the information contained in the original text while separating it from its surface-level linguistic form.\n\nThe longer-term research ambition was to investigate whether such a representation could support coherent text reconstruction with different structural characteristics. However, that ambition proved considerably more difficult than the initial extraction problem. I lacked the training data, computational resources, and research experience required to investigate the generative component rigorously, particularly the distinction between human-written and AI-generated linguistic structures.\n\nConsequently, the project remained unfinished at the reconstruction stage. The extraction and semantic representation work provided a foundation, but the larger research objective was never fully realised.\n\nIt remains an interesting direction I'd like to revisit with more experience, better datasets, and a more rigorous understanding of language modelling and text evaluation.",
+    "framing": "Status note: Unfinished at the reconstruction stage; extraction and semantic representation modules form the completed foundation."
   },
   "essential": {
     "headline": "Treating messy PDFs like source code: break layout into explicit blocks, build a structure tree, then reason over it.",
     "question": "What happens when you stop feeding raw broken PDF text straight into an LLM and instead parse it through compiler-style intermediate stages?",
-    "plainSummary": "Raw PDF text dumps often mash headers, tables, footnotes, and columns together. Active Recon breaks document understanding into clean, inspectable steps — layout blocks, document roles, structure graph, fact extraction, and reconstruction — so when something breaks, you can see exactly which stage dropped the ball.",
+    "plainSummary": "Raw PDF text dumps often mash headers, tables, footnotes, and columns together. Active Recon breaks document understanding into clean, inspectable steps (layout blocks, document roles, structure graph, fact extraction, and reconstruction, so when something breaks, you can see exactly which stage dropped the ball.",
     "points": [
       {
         "label": "Why It Matters",

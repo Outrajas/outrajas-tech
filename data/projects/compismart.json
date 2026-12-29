@@ -6,7 +6,7 @@
   "short": "CompiSMART RAG",
   "alias": "First implemented & optimized RAG",
   "kicker": "FIRST IMPLEMENTED & OPTIMIZED RAG",
-  "summary": "My first end-to-end implemented and optimized RAG application — FastAPI + React/Vite analyzing YouTube videos and Instagram Reels with transcript chunking, BGE embeddings, Qdrant retrieval, and LangGraph citations, refactored to isolate active dataset queries over shared global caches.",
+  "summary": "My first end-to-end implemented and optimized RAG application: FastAPI + React/Vite analyzing YouTube videos and Instagram Reels with transcript chunking, BGE embeddings, Qdrant retrieval, and LangGraph citations, refactored to isolate active dataset queries over shared global caches.",
   "caveat": "Inspected repo is a shallow 1-commit checkout (2026-06-02). Earlier CV percentage claims (40% latency / 30% cost) are omitted here because no verified benchmark log was present in the snapshot.",
   "repo": "https://github.com/Outrajas/compiSMART",
   "stack": [
@@ -89,7 +89,7 @@
     {
       "date": "2026-06-02",
       "kind": "git-day",
-      "summary": "Visible shallow snapshot commit (88b5699 — Demo cookie support)",
+      "summary": "Visible shallow snapshot commit (88b5699: Demo cookie support)",
       "steps": [
         "Single commit visible in shallow checkout; does not represent complete dev history."
       ],
@@ -156,7 +156,7 @@
     {
       "date": "2026-06-02",
       "type": "experiment",
-      "title": "Visible shallow snapshot commit (88b5699 — Demo cookie support)",
+      "title": "Visible shallow snapshot commit (88b5699: Demo cookie support)",
       "detail": "Single commit visible in shallow checkout; does not represent complete dev history.",
       "badge": "git-day"
     },
@@ -344,8 +344,8 @@
       "kind": "milestone",
       "tier": 1,
       "status": "shipped",
-      "topic": "Visible shallow snapshot commit (88b5699 — Demo cookie support)",
-      "summary": "Visible shallow snapshot commit (88b5699 — Demo cookie support)",
+      "topic": "Visible shallow snapshot commit (88b5699: Demo cookie support)",
+      "summary": "Visible shallow snapshot commit (88b5699: Demo cookie support)",
       "details": "Single commit visible in shallow checkout; does not represent complete dev history.",
       "outcome": "Snapshot",
       "artifact": "git:88b5699",
@@ -390,8 +390,9 @@
     }
   ],
   "why": {
-    "filled": false,
-    "placeholder": "Space reserved for why I built CompiSMART — my first full attempt at making RAG genuinely usable on messy real-world video content. I'll fill this in shortly."
+    "filled": true,
+    "text": "I wanted to get hands-on experience with Retrieval-Augmented Generation and chatbot orchestration, particularly because I considered these increasingly important skills in applied AI engineering.\n\nRather than limiting myself to theoretical understanding or isolated experiments, I decided to build a complete full-stack application around the concepts. CompiSMART became an opportunity to explore how retrieval, contextual information, language models, and application-level orchestration could work together in a usable system.\n\nThe primary motivation was practical learning: understanding the engineering involved in taking an AI-powered idea from an isolated model interaction to a complete application.",
+    "framing": "Framing note: Built as a practical, learning-oriented applied AI project rather than original RAG research."
   },
   "essential": {
     "headline": "My first end-to-end RAG app: ingest YouTube videos and Instagram Reels, cache embeddings cleanly, and answer with citations.",

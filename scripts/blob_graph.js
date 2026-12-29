@@ -1,7 +1,7 @@
 /**
- * outrajas.tech — Dense Full-Year Interactive Organic Blob Graph
+ * outrajas.tech | Dense Full-Year Interactive Organic Blob Graph
  *
- * Includes ALL engineering history nodes — every decision, every dated timeline
+ * Includes ALL engineering history nodes - every decision, every dated timeline
  * entry, every test/experiment, and every git commit / daily worklog entry:
  *   - ~227 nodes on Konnekt, ~96 nodes on GSFT (spanning Nov 2025 -> Dec 2026)
  *   - Organized organically into lush chronological nebula lobes with subtle

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=17" />
+  <link rel="stylesheet" href="./styles.css?v=19" />
 </head>
 <body class="has-cinema-stage">
   <a class="skip-link" href="#premier">Skip to projects</a>
@@ -255,34 +255,47 @@
       </div>
       <div class="exp-spread">
         <div class="exp-col">
-          <h3 class="col-label mono">Experience &amp; Campus Roles</h3>
+          <h3 class="col-label mono">Experience</h3>
           <article class="exp-entry">
             <header class="exp-head">
-              <div><h4>Madtales.ai</h4><p class="exp-role">AI/ML Intern · Remote</p></div>
+              <div><h4>MadTales.ai</h4><p class="exp-role">AI/ML Intern · Remote</p></div>
               <time class="mono accent-txt">Jun - Jul 2025</time>
             </header>
-            <ul class="exp-list">
-              <li>CNN + BERT PDF line-classification in Flutter (~600K-line dataset).</li>
-              <li>On-device <strong>TFLite 91% accuracy</strong> + DistilBERT APIs; cron cut manual effort <strong>70%</strong>.</li>
-              <li class="muted-txt">Proprietary implementation details omitted under NDA.</li>
-            </ul>
+            <div class="exp-prose">
+              <p>Worked on applied machine learning and AI application development, contributing to data preprocessing, model experimentation, evaluation, and integration workflows.</p>
+              <p>The experience involved working with practical ML pipelines, exploring lightweight model deployment considerations, and testing the integration of machine learning components into application-level environments.</p>
+              <p>This provided exposure to the engineering challenges involved in moving machine learning models beyond experimentation and into usable software systems.</p>
+            </div>
+            <p class="exp-nda mono muted-txt">Internal datasets, proprietary functionality, and implementation specifics omitted under NDA.</p>
+          </article>
+
+          <h3 class="col-label mono exp-subhead">Extracurriculars &amp; Campus Roles</h3>
+          <article class="exp-entry">
+            <header class="exp-head">
+              <div><h4>Astronomy Club, MIT Manipal</h4><p class="exp-role">Management Committee Member</p></div>
+              <time class="mono accent-txt">MIT Manipal</time>
+            </header>
+            <div class="exp-prose">
+              <p>My involvement with the Astronomy Club extended beyond observational astronomy into the computational and image-processing side of the discipline.</p>
+              <p>I spent considerable time exploring long-exposure and deep-sky astrophotography, particularly the challenges involved in extracting useful astronomical information from noisy observations. This included image stacking, post-processing, signal-to-noise trade-offs, and understanding how multiple exposures can be combined to improve the final image.</p>
+              <p>I also contributed to helping junior members learn these techniques, covering astronomical observation, geometric navigation and orientation in the night sky, image acquisition, and post-processing workflows using tools such as Sequator. Additionally, I participated in organising and conducting a workshop covering astrophotography and image-stacking techniques in collaboration with the astronomy community.</p>
+            </div>
+            <div class="astro-gallery-slot" data-slot="astro-media">
+              <span class="mono accent-txt">Reserved · Visual Showcase Pending</span>
+              <p class="muted-txt">Space reserved for genuine deep-sky photographs, before/after stacking comparisons, and a concise signal-to-noise ratio note (to be added shortly).</p>
+            </div>
           </article>
           <article class="exp-entry">
             <header class="exp-head">
-              <div><h4>Astronomy Club, Manipal</h4><p class="exp-role">Astrophotography &amp; Workshops</p></div>
-              <time class="mono accent-txt">MIT Manipal</time>
+              <div><h4>Ada Dramatics Club, MIT Manipal</h4><p class="exp-role">Management Committee Member</p></div>
+              <time class="mono accent-txt">Dates pending</time>
             </header>
+            <div class="exp-prose">
+              <p>Participated in theatrical productions and the organisational activities of the club, contributing to managing club operations and teaching and guiding junior members.</p>
+            </div>
             <ul class="exp-list">
-              <li>Technical guidance on deep-sky image stacking (Sequator) and telescope/camera workshops.</li>
-            </ul>
-          </article>
-          <article class="exp-entry">
-            <header class="exp-head">
-              <div><h4>Ada Dramatics Club</h4><p class="exp-role">Theatre &amp; Management Committee</p></div>
-              <time class="mono accent-txt">MIT Manipal</time>
-            </header>
-            <ul class="exp-list">
-              <li>Stage theatre and production management committee responsibilities.</li>
+              <li>Performed in <strong>Unmaad</strong>, IIM Bangalore.</li>
+              <li>Performed in <strong>Revels</strong>, MIT Manipal.</li>
             </ul>
           </article>
         </div>
@@ -322,9 +335,9 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>&ldquo;Why I Built This&rdquo; slots (5 projects)</strong></td>
-              <td><span class="res-badge res-partial mono">placeholder</span></td>
-              <td>Editable personal-motivation blocks (<code>data-slot="why-*"</code>) across all 5 projects awaiting final written copy.</td>
+              <td><strong>&ldquo;Why I Built This&rdquo; (4 of 5 complete)</strong></td>
+              <td><span class="res-badge res-partial mono">1 pending</span></td>
+              <td>GSFT, Active Recon, CompiSMART, and University ERP complete; <strong>Konnekt</strong> motivation is being formalised separately (<code>data-slot="why-konnekt"</code>).</td>
             </tr>
             <tr>
               <td><strong>GSFT live 3D webcam pose</strong></td>
@@ -357,9 +370,14 @@
               <td>11-stage cockpit assembled with 35 local PDFs (4,575 pages); stage gate checkboxes actively pending completion.</td>
             </tr>
             <tr>
-              <td><strong>Madtales.ai internship code</strong></td>
+              <td><strong>MadTales.ai internship details</strong></td>
               <td><span class="res-badge res-pass mono">nda</span></td>
-              <td>Proprietary source code and internal implementation details omitted under NDA.</td>
+              <td>NDA-conscious summary published; internal datasets, proprietary functionality, and implementation specifics omitted.</td>
+            </tr>
+            <tr>
+              <td><strong>Ada Dramatics dates &amp; Astronomy media</strong></td>
+              <td><span class="res-badge res-partial mono">pending</span></td>
+              <td>Exact tenure dates for Ada Dramatics Club and genuine deep-sky photographs / stacking comparisons for Astronomy Club to be added soon.</td>
             </tr>
           </tbody>
         </table>
@@ -406,6 +424,6 @@
     <span>MIT Manipal (2023-2027) · Zero trackers</span>
   </footer>
 
-  <script type="module" src="./scripts/home.js?v=15"></script>
+  <script type="module" src="./scripts/home.js?v=19"></script>
 </body>
 </html>

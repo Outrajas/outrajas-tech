@@ -1,5 +1,5 @@
 /**
- * outrajas.tech — Continuous Interactive Liquid-Glass Fluid Ribbon Background
+ * outrajas.tech | Continuous Interactive Liquid-Glass Fluid Ribbon Background
  *
  * Inspired by The Turing Circle's continuous full-bleed iridescent flow layer,
  * built 100% procedurally in WebGL GLSL (zero external PNG dependency):

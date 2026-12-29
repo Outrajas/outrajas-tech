@@ -1,5 +1,5 @@
 /**
- * outrajas.tech — Interactive 20–30s Project Demonstration Frame
+ * outrajas.tech | Interactive 20–30s Project Demonstration Frame
  *
  * Supports two clean modes (zero fake stock footage):
  *   1. kind === "gif": Displays a real captured looping .gif (with native fallback)
