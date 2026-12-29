@@ -7,30 +7,94 @@ initSiteShell();
 
 const container = qs("#archiveRoot");
 const stageCanvas = qs("#archiveStageCanvas");
-const stageImg = qs("#archiveStageImg");
+const cascadeDeck = qs("#archiveCascadeDeck");
 const stageTag = qs("#archiveBgTag");
+const stageCount = qs("#archiveBgCount");
 const stageCtrl = initArchiveStage(stageCanvas, stageTag);
-const STAGE_SHOTS = {
-  compismart: { src: "./assets/archive/compismart.png?v=23", label: "02 · COMPISMART: UI PREVIEW (MOCKED DEMO DATA)" },
-  erp:        { src: "./assets/archive/erp.png?v=23",        label: "03 · UNIVERSITY ERP: STUDENT PORTAL DEMO UI" },
+
+const lightbox = qs("#archiveLightbox");
+const lightboxImg = qs("#lightboxImg");
+const lightboxCaption = qs("#lightboxCaption");
+const closeLightboxBtn = qs("#closeLightbox");
+
+function openLightbox(src, caption) {
+  if (!lightbox || !lightboxImg) return;
+  lightboxImg.src = src;
+  lightboxImg.alt = caption;
+  if (lightboxCaption) lightboxCaption.textContent = caption;
+  lightbox.hidden = false;
+  document.body.classList.add("modal-open");
+  closeLightboxBtn?.focus();
+}
+function closeLightbox() {
+  if (!lightbox) return;
+  lightbox.hidden = true;
+  document.body.classList.remove("modal-open");
+}
+closeLightboxBtn?.addEventListener("click", closeLightbox);
+lightbox?.addEventListener("click", (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
+});
+
+const STAGE_GALLERIES = {
+  compismart: {
+    label: "02 · COMPISMART: UI DEMO FRAMES",
+    note: "4 FRAMES · ZOOM",
+    frames: [
+      { src: "./assets/archive/compismart.png?v=24",          cap: "Benchmark Matrix & AI RAG Sidebar" },
+      { src: "./assets/archive/compismart_ingest.png?v=24",   cap: "YouTube & Instagram Stream Ingest" },
+      { src: "./assets/archive/compismart_semantic.png?v=24", cap: "Semantic Hook & Profile View" },
+      { src: "./assets/archive/compismart_login.png?v=24",    cap: "Private Deployment Auth Portal" },
+    ],
+  },
+  erp: {
+    label: "03 · UNIVERSITY ERP: UI DEMO FRAMES",
+    note: "5 FRAMES · ZOOM",
+    frames: [
+      { src: "./assets/archive/erp.png?v=24",         cap: "Student Dashboard (GPA, Attendance, Grades)" },
+      { src: "./assets/archive/erp_admin.png?v=24",   cap: "Admin Role Dashboard" },
+      { src: "./assets/archive/erp_faculty.png?v=24", cap: "Faculty Management Dashboard" },
+      { src: "./assets/archive/erp_courses.png?v=24", cap: "Courses & Enrollment View" },
+      { src: "./assets/archive/erp_login.png?v=24",   cap: "Multi-Role JWT Login Portal" },
+    ],
+  },
 };
-let activeShotSlug = "jyada";
+
+let activeShotSlug = null;
 function syncArchiveStage(slug) {
   if (slug === activeShotSlug) return;
   activeShotSlug = slug;
-  const shot = STAGE_SHOTS[slug];
-  if (shot && stageImg && stageCanvas) {
+  const gal = STAGE_GALLERIES[slug];
+  if (gal && cascadeDeck && stageCanvas) {
     stageCanvas.hidden = true;
-    stageImg.src = shot.src;
-    stageImg.hidden = false;
-    if (stageTag) stageTag.textContent = shot.label;
-  } else {
-    if (stageImg) stageImg.hidden = true;
-    if (stageCanvas) stageCanvas.hidden = false;
+    cascadeDeck.hidden = false;
+    if (stageTag) stageTag.textContent = gal.label;
+    if (stageCount) stageCount.textContent = gal.note;
+    cascadeDeck.innerHTML = gal.frames
+      .map(
+        (f, i) => `
+        <button type="button" class="cascade-frame" style="--i:${i};" data-zoom-src="${esc(f.src)}" data-zoom-cap="${esc(f.cap)}">
+          <img src="${esc(f.src)}" alt="${esc(f.cap)}" loading="lazy" />
+          <span class="cascade-frame-cap mono"><em>0${i + 1}</em><span>${esc(f.cap)}</span></span>
+        </button>`,
+      )
+      .join("");
+    cascadeDeck.scrollTop = 0;
+    qsa("[data-zoom-src]", cascadeDeck).forEach((btn) => {
+      btn.addEventListener("click", () => openLightbox(btn.dataset.zoomSrc, btn.dataset.zoomCap));
+    });
+  } else if (stageCanvas && cascadeDeck) {
+    cascadeDeck.hidden = true;
+    stageCanvas.hidden = false;
     stageCtrl.setProject(slug);
     if (stageTag) stageTag.textContent = "01 · ACTIVE RECON: LIVE COMPILER ANIMATION";
+    if (stageCount) stageCount.textContent = "LIVE CANVAS";
   }
 }
+
 let viewMode = "both"; // "both" | "essential" | "rigour"
 let loadedProjects = [];
 let cleanups = [];
@@ -110,6 +174,20 @@ function renderArchive() {
             </dl>
           </div>` : "";
 
+        const gal = STAGE_GALLERIES[p.slug];
+        const mobileGalleryHtml = gal
+          ? `<div class="archive-snap-inline">
+              <div class="archive-mobile-grid">
+                ${gal.frames.map((f) => `
+                  <button type="button" class="cascade-frame-inline" data-zoom-src="${esc(f.src)}" data-zoom-cap="${esc(f.cap)}">
+                    <img src="${esc(f.src)}" alt="${esc(f.cap)}" loading="lazy" />
+                    <span class="mono">${esc(f.cap)}</span>
+                  </button>`).join("")}
+              </div>
+              <p class="mono muted-txt" style="margin:6px 0 0;font-size:10px;">Frontend UI previews (mocked demo data) · Tap any frame to enlarge</p>
+            </div>`
+          : "";
+
         return `
         <article class="boundless-learn" id="${esc(p.slug)}">
           <div class="learn-head">
@@ -125,7 +203,7 @@ function renderArchive() {
 
           <p class="boundless-summary">${esc(p.summary)}</p>
           ${p.metrics?.length ? `<div class="archive-stats-row">${p.metrics.map((m) => `<div class="as-stat"><span class="as-val">${esc(m.value)}</span><span class="as-lbl mono">${esc(m.label)}</span></div>`).join("")}</div>` : ""}
-          ${p.snapshot ? `<figure class="archive-snap-inline"><img src="${esc(p.snapshot)}?v=23" alt="${esc(p.title)} UI preview" loading="lazy" /><figcaption class="mono muted-txt">${p.slug === "jyada" ? "Verified snapshot · Active Recon" : "Frontend UI preview (mocked demo data) · " + esc(p.title)}</figcaption></figure>` : ""}
+          ${mobileGalleryHtml}
           ${stack ? `<p class="proj-stack mono">${stack}</p>` : ""}
           ${p.caveat ? `<p class="boundless-caveat"><strong>Boundary ·</strong> ${esc(p.caveat)}</p>` : ""}
 
@@ -161,16 +239,21 @@ function renderArchive() {
       renderArchive();
     }),
   );
+  qsa("[data-zoom-src]", container).forEach((btn) => {
+    btn.addEventListener("click", () => openLightbox(btn.dataset.zoomSrc, btn.dataset.zoomCap));
+  });
 
-  // Scroll-sync live animated right-side pipeline stage
+  // Scroll-sync right 30% cascading frame stack as sections arrive
   const updateBg = () => {
     if (!loadedProjects.length) return;
+    const anchor = window.innerHeight * 0.34;
     let best = loadedProjects[0];
     let bestDist = Infinity;
     loadedProjects.forEach((p) => {
       const el = document.getElementById(p.slug);
       if (!el) return;
-      const dist = Math.abs(el.getBoundingClientRect().top - 160);
+      const r = el.getBoundingClientRect();
+      const dist = r.top <= anchor && r.bottom >= anchor ? 0 : Math.min(Math.abs(r.top - anchor), Math.abs(r.bottom - anchor));
       if (dist < bestDist) { bestDist = dist; best = p; }
     });
     if (best?.slug) syncArchiveStage(best.slug);
@@ -204,7 +287,7 @@ async function loadArchive() {
   try {
     loadedProjects = await Promise.all(
       PRIORITY.map(async (item) => {
-        const res = await fetch(`./data/projects/${item.slug}.json?v=22`);
+        const res = await fetch(`./data/projects/${item.slug}.json?v=24`);
         if (!res.ok) throw new Error(`HTTP ${res.status} (${item.slug})`);
         const data = await res.json();
         return { ...data, _badge: item.badge };

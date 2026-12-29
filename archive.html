@@ -3,28 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Built to Learn | outrajas.tech (v1.0)</title>
+  <title>Built to Learn | outrajas.tech</title>
   <meta name="description" content="Practice and learning systems by Ojas Apratim: Active Recon (63 .py files), CompiSMART (first RAG), and University ERP (24,410 LOC)." />
   <meta property="og:title" content="Built to Learn | outrajas.tech" />
-  <meta property="og:description" content="Active Recon, CompiSMART, and University ERP with verified repository statistics and source snapshots." />
+  <meta property="og:description" content="Active Recon, CompiSMART, and University ERP with verified repository statistics and multi-screen UI previews." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#050608" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=23" />
+  <link rel="stylesheet" href="./styles.css?v=24" />
 </head>
-<body class="has-cinema-stage has-boundless-page has-archive-split">
+<body class="has-cinema-stage has-boundless-page has-archive-split archive-70-30">
   <a class="skip-link" href="#archiveRoot">Skip to learning projects</a>
   <canvas id="fluidCanvas" class="fluid-bg" aria-hidden="true"></canvas>
 
-  <!-- Right-side pinned stage: live compiler animation for Active Recon, real UI demo captures for CompiSMART & ERP -->
-  <div class="archive-bg-stage" id="archiveBgStage" aria-hidden="true">
+  <!-- Right 30% pinned stage: live compiler animation for Active Recon, cascading screenshot frames for CompiSMART & ERP -->
+  <aside class="archive-bg-stage archive-stage-30" id="archiveBgStage" aria-label="Project live preview frames">
+    <div class="archive-stage-head mono">
+      <span id="archiveBgTag">01 · ACTIVE RECON: LIVE COMPILER ANIMATION</span>
+      <span class="muted-txt" id="archiveBgCount">LIVE CANVAS</span>
+    </div>
     <canvas id="archiveStageCanvas" class="archive-stage-canvas"></canvas>
-    <img id="archiveStageImg" class="archive-stage-img" src="./assets/archive/compismart.png" alt="" hidden />
-    <span class="archive-bg-tag mono" id="archiveBgTag">01 · ACTIVE RECON: LIVE COMPILER ANIMATION</span>
-  </div>
+    <div id="archiveCascadeDeck" class="archive-cascade-deck" hidden></div>
+  </aside>
   <div class="boundless-scrim" aria-hidden="true"></div>
 
   <header class="site-header header-cinema" id="siteHeader">
@@ -59,11 +62,11 @@
     <a href="./resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
   </nav>
 
-  <main class="boundless-main">
+  <main class="boundless-main archive-main-70">
     <section class="boundless-hero">
       <p class="mono kicker">Practice Archive · Ranked by Engineering Rigour</p>
       <h1 class="giant-title">Built to Learn</h1>
-      <p class="boundless-summary">Supporting systems that built the habits behind Konnekt and GSFT. Includes verified repository file counts, LOC measurements, real source snapshots on the right, and honest status boundaries.</p>
+      <p class="boundless-summary">Supporting systems that built the habits behind Konnekt and GSFT. Includes verified repository file counts, LOC measurements, cascading UI preview frames on the right (70:30 split), and honest status boundaries.</p>
       <div class="archive-jumps mono">
         <a href="#jyada">01 · Active Recon (63 .py / 2,954 LOC)</a>
         <a href="#compismart">02 · CompiSMART (First RAG)</a>
@@ -84,11 +87,24 @@
     </nav>
   </main>
 
-  <footer class="site-footer mono">
-    <span>© <span id="year">2026</span> Ojas Apratim · outrajas.tech · Release v1.0</span>
+  <!-- Full-resolution screenshot lightbox -->
+  <div class="astro-modal-backdrop" id="archiveLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="astro-modal-window archive-lightbox-win">
+      <header class="astro-modal-chrome mono">
+        <span id="lightboxCaption">UI Preview</span>
+        <button type="button" class="astro-modal-close mono" id="closeLightbox">&times; Close (ESC)</button>
+      </header>
+      <div class="archive-lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer mono archive-footer-70">
+    <span>© <span id="year">2026</span> Ojas Apratim · outrajas.tech</span>
     <span><a href="./index.html">← Home</a></span>
   </footer>
 
-  <script type="module" src="./scripts/archive_page.js?v=23"></script>
+  <script type="module" src="./scripts/archive_page.js?v=24"></script>
 </body>
 </html>
