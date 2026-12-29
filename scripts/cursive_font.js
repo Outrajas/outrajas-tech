@@ -73,30 +73,42 @@ function buildBespokeHello(THREE) {
   return segments;
 }
 
+export const DEFAULT_HAND_PHRASE = "hello im ojas welcome to my base of operations!";
+
 /**
  * Returns an ordered array of drawing steps `{ a: THREE.Vector3, b: THREE.Vector3, pen: boolean }`
  * centered cleanly at (0, 0), auto-scaled to fit within `maxWidth`, ready for live fingertip tracing!
  */
 export function buildHandwritingSegments(THREE, rawText, maxWidth = 2.45) {
-  const clean = String(rawText || "hello").trim().slice(0, 22) || "hello";
+  const clean = String(rawText || DEFAULT_HAND_PHRASE).trim().slice(0, 80) || DEFAULT_HAND_PHRASE;
   if (clean.toLowerCase() === "hello") {
     return buildBespokeHello(THREE);
   }
 
-  // Split long multi-word text onto 2 lines for crisp framing
-  let lines = [clean];
-  if (clean.length > 10 && clean.includes(" ")) {
-    const mid = Math.floor(clean.length / 2);
-    let best = clean.indexOf(" ");
-    for (let i = 0; i < clean.length; i += 1) {
-      if (clean[i] === " " && Math.abs(i - mid) < Math.abs(best - mid)) best = i;
+  // Smart word wrap for multi-word phrases so long messages stay bold and readable
+  const targetLineLen = clean.length > 34 ? 18 : clean.length > 18 ? 14 : 100;
+  let lines = [];
+  if (clean.length > 12 && clean.includes(" ")) {
+    const words = clean.split(/\s+/);
+    let cur = "";
+    for (const w of words) {
+      const next = cur ? `${cur} ${w}` : w;
+      if (cur && next.length > targetLineLen) {
+        lines.push(cur);
+        cur = w;
+      } else {
+        cur = next;
+      }
     }
-    lines = [clean.slice(0, best).trim(), clean.slice(best + 1).trim()];
+    if (cur) lines.push(cur);
+  } else {
+    lines = [clean];
   }
 
-  const lineGap = 1.45;
+  const lineGap = lines.length >= 3 ? 1.38 : 1.45;
   const rawPolys = [];
   let maxLineW = 0.01;
+  const isLong = clean.length > 20;
 
   lines.forEach((line, li) => {
     let cursorX = 0;
@@ -110,14 +122,15 @@ export function buildHandwritingSegments(THREE, rawText, maxWidth = 2.45) {
       const sc = isCap ? 1.24 : 1.0;
       for (const stroke of g.s) {
         if (stroke.length < 2) continue;
-        // Slight italic slant (+0.16 * y) for classy cursive flow!
+        // Slight italic slant (+0.16 * y) for classy cursive flow
         const vecs = stroke.map(([px, py]) => new THREE.Vector3(
           cursorX + (px + py * 0.16) * sc,
           baseY + py * sc,
           0,
         ));
+        const density = isLong ? Math.max(6, Math.round(stroke.length * 1.8)) : Math.max(12, stroke.length * 4);
         const smoothed = vecs.length >= 3
-          ? new THREE.CatmullRomCurve3(vecs, false, "catmullrom", 0.45).getPoints(Math.max(12, stroke.length * 4))
+          ? new THREE.CatmullRomCurve3(vecs, false, "catmullrom", 0.45).getPoints(density)
           : vecs;
         rawPolys.push(smoothed);
       }

@@ -42,29 +42,6 @@ stepBtns.forEach((btn) => {
   });
 });
 
-// Interactive before/after astrophotography stacking comparison slider
-(() => {
-  const wrap = qs("#astroCompare");
-  const range = qs("#astroCompareRange");
-  const presets = qsa(".astro-preset-btn");
-  if (!wrap || !range) return;
-
-  function applySplit(val) {
-    const clamped = Math.max(0, Math.min(100, Number(val)));
-    wrap.style.setProperty("--split", `${clamped}%`);
-    range.value = String(clamped);
-    presets.forEach((btn) => {
-      btn.classList.toggle("is-active", Number(btn.dataset.split) === clamped);
-    });
-  }
-
-  range.addEventListener("input", (e) => applySplit(e.target.value));
-  presets.forEach((btn) => {
-    btn.addEventListener("click", () => applySplit(btn.dataset.split || 50));
-  });
-  applySplit(range.value || 50);
-})();
-
 // Sync live counts from manifest
 (async () => {
   try {

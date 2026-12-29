@@ -7,7 +7,7 @@
  *   fingertip via cursive_font.js multi-stroke LineSegments + glowing fingertip spark!
  */
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
-import { buildHandwritingSegments } from "./cursive_font.js";
+import { DEFAULT_HAND_PHRASE, buildHandwritingSegments } from "./cursive_font.js";
 
 function mulberry32(seed) {
   let a = seed;
@@ -156,7 +156,7 @@ export function initHandTrackerBackdrop(canvas) {
       scene.add(new THREE.Points(pGeo, pMat));
 
       // ---- Multi-stroke Cursive Handwriting Trail (LineSegments handles penUp cleanly!) ----
-      const MAX_SEGS = 3600;
+      const MAX_SEGS = 12000;
       const trailArr = new Float32Array(MAX_SEGS * 6);
       const trailGeo = new THREE.BufferGeometry();
       trailGeo.setAttribute("position", new THREE.BufferAttribute(trailArr, 3));
@@ -217,12 +217,12 @@ export function initHandTrackerBackdrop(canvas) {
 
         const matP = smoothstep(0.10, 1.95, t);
 
-        if ((!autoHelloDone && t > 2.2) || writeQueue !== null) {
-          const textToWrite = writeQueue !== null ? writeQueue : "hello";
+        if ((!autoHelloDone && t > 1.0) || writeQueue !== null) {
+          const textToWrite = writeQueue !== null ? writeQueue : DEFAULT_HAND_PHRASE;
           autoHelloDone = true;
           writeQueue = null;
-          activeSegs = buildHandwritingSegments(THREE, textToWrite, window.innerWidth > 980 ? 2.45 : 1.75);
-          writeDur = Math.max(2.0, Math.min(6.2, activeSegs.length * 0.016));
+          activeSegs = buildHandwritingSegments(THREE, textToWrite, window.innerWidth > 980 ? 2.75 : 1.95);
+          writeDur = Math.max(1.8, Math.min(3.0, activeSegs.length * 0.0028));
           writeStart = t;
           poseName = "point";
         }
@@ -233,8 +233,8 @@ export function initHandTrackerBackdrop(canvas) {
         let penDown = true;
         if (writeStart !== null && activeSegs.length > 0) {
           const dt = t - writeStart;
-          const HOLD_END = writeDur + 5.2;
-          const FADE_END = HOLD_END + 1.4;
+          const HOLD_END = writeDur + 7.5;
+          const FADE_END = HOLD_END + 1.5;
           if (dt <= FADE_END) {
             const frac = Math.max(0, Math.min(1, dt / writeDur));
             const curCount = Math.max(1, Math.min(activeSegs.length, Math.floor(frac * activeSegs.length)));
@@ -242,10 +242,10 @@ export function initHandTrackerBackdrop(canvas) {
             trailVis = dt <= HOLD_END ? 1.0 : Math.max(0, 1 - (dt - HOLD_END) / 1.4);
 
             const isWide = window.innerWidth > 980;
-            const cx = isWide ? 2.15 : 0.0;
-            const cy = isWide ? 0.56 : 0.72;
+            const cx = isWide ? 1.72 : 0.0;
+            const cy = isWide ? 0.62 : 0.76;
             const cz = 0.85;
-            const sc = isWide ? 1.02 : Math.max(0.68, Math.min(0.88, window.innerWidth / 440));
+            const sc = isWide ? 0.96 : Math.max(0.64, Math.min(0.84, window.innerWidth / 440));
 
             const ta = trailGeo.getAttribute("position");
             let vPtr = 0;
@@ -376,7 +376,7 @@ export function initHandTrackerBackdrop(canvas) {
     setPose(name) { if (POSES[name]) { writeStart = null; writeQueue = null; poseName = name; } },
     triggerWave() { writeStart = null; writeQueue = null; poseName = "wave"; waveBurst = 1.0; },
     writeText(text) {
-      const cleaned = String(text || "hello").trim() || "hello";
+      const cleaned = String(text || DEFAULT_HAND_PHRASE).trim() || DEFAULT_HAND_PHRASE;
       autoHelloDone = true;
       writeQueue = cleaned;
       poseName = "point";

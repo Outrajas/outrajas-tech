@@ -2,8 +2,10 @@ import { initSiteShell, qs, qsa, esc } from "./site.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 import { initArchiveStage } from "./archive_stage.js";
+import { mountManoGreeter } from "./mano_greeter.js";
 
 initSiteShell();
+mountManoGreeter();
 
 const container = qs("#archiveRoot");
 const stageCtrl = initArchiveStage(qs("#archiveStageCanvas"), qs("#archiveBgTag"));
@@ -180,7 +182,7 @@ async function loadArchive() {
   try {
     loadedProjects = await Promise.all(
       PRIORITY.map(async (item) => {
-        const res = await fetch(`./data/projects/${item.slug}.json?v=21`);
+        const res = await fetch(`./data/projects/${item.slug}.json?v=22`);
         if (!res.ok) throw new Error(`HTTP ${res.status} (${item.slug})`);
         const data = await res.json();
         return { ...data, _badge: item.badge };

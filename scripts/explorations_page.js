@@ -1,13 +1,38 @@
-import { initSiteShell, qs, esc } from "./site.js";
+import { initSiteShell, qs, qsa, esc } from "./site.js";
+import { mountManoGreeter } from "./mano_greeter.js";
 
 initSiteShell();
+mountManoGreeter();
+
+// Interactive before/after astrophotography stacking comparison slider (samples/full.tif vs zip2 raw)
+(() => {
+  const wrap = qs("#astroCompare");
+  const range = qs("#astroCompareRange");
+  const presets = qsa(".astro-preset-btn");
+  if (!wrap || !range) return;
+
+  function applySplit(val) {
+    const clamped = Math.max(0, Math.min(100, Number(val)));
+    wrap.style.setProperty("--split", `${clamped}%`);
+    range.value = String(clamped);
+    presets.forEach((btn) => {
+      btn.classList.toggle("is-active", Number(btn.dataset.split) === clamped);
+    });
+  }
+
+  range.addEventListener("input", (e) => applySplit(e.target.value));
+  presets.forEach((btn) => {
+    btn.addEventListener("click", () => applySplit(btn.dataset.split || 50));
+  });
+  applySplit(range.value || 50);
+})();
 
 // Interconnected Concept Map focused on study disciplines & theory (zero SVD widget)
 const MAP_NODES = [
   { id: "la",     x: 110, y: 120, r: 15, label: "Linear Algebra",      group: "math",    desc: "Subspaces, QR/SVD, eigenvalues, spectral theorem, and numerical conditioning.", links: [["Stage 01 Plan", "#ai-plan"], ["Primary Texts", "#sources"]] },
   { id: "prob",   x: 265, y: 78,  r: 14, label: "Probability & Stats", group: "math",   desc: "MLE, Fisher information, James-Stein shrinkage, FDR control, and Monte Carlo basics.", links: [["Stage 02 Plan", "#ai-plan"], ["Primary Texts", "#sources"]] },
   { id: "opt",    x: 420, y: 118, r: 15, label: "Convex Opt & ML",     group: "ml",     desc: "Duality, KKT, proximal methods, calibration (ECE/Brier), and causal DAGs.", links: [["Stage 03 Plan", "#ai-plan"]] },
-  { id: "astro",  x: 140, y: 245, r: 12, label: "Astronomy & SNR",     group: "science", desc: "Deep-sky image stacking, photon signal vs. readout noise, and √N averaging.", links: [["Astrophotography", "./index.html#astro"]] },
+  { id: "astro",  x: 140, y: 245, r: 12, label: "Astronomy & SNR",     group: "science", desc: "Deep-sky image stacking, photon signal vs. readout noise, and √N averaging.", links: [["Astrophotography Grid", "#astro"]] },
   { id: "epist",  x: 295, y: 215, r: 13, label: "Epistemology",        group: "phil",   desc: "Scientific realism, falsifiability, sealed evaluation, and justification under uncertainty.", links: [["Open Questions", "#questions"]] },
   { id: "osint",  x: 465, y: 240, r: 14, label: "OSINT & Hygiene",     group: "sys",    desc: "Passive reconnaissance, CT logs, entity corroboration, and strict professional boundaries.", links: [["OSINT Concepts", "#osint-concepts"]] },
   { id: "dl",     x: 615, y: 165, r: 14, label: "DL / SSL / LLMs",     group: "ml",     desc: "Autograd, ViT, RoPE/GQA Transformers, diffusion/flow matching, DINO/JEPA, and RLVR.", links: [["Stages 04-09", "#ai-plan"]] },

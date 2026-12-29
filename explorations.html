@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=21" />
+  <link rel="stylesheet" href="./styles.css?v=22" />
 </head>
 <body class="has-cinema-stage has-boundless-page has-archive-split">
   <a class="skip-link" href="#expMain">Skip to explorations</a>
@@ -59,18 +59,111 @@
       <p class="boundless-summary">What I am actively studying and working through rather than what I have already shipped: my 11-stage AI study plan, passive OSINT concepts, primary texts, and open questions.</p>
       <p class="boundless-caveat"><strong>Note ·</strong> This page tracks active study plans and working notes, not completed publications. Project writeups and cloud compute optimizations live on their respective project pages.</p>
       <div class="archive-jumps mono">
-        <a href="#ai-plan">01 · 11-Stage AI Study Plan</a>
-        <a href="#osint-concepts">02 · OSINT Concepts</a>
-        <a href="#sources">03 · Primary Texts Shelf</a>
-        <a href="#map">04 · Concept Map</a>
-        <a href="#questions">05 · Open Questions</a>
+        <a href="#astro">01 · Astrophotography Mosaic</a>
+        <a href="#ai-plan">02 · 11-Stage AI Study Plan</a>
+        <a href="#osint-concepts">03 · OSINT Concepts</a>
+        <a href="#sources">04 · Primary Texts Shelf</a>
+        <a href="#map">05 · Concept Map</a>
+        <a href="#questions">06 · Open Questions</a>
       </div>
     </section>
 
-    <!-- 01. 11-STAGE AI MASTERY STUDY PLAN -->
+    <!-- 01. COMPACT FULL-WIDTH RECTANGULAR ASTROPHOTOGRAPHY MOSAIC -->
+    <section class="exp-block-sec astro-mosaic-sec" id="astro" aria-labelledby="astroTitle">
+      <div class="section-head astro-mosaic-head">
+        <div>
+          <p class="mono kicker">01 · Astrophotography &amp; Signal Recovery · Actual Captures</p>
+          <h2 class="section-h2" id="astroTitle">Deep-sky stacks, raw comparison &amp; full-length timelapses.</h2>
+        </div>
+        <p class="astro-snr-note">Stacking <em>N</em> aligned short exposures boosts SNR roughly by <code>&radic;N</code>. Drag the slider on <code>full.tif</code> vs. its verified raw frame (<code>zip2</code>, 1 of 38).</p>
+      </div>
+
+      <!-- Quadrant Row 1: Interactive full.tif Slider + 2x2 Quadrant Stills (equal height, zero gaps) -->
+      <div class="astro-mosaic-top">
+        <div class="astro-tile astro-tile-compare" id="astroCompare" style="--split: 50%;" aria-label="Before and after stacking comparison">
+          <img class="astro-compare-img astro-compare-after" src="./assets/astro/compare_stacked.jpg" alt="Aligned 38-frame Milky Way and Andromeda stack (samples/full.tif)" loading="lazy" draggable="false" />
+          <img class="astro-compare-img astro-compare-before" src="./assets/astro/compare_raw.jpg" alt="Single raw unstacked frame (zip2/IMG_20251220_194752.jpg)" loading="lazy" draggable="false" />
+          <span class="astro-compare-label astro-compare-label-left mono">RAW · zip2 (1/38)</span>
+          <span class="astro-compare-label astro-compare-label-right mono">ALIGNED · full.tif</span>
+          <div class="astro-compare-divider" aria-hidden="true">
+            <span class="astro-compare-knob">&harr;</span>
+          </div>
+          <input class="astro-compare-range" id="astroCompareRange" type="range" min="0" max="100" value="50" aria-label="Slide to compare raw frame zip2/IMG_20251220_194752.jpg against aligned samples/full.tif" />
+          <div class="astro-tile-bar mono">
+            <span>full.tif vs IMG_20251220_194752 (&radic;38 &approx; 6.16&times; ideal SNR)</span>
+            <div class="astro-compare-presets">
+              <button type="button" class="astro-preset-btn" data-split="15">Stacked</button>
+              <button type="button" class="astro-preset-btn is-active" data-split="50">50/50</button>
+              <button type="button" class="astro-preset-btn" data-split="85">Raw</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="astro-quad-2x2">
+          <figure class="astro-tile">
+            <img src="./assets/astro/sample_final_trails.jpg" alt="Blue-white circular star trails (samples/final.tif)" loading="lazy" />
+            <figcaption class="mono">final.tif · Star trails</figcaption>
+          </figure>
+          <figure class="astro-tile">
+            <img src="./assets/astro/sample_output_trees.jpg" alt="Deep blue star trails above silhouetted trees (samples/output.jpg)" loading="lazy" />
+            <figcaption class="mono">output.jpg · Treeline arcs</figcaption>
+          </figure>
+          <figure class="astro-tile">
+            <img src="./assets/astro/sample_6bresult.jpg" alt="72-frame aligned deep-sky stack (stack6b / 6bresult.jpg)" loading="lazy" />
+            <figcaption class="mono">6bresult.jpg · 72-frame stack</figcaption>
+          </figure>
+          <figure class="astro-tile">
+            <img src="./assets/astro/sample_zip1_cluster.jpg" alt="Deep-sky starfield stack (zip1/full.tif)" loading="lazy" />
+            <figcaption class="mono">zip1/full.tif · Star cluster</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Quadrant Row 2: 4-Across Full-Length Max-Quality Timelapse GIFs -->
+      <div class="astro-mosaic-row4">
+        <figure class="astro-tile">
+          <img src="./assets/astro/timelapse_andromeda.gif" alt="Full-length Andromeda and starfield timelapse GIF (7.20s)" loading="lazy" />
+          <figcaption class="mono">Timelapse 01 · 7.20s (108f · 640px)</figcaption>
+        </figure>
+        <figure class="astro-tile">
+          <img src="./assets/astro/timelapse_star_rotation.gif" alt="Full-length blue-hour sky rotation timelapse GIF (5.20s)" loading="lazy" />
+          <figcaption class="mono">Timelapse 02 · 5.20s (78f · 640px)</figcaption>
+        </figure>
+        <figure class="astro-tile">
+          <img src="./assets/astro/timelapse_streak.gif" alt="Full-length dense starfield with orbital streak GIF (3.80s)" loading="lazy" />
+          <figcaption class="mono">Timelapse 03 · 3.80s (57f · 640px)</figcaption>
+        </figure>
+        <figure class="astro-tile">
+          <img src="./assets/astro/timelapse_twilight.gif" alt="Full-length twilight sky drift timelapse GIF (8.91s)" loading="lazy" />
+          <figcaption class="mono">Timelapse 04 · 8.91s (107f · 640px)</figcaption>
+        </figure>
+      </div>
+
+      <!-- Quadrant Row 3: 4-Across Additional Captures Extending Cleanly in Scroll -->
+      <div class="astro-mosaic-row4">
+        <figure class="astro-tile">
+          <img src="./assets/astro/astro_trails_trees.jpg" alt="Circumpolar star trails above treeline" loading="lazy" />
+          <figcaption class="mono">Treeline trails · Composite</figcaption>
+        </figure>
+        <figure class="astro-tile">
+          <img src="./assets/astro/astro_trails_pole.jpg" alt="Celestial pole rotation arcs" loading="lazy" />
+          <figcaption class="mono">Celestial pole · Rotation arcs</figcaption>
+        </figure>
+        <figure class="astro-tile">
+          <img src="./assets/astro/sample_field_01.jpg" alt="Deep starfield capture IMG_20241228_013116" loading="lazy" />
+          <figcaption class="mono">Starfield 01 · Dec 28, 2024</figcaption>
+        </figure>
+        <figure class="astro-tile">
+          <img src="./assets/astro/sample_field_02.jpg" alt="Deep starfield with streak IMG_20241228_021304" loading="lazy" />
+          <figcaption class="mono">Starfield 02 · Streak capture</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02. 11-STAGE AI MASTERY STUDY PLAN -->
     <section class="exp-block-sec" id="ai-plan" aria-labelledby="aiPlanTitle">
       <div class="section-head">
-        <p class="mono kicker">01 · Structured Self-Study · ai_mastery (v4)</p>
+        <p class="mono kicker">02 · Structured Self-Study · ai_mastery (v4)</p>
         <h2 class="section-h2" id="aiPlanTitle">11-Stage AI Mastery Study Plan.</h2>
       </div>
       <p class="exp-lead">A self-contained offline study cockpit indexing <strong>35 source PDFs (4,575 unique pages)</strong>. Every unit follows one loop: <strong>theory and proof, hand derivation, from-scratch implementation without autocomplete, numerical check, and written failure diagnosis.</strong></p>
@@ -98,10 +191,10 @@
       <p class="interests-note mono muted-txt">Learning rule: pure Python/NumPy through Gate 4A (SciPy/sklearn strictly as post-hoc oracles).</p>
     </section>
 
-    <!-- 02. OSINT CONCEPTS (STUDY PERSPECTIVE, NOT PROJECT BRAG) -->
+    <!-- 03. OSINT CONCEPTS (STUDY PERSPECTIVE, NOT PROJECT BRAG) -->
     <section class="exp-block-sec" id="osint-concepts" aria-labelledby="osintTitle">
       <div class="section-head">
-        <p class="mono kicker">02 · Information Gathering &amp; Verification Concepts</p>
+        <p class="mono kicker">03 · Information Gathering &amp; Verification Concepts</p>
         <h2 class="section-h2" id="osintTitle">Studying OSINT &amp; Public Data Hygiene.</h2>
       </div>
       <p class="exp-lead">Outside pure ML theory, I study how public web intelligence works conceptually: how structured identity is recovered from fragmented sources, where false positives creep in, and where ethical/technical boundaries must sit.</p>
@@ -124,10 +217,10 @@
       </div>
     </section>
 
-    <!-- 03. PRIMARY TEXTS & LECTURE SHELF -->
+    <!-- 04. PRIMARY TEXTS & LECTURE SHELF -->
     <section class="exp-block-sec" id="sources" aria-labelledby="srcTitle">
       <div class="section-head">
-        <p class="mono kicker">03 · Verified Study Shelf (Local PDFs &amp; Lectures)</p>
+        <p class="mono kicker">04 · Verified Study Shelf (Local PDFs &amp; Lectures)</p>
         <h2 class="section-h2" id="srcTitle">Books &amp; Courses I Work From.</h2>
       </div>
       <ul class="exp-list shelf-list">
@@ -140,20 +233,20 @@
       </ul>
     </section>
 
-    <!-- 04. CONCEPT MAP -->
+    <!-- 05. CONCEPT MAP -->
     <section class="exp-block-sec" id="map" aria-labelledby="mapTitle">
       <div class="section-head">
-        <p class="mono kicker">04 · How Study Areas Connect</p>
+        <p class="mono kicker">05 · How Study Areas Connect</p>
         <h2 class="section-h2" id="mapTitle">Interconnected Concept Map.</h2>
       </div>
       <div id="knowledgeMap" class="km-wrap"></div>
       <div id="mapInspector" class="km-inspector" aria-live="polite"></div>
     </section>
 
-    <!-- 05. OPEN QUESTIONS -->
+    <!-- 06. OPEN QUESTIONS -->
     <section class="exp-block-sec" id="questions" aria-labelledby="qTitle">
       <div class="section-head">
-        <p class="mono kicker">05 · Questions I Keep Returning To</p>
+        <p class="mono kicker">06 · Questions I Keep Returning To</p>
         <h2 class="section-h2" id="qTitle">Open Intellectual Threads.</h2>
       </div>
       <ul class="exp-list">
@@ -170,6 +263,6 @@
     <span><a href="./index.html">← Home</a></span>
   </footer>
 
-  <script type="module" src="./scripts/explorations_page.js?v=21"></script>
+  <script type="module" src="./scripts/explorations_page.js?v=22"></script>
 </body>
 </html>

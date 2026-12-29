@@ -1,6 +1,8 @@
 import { initSiteShell, qs, qsa, esc } from "./site.js";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
+import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
+import { mountManoGreeter } from "./mano_greeter.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 
@@ -24,7 +26,7 @@ if (slug === "gsft") {
   qsa("[data-hand-pose]").forEach((btn) => {
     btn.addEventListener("click", () => {
       qsa("[data-hand-pose]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      if (btn.dataset.handPose === "hello") sceneCtrl.writeText?.("hello");
+      if (btn.dataset.handPose === "hello") sceneCtrl.writeText?.(DEFAULT_HAND_PHRASE);
       else if (btn.dataset.handPose === "wave") sceneCtrl.triggerWave();
       else sceneCtrl.setPose(btn.dataset.handPose);
     });
@@ -34,7 +36,7 @@ if (slug === "gsft") {
   if (writeForm && writeInput) {
     writeForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const val = writeInput.value.trim() || "hello";
+      const val = writeInput.value.trim() || DEFAULT_HAND_PHRASE;
       qsa("[data-hand-pose]").forEach((b) => b.classList.remove("is-active"));
       sceneCtrl.writeText?.(val);
     });
@@ -46,6 +48,7 @@ if (slug === "gsft") {
   });
 } else if (slug === "konnekt") {
   sceneCtrl = initKonnektBackdrop(qs("#sceneCanvas"));
+  mountManoGreeter();
   sceneCtrl.setVibe(shell.getVibe());
   if (shell.isCalm()) sceneCtrl.setCalm(true);
 }
@@ -414,7 +417,7 @@ function render(proj) {
   if (demoFrame) {
     unmountDemo = mountDemoPlayer(demoFrame, proj, {
       onPose: (pose) => {
-        if (pose === "hello") sceneCtrl?.writeText?.("hello");
+        if (pose === "hello") sceneCtrl?.writeText?.(DEFAULT_HAND_PHRASE);
         else if (pose === "wave") sceneCtrl?.triggerWave?.();
         else sceneCtrl?.setPose?.(pose);
       },
@@ -462,7 +465,7 @@ function render(proj) {
 (async () => {
   if (!rootEl || !slug) return;
   try {
-    const res = await fetch(`./data/projects/${slug}.json?v=20`);
+    const res = await fetch(`./data/projects/${slug}.json?v=22`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     render(await res.json());
   } catch (err) {

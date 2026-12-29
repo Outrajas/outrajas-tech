@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=21" />
+  <link rel="stylesheet" href="./styles.css?v=22" />
 </head>
 <body class="has-cinema-stage">
   <a class="skip-link" href="#premier">Skip to projects</a>
@@ -271,7 +271,7 @@
             <div class="exp-prose">
               <p>My involvement with the Astronomy Club extended beyond observational astronomy into the computational and image-processing side of the discipline.</p>
               <p>I spent considerable time exploring long-exposure and deep-sky astrophotography, particularly the challenges involved in extracting useful astronomical information from noisy observations. This included image stacking, post-processing, signal-to-noise trade-offs, and understanding how multiple exposures can be combined to improve the final image.</p>
-              <p>I also contributed to helping junior members learn these techniques, covering astronomical observation, geometric navigation and orientation in the night sky, image acquisition, and post-processing workflows using tools such as Sequator. Additionally, I participated in organising and conducting a workshop covering astrophotography and image-stacking techniques in collaboration with the astronomy community.</p>
+              <p>I also contributed to helping junior members learn these techniques, covering astronomical observation, geometric navigation and orientation in the night sky, image acquisition, and post-processing workflows using tools such as Sequator. Additionally, I participated in organising and conducting a workshop covering astrophotography and image-stacking techniques in collaboration with the astronomy community. <a class="text-link-subtle mono" href="./explorations.html#astro">View Astrophotography Grid →</a></p>
             </div>
           </article>
           <article class="exp-entry">
@@ -307,80 +307,6 @@
               <div><dt>Cloud / Compute</dt><dd>Kaggle (2x T4, 30h/wk), Google Colab (T4), Groq API, Ollama</dd></div>
             </dl>
           </div>
-        </div>
-      </div>
-
-      <!-- FULL-WIDTH ASTROPHOTOGRAPHY SHOWCASE (fills width, zero empty space) -->
-      <div class="astro-showcase" id="astro" aria-labelledby="astroTitle">
-        <div class="astro-head">
-          <div>
-            <p class="mono kicker">Astrophotography &amp; Signal Recovery · Actual Captures</p>
-            <h3 class="astro-title" id="astroTitle">Deep-sky stacks, star trails &amp; sky timelapses.</h3>
-          </div>
-          <p class="astro-snr-note">Stacking <em>N</em> aligned short exposures boosts signal-to-noise ratio roughly by <code>&radic;N</code>: coherent starlight accumulates linearly while random sensor noise cancels in quadrature.</p>
-        </div>
-
-        <div class="astro-compare-band" aria-label="Before and after stacking comparison">
-          <div class="astro-compare" id="astroCompare" style="--split: 50%;">
-            <img class="astro-compare-img astro-compare-after" src="./assets/astro/compare_stacked.jpg" alt="Stacked deep-sky result combined from 72 aligned exposures" loading="lazy" draggable="false" />
-            <img class="astro-compare-img astro-compare-before" src="./assets/astro/compare_raw.jpg" alt="Single unstacked raw sky exposure showing background skyglow and fewer visible stars" loading="lazy" draggable="false" />
-            <span class="astro-compare-label astro-compare-label-left mono">RAW · 1 / 72</span>
-            <span class="astro-compare-label astro-compare-label-right mono">STACKED · 72 FRAMES</span>
-            <div class="astro-compare-divider" aria-hidden="true">
-              <span class="astro-compare-knob">&harr;</span>
-            </div>
-            <input class="astro-compare-range" id="astroCompareRange" type="range" min="0" max="100" value="50" aria-label="Slide to compare single raw exposure against 72-frame stacked result" />
-          </div>
-          <div class="astro-compare-meta">
-            <p class="mono kicker">Before / After · Real Exposure Pair</p>
-            <h4 class="astro-compare-title">One raw frame vs. 72 aligned exposures.</h4>
-            <p class="astro-compare-desc">Drag the divider across the exact same 3000&times;3000 star field captured on December 20, 2024. The single exposure on the left is washed out by skyglow and sensor noise; stacking 72 aligned frames pulls out faint background stars, the dense cluster at the top edge, and subtle dust structure around the central star.</p>
-            <dl class="astro-compare-dl mono">
-              <div><dt>Raw Frame</dt><dd>IMG_20241220_213225.jpg (1 / 72)</dd></div>
-              <div><dt>Stack Output</dt><dd>result.tif (72 aligned frames)</dd></div>
-              <div><dt>Ideal SNR Gain</dt><dd>&radic;72 &approx; 8.49&times; (independent noise)</dd></div>
-              <div><dt>Framing</dt><dd>3000 &times; 3000 px, pixel-matched</dd></div>
-            </dl>
-            <div class="astro-compare-presets mono" role="group" aria-label="Comparison slider presets">
-              <button type="button" class="astro-preset-btn" data-split="15">Show Stacked</button>
-              <button type="button" class="astro-preset-btn is-active" data-split="50">50 / 50</button>
-              <button type="button" class="astro-preset-btn" data-split="85">Show Raw</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="astro-grid-photos">
-          <figure class="astro-fig">
-            <img src="./assets/astro/astro_milky_way.jpg" alt="Stacked deep-sky Milky Way starfield and Andromeda galaxy" loading="lazy" />
-            <figcaption class="mono">Milky Way starfield &amp; Andromeda · Stacked TIFF export</figcaption>
-          </figure>
-          <figure class="astro-fig">
-            <img src="./assets/astro/astro_trails_trees.jpg" alt="Deep blue star trails rising above silhouetted trees" loading="lazy" />
-            <figcaption class="mono">Circumpolar star trails above treeline · Long-exposure composite</figcaption>
-          </figure>
-          <figure class="astro-fig">
-            <img src="./assets/astro/astro_trails_pole.jpg" alt="Circular star trails centered near the celestial pole" loading="lazy" />
-            <figcaption class="mono">Celestial pole rotation arcs · Stacked frame sequence</figcaption>
-          </figure>
-          <figure class="astro-fig">
-            <img src="./assets/astro/astro_andromeda_stack.jpg" alt="Stacked deep-sky core and faint galaxy field" loading="lazy" />
-            <figcaption class="mono">Deep-sky core stack · Sequator noise-reduction pass</figcaption>
-          </figure>
-        </div>
-
-        <div class="astro-grid-gifs">
-          <figure class="astro-fig">
-            <img src="./assets/astro/timelapse_andromeda.gif" alt="Andromeda and starfield timelapse GIF" loading="lazy" />
-            <figcaption class="mono">Timelapse 01 · Deep-sky field drift (GIF)</figcaption>
-          </figure>
-          <figure class="astro-fig">
-            <img src="./assets/astro/timelapse_star_rotation.gif" alt="Deep blue star rotation timelapse GIF" loading="lazy" />
-            <figcaption class="mono">Timelapse 02 · Blue-hour sky rotation (GIF)</figcaption>
-          </figure>
-          <figure class="astro-fig">
-            <img src="./assets/astro/timelapse_streak.gif" alt="Starfield with bright orbital streak timelapse GIF" loading="lazy" />
-            <figcaption class="mono">Timelapse 03 · Dense field with passing streak (GIF)</figcaption>
-          </figure>
         </div>
       </div>
     </section>
@@ -425,6 +351,6 @@
     <span>MIT Manipal (2023-2027) · Zero trackers</span>
   </footer>
 
-  <script type="module" src="./scripts/home.js?v=21"></script>
+  <script type="module" src="./scripts/home.js?v=22"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
  *                      MANO-style organic hand first; whisper-faint contour lines fade in last!
  */
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
-import { buildHandwritingSegments } from "./cursive_font.js";
+import { DEFAULT_HAND_PHRASE, buildHandwritingSegments } from "./cursive_font.js";
 
 export const ACTS = [
   {
@@ -265,8 +265,8 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
       const sculptedHand = buildSculptedHand(THREE, 0.092);
       scene.add(sculptedHand.group);
 
-      // Glowing cursive "hello" trail traced live by the index finger in Act 04!
-      const helloSegs = buildHandwritingSegments(THREE, "hello", 2.4);
+      // Glowing cursive greeting trail traced live by the index finger in Act 04
+      const helloSegs = buildHandwritingSegments(THREE, DEFAULT_HAND_PHRASE, 2.85);
       const hTrailArr = new Float32Array(helloSegs.length * 6);
       const hTrailGeo = new THREE.BufferGeometry();
       hTrailGeo.setAttribute("position", new THREE.BufferAttribute(hTrailArr, 3));
@@ -523,25 +523,25 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
           }
         }
 
-        // Trigger live cursive "hello" writing with index finger when entering Act 04!
+        // Trigger live cursive greeting writing with index finger rapidly when entering Act 04
         let writingHello = false;
         let hTrailVis = 0;
         let tipTarget = null;
-        if (smoothP >= 0.84) {
+        if (smoothP >= 0.74) {
           if (act4HelloStart === null) act4HelloStart = t;
           const dt = t - act4HelloStart;
-          const WRITE_DUR = 3.8;
+          const WRITE_DUR = 2.5;
           if (dt >= 0) {
             const frac = Math.max(0, Math.min(1, dt / WRITE_DUR));
             const curCount = Math.max(1, Math.min(helloSegs.length, Math.floor(frac * helloSegs.length)));
             writingHello = dt <= WRITE_DUR;
-            hTrailVis = smoothstep(0.84, 0.90, smoothP);
+            hTrailVis = smoothstep(0.74, 0.80, smoothP);
 
             const isWideH = window.innerWidth > 900;
-            const cx = isWideH ? 1.35 : 0.0;
-            const cy = isWideH ? 0.95 : 1.05;
+            const cx = isWideH ? 1.24 : 0.0;
+            const cy = isWideH ? 0.80 : 0.90;
             const cz = 0.85;
-            const sc = isWideH ? 1.08 : Math.max(0.66, Math.min(0.88, window.innerWidth / 440));
+            const sc = isWideH ? 0.94 : Math.max(0.56, Math.min(0.80, window.innerWidth / 440));
             const ta = hTrailGeo.getAttribute("position");
             let vPtr = 0;
             for (let i = 0; i < curCount; i += 1) {
@@ -558,7 +558,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
             hSpark.position.set(tipTarget[0], tipTarget[1], tipTarget[2]);
             hSparkMat.opacity = writingHello ? 0.96 : 0.0;
           }
-        } else if (smoothP < 0.72) {
+        } else if (smoothP < 0.64) {
           act4HelloStart = null;
           hTrailGeo.setDrawRange(0, 0);
           hSparkMat.opacity = 0;
