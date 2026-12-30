@@ -5,7 +5,10 @@
  * Usage:
  *   BASE_URL=http://127.0.0.1:8765 node scripts/playwright_smoke.mjs
  */
-import { chromium } from "playwright";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
 
 const BASE = (process.env.BASE_URL || "http://127.0.0.1:8765").replace(/\/$/, "");
 const ROUTES = [
