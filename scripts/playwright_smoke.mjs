@@ -77,24 +77,28 @@ try {
     console.log("PASS #vibeToggle space -> paper");
   }
 
-  // Custom nested 404 route (expect HTTP 404 document, styled card, 0 asset failures)
+  // Custom nested 404 route: GitHub Pages serves 404.html on missing paths,
+  // while Python http.server returns its built-in 404 page; test /404.html locally and nested missing path live.
+  const isLocal = BASE.includes("127.0.0.1") || BASE.includes("localhost");
+  const nfTarget = isLocal ? "/404.html" : "/projects/nonexistent-ci-test";
   const nfBad = [];
   const nfRespHandler = (res) => {
     const u = res.url();
-    if (u.startsWith(BASE) && !u.endsWith("/projects/nonexistent-ci-test") && res.status() >= 400) {
+    if (u.startsWith(BASE) && !u.endsWith(nfTarget) && res.status() >= 400) {
       nfBad.push(`${res.status()} ${u}`);
     }
   };
   page.on("response", nfRespHandler);
-  const nfResp = await page.goto(`${BASE}/projects/nonexistent-ci-test`, { waitUntil: "domcontentloaded" });
+  const nfResp = await page.goto(`${BASE}${nfTarget}`, { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(500);
   page.off("response", nfRespHandler);
   const nfText = await page.textContent("body");
-  if (nfBad.length || !nfText?.includes("Nothing at this")) {
+  const expectedStatus = isLocal ? 200 : 404;
+  if (nfBad.length || nfResp?.status() !== expectedStatus || !nfText?.includes("Nothing at this")) {
     failures += 1;
-    console.error(`FAIL 404 route: status=${nfResp?.status()} badAssets=${JSON.stringify(nfBad)}`);
+    console.error(`FAIL 404 route (${nfTarget}): status=${nfResp?.status()} badAssets=${JSON.stringify(nfBad)}`);
   } else {
-    console.log(`PASS nested 404 route (status=${nfResp?.status()}, 0 broken assets)`);
+    console.log(`PASS 404 route (${nfTarget}, status=${nfResp?.status()}, 0 broken assets)`);
   }
 
   await ctx.close();
