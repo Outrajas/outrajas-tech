@@ -9,8 +9,8 @@
  *      through the project's REAL architecture[] stages with Play/Pause, Speed (1×/1.5×),
  *      progress scrubber, and clickable stage chips.
  */
-import { esc } from "./site.js?v=252";
-import { getLocal } from "./storage.js?v=252";
+import { esc } from "./site.js?v=253";
+import { getLocal } from "./storage.js?v=253";
 
 export function renderDemoShell(proj) {
   const demo = proj.demo;
@@ -193,8 +193,8 @@ export function mountDemoPlayer(frameEl, proj, { onPose } = {}) {
     const fg = isPaper ? "#16150f" : "#eee9da";
     const muted = isPaper ? "rgba(22,21,15,0.48)" : "rgba(238,233,218,0.45)";
     const line = isPaper ? "rgba(22,21,15,0.16)" : "rgba(238,233,218,0.14)";
-    const coral = isPaper ? "#c8331b" : "#ff5a1f";
-    const cyan = isPaper ? "#147285" : "#4dbbcc";
+    const coral = isPaper ? "#8f6520" : "#c49a52";
+    const cyan = isPaper ? "#49463e" : "#9ca3aa";
 
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = bg;
@@ -256,7 +256,7 @@ export function mountDemoPlayer(frameEl, proj, { onPose } = {}) {
       ctx.beginPath();
       ctx.arc(pulseX, spineY, 4.5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = isPaper ? "rgba(200,51,27,0.35)" : "rgba(255,90,31,0.35)";
+      ctx.strokeStyle = isPaper ? "rgba(143,101,32,0.32)" : "rgba(196,154,82,0.32)";
       ctx.lineWidth = 6;
       ctx.beginPath();
       ctx.arc(pulseX, spineY, 8, 0, Math.PI * 2);
@@ -272,7 +272,7 @@ export function mountDemoPlayer(frameEl, proj, { onPose } = {}) {
 
       if (cur) {
         const ringR = 16 + Math.sin(elapsed * 4.5) * 3.5;
-        ctx.strokeStyle = isPaper ? "rgba(200,51,27,0.45)" : "rgba(255,90,31,0.45)";
+        ctx.strokeStyle = isPaper ? "rgba(143,101,32,0.42)" : "rgba(196,154,82,0.42)";
         ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.arc(x, spineY, ringR, 0, Math.PI * 2);

@@ -6,7 +6,7 @@
  * - Keeps all interactive poses (Open, Wave, Pinch, Point, Grasp, Hello) AND custom
  *   index-finger cursive writing (cursive_font.js) cleanly on the right side!
  */
-import { getLocal } from "./storage.js?v=252";
+import { getLocal } from "./storage.js?v=253";
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { buildHandwritingSegments } from "./cursive_font.js";
 
@@ -97,7 +97,7 @@ export function initHandTrackerBackdrop(canvas) {
         depthWrite: false,
         blending: THREE.AdditiveBlending,
         uniforms: {
-          uInside: { value: new THREE.Color("#ff7338") },
+          uInside: { value: new THREE.Color("#c49a52") },
           uOutside: { value: new THREE.Color("#68f0ff") },
           uStar: { value: new THREE.Color("#e8effa") },
           uDpr: { value: Math.min(window.devicePixelRatio || 1, 2) },
@@ -161,10 +161,10 @@ export function initHandTrackerBackdrop(canvas) {
       const trailGeo = new THREE.BufferGeometry();
       trailGeo.setAttribute("position", new THREE.BufferAttribute(trailArr, 3));
       trailGeo.setDrawRange(0, 0);
-      const trailMat = new THREE.LineBasicMaterial({ color: 0x7ff6ff, transparent: true, opacity: 0.98 });
+      const trailMat = new THREE.LineBasicMaterial({ color: 0xc49a52, transparent: true, opacity: 0.90 });
       scene.add(new THREE.LineSegments(trailGeo, trailMat));
 
-      const trailMatGlow = new THREE.LineBasicMaterial({ color: 0xff7338, transparent: true, opacity: 0.56 });
+      const trailMatGlow = new THREE.LineBasicMaterial({ color: 0xb59457, transparent: true, opacity: 0.42 });
       const trailGlow = new THREE.LineSegments(trailGeo, trailMatGlow);
       trailGlow.position.set(0.015, -0.015, -0.01);
       scene.add(trailGlow);
@@ -261,7 +261,7 @@ export function initHandTrackerBackdrop(canvas) {
             tipTarget = [cx + headSeg.b.x * sc, cy + headSeg.b.y * sc, cz + (penDown ? 0 : -0.22)];
             sparkHead.position.set(tipTarget[0], tipTarget[1], tipTarget[2]);
             sparkMat.opacity = writing && penDown ? 0.96 : 0.0;
-            sparkMat.color.set(isPaper ? "#c8331b" : "#ffffff");
+            sparkMat.color.set(isPaper ? "#8f6520" : "#e8e3d6");
           } else {
             trailGeo.setDrawRange(0, 0);
             sparkMat.opacity = 0;
@@ -269,7 +269,7 @@ export function initHandTrackerBackdrop(canvas) {
           }
         }
         trailMat.opacity = trailVis * (isPaper ? 0.92 : 0.98);
-        trailMat.color.set(isPaper ? "#c8331b" : "#7ff6ff");
+        trailMat.color.set(isPaper ? "#8f6520" : "#c49a52");
         trailMatGlow.opacity = trailVis * (isPaper ? 0.25 : 0.52);
 
         const target = POSES[writing ? "point" : poseName] || POSES.wave;
@@ -340,7 +340,7 @@ export function initHandTrackerBackdrop(canvas) {
         pp.needsUpdate = true;
 
         pMat.uniforms.uTime.value = t;
-        pMat.uniforms.uInside.value.set(isPaper ? "#c8331b" : "#ff7338");
+        pMat.uniforms.uInside.value.set(isPaper ? "#8f6520" : "#c49a52");
         pMat.uniforms.uOutside.value.set(isPaper ? "#16150f" : "#68f0ff");
         pMat.uniforms.uStar.value.set(isPaper ? "#2c2a24" : "#eef3fa");
         pMat.uniforms.uAlpha.value = isPaper ? 0.72 : 1.0;

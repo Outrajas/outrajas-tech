@@ -8,7 +8,7 @@
  *   - Lower scroll: Deep Chunk Extraction Gate slabs (cyan clean / amber deflected)
  */
 
-import { getLocal } from "./storage.js?v=252";
+import { getLocal } from "./storage.js?v=253";
 
 function mulberry32(seed) {
   let a = seed;
@@ -142,7 +142,7 @@ export function initKonnektBackdrop(canvas) {
 
       const nGeo = new THREE.SphereGeometry(0.15, 22, 22);
       const nMeshes = gNodes.map((n) => {
-        const col = n.tier === 0 ? 0xff5a1f : n.tier === 1 ? 0xeee9da : 0x4dbbcc;
+        const col = n.tier === 0 ? 0xc49a52 : n.tier === 1 ? 0xe8e3d6 : 0x9ca3aa;
         const m = new THREE.Mesh(nGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.95 }));
         m.position.set(n.x, n.y, n.z);
         m.scale.setScalar(n.tier === 0 ? 1.95 : n.tier === 1 ? 1.30 : 0.88);
@@ -151,7 +151,7 @@ export function initKonnektBackdrop(canvas) {
       });
       // Soft concentric ring halo around core Company hubs for unmistakable sci-fi hierarchy
       const haloGeo = new THREE.RingGeometry(0.36, 0.40, 32);
-      const haloMat = new THREE.MeshBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0.38, side: THREE.DoubleSide });
+      const haloMat = new THREE.MeshBasicMaterial({ color: 0xc49a52, transparent: true, opacity: 0.34, side: THREE.DoubleSide });
       const halos = gNodes.slice(0, CORE_N).map((n) => {
         const h = new THREE.Mesh(haloGeo, haloMat);
         h.position.set(n.x, n.y, n.z);
@@ -167,7 +167,7 @@ export function initKonnektBackdrop(canvas) {
       const eGeo = new THREE.BufferGeometry();
       eGeo.setAttribute("position", new THREE.BufferAttribute(ePos, 3));
       // Quiet, clean architectural graph - NO jumping dots, NO frantic blinking beads!
-      const eMat = new THREE.LineBasicMaterial({ color: 0x4dbbcc, transparent: true, opacity: 0.22 });
+      const eMat = new THREE.LineBasicMaterial({ color: 0x9ca3aa, transparent: true, opacity: 0.22 });
       graphGroup.add(new THREE.LineSegments(eGeo, eMat));
 
       // 3) Clean Deep Chunk Processing Stream + Vertical Extraction Gate
@@ -179,7 +179,7 @@ export function initKonnektBackdrop(canvas) {
         const isKeep = rng() > 0.34;
         const m = new THREE.Mesh(
           chunkGeo,
-          new THREE.MeshBasicMaterial({ color: isKeep ? 0x4dbbcc : 0xff5a1f, transparent: true, opacity: 0.85 }),
+          new THREE.MeshBasicMaterial({ color: isKeep ? 0x9ca3aa : 0xc49a52, transparent: true, opacity: 0.80 }),
         );
         m.userData = {
           phase: i / CHUNK_N,
@@ -192,7 +192,7 @@ export function initKonnektBackdrop(canvas) {
         return m;
       });
       const gateGeo = new THREE.EdgesGeometry(new THREE.PlaneGeometry(0.03, 5.2));
-      const gateMat = new THREE.LineBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0.85 });
+      const gateMat = new THREE.LineBasicMaterial({ color: 0xc49a52, transparent: true, opacity: 0.78 });
       chunkGroup.add(new THREE.LineSegments(gateGeo, gateMat));
 
       const resize = () => {
@@ -252,9 +252,9 @@ export function initKonnektBackdrop(canvas) {
         nMeshes.forEach((m) => { m.material.opacity = graphVis * (isPaper ? 0.78 : 0.96); });
         halos.forEach((h) => { h.lookAt(camera.position); });
         haloMat.opacity = graphVis * 0.35;
-        haloMat.color.set(isPaper ? "#c8331b" : "#ff5a1f");
+        haloMat.color.set(isPaper ? "#8f6520" : "#c49a52");
         eMat.opacity = graphVis * (isPaper ? 0.14 : 0.22);
-        eMat.color.set(isPaper ? "#16150f" : "#4dbbcc");
+        eMat.color.set(isPaper ? "#171612" : "#9ca3aa");
 
         chunkGroup.visible = chunkVis > 0.02;
         chunks.forEach((ch) => {

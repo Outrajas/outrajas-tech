@@ -273,12 +273,12 @@ export function mountBlobGraph({ canvas, nodes, selectedId, onSelect }) {
     if (paper) {
       if (status === "shipped") return "#1b6b63";
       if (status === "pivot") return "#8c5a12";
-      if (status === "nogo") return "#c8331b";
+      if (status === "nogo") return "#8e3f2d";
       return "#16150f";
     }
-    if (status === "shipped") return "#4dbbcc";
+    if (status === "shipped") return "#9ca3aa";
     if (status === "pivot") return "#d4af37";
-    if (status === "nogo") return "#ff5a1f";
+    if (status === "nogo") return "#b86e56";
     return "#eee9da";
   };
 
@@ -304,8 +304,8 @@ export function mountBlobGraph({ canvas, nodes, selectedId, onSelect }) {
     sim.forEach((s) => {
       if (s.tier !== 0) return;
       const g = ctx.createRadialGradient(s.x, s.y, 4, s.x, s.y, 110);
-      g.addColorStop(0, isPaper ? "rgba(200,51,27,0.06)" : "rgba(77,187,204,0.09)");
-      g.addColorStop(0.55, isPaper ? "rgba(22,21,15,0.02)" : "rgba(255,90,31,0.035)");
+      g.addColorStop(0, isPaper ? "rgba(143,101,32,0.06)" : "rgba(156,163,170,0.07)");
+      g.addColorStop(0.55, isPaper ? "rgba(23,22,18,0.02)" : "rgba(196,154,82,0.035)");
       g.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -354,10 +354,10 @@ export function mountBlobGraph({ canvas, nodes, selectedId, onSelect }) {
       ctx.moveTo(a.x, a.y);
       ctx.quadraticCurveTo(cx, cy, b.x, b.y);
       if (lit) {
-        ctx.strokeStyle = isPaper ? "rgba(200,51,27,0.9)" : "rgba(255,90,31,0.9)";
+        ctx.strokeStyle = isPaper ? "rgba(143,101,32,0.88)" : "rgba(196,154,82,0.88)";
         ctx.lineWidth = 2.1;
       } else if (near) {
-        ctx.strokeStyle = isPaper ? "rgba(22,21,15,0.28)" : "rgba(77,187,204,0.42)";
+        ctx.strokeStyle = isPaper ? "rgba(23,22,18,0.28)" : "rgba(156,163,170,0.38)";
         ctx.lineWidth = 1.05;
       } else {
         ctx.strokeStyle = isSoft
@@ -371,7 +371,7 @@ export function mountBlobGraph({ canvas, nodes, selectedId, onSelect }) {
     // Subtle cursor lens glow
     if (mx > 0 && my > 0 && mx < w && my < h) {
       const lg = ctx.createRadialGradient(mx, my, 4, mx, my, lensR * 0.62);
-      lg.addColorStop(0, isPaper ? "rgba(200,51,27,0.08)" : "rgba(255,90,31,0.09)");
+      lg.addColorStop(0, isPaper ? "rgba(143,101,32,0.08)" : "rgba(196,154,82,0.08)");
       lg.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = lg;
       ctx.beginPath();

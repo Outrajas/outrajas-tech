@@ -11,7 +11,7 @@
  *   - Adapts cleanly to Space / Paper vibes and Lite / Full perf toggle
  */
 
-import { getLocal, getSession, setSession } from "./storage.js?v=252";
+import { getLocal, getSession, setSession } from "./storage.js?v=253";
 
 export function initFluidBackground(canvas) {
   if (!canvas) return { setVibe() {}, setCalm() {} };
@@ -75,12 +75,12 @@ export function initFluidBackground(canvas) {
       return v;
     }
 
-    // Cosine palette for smooth thin-film iridescence
+    // Muted Obsidian, Graphite, Silver-Slate & Warm Pearl palette (zero neon/rainbow)
     vec3 iridescence(float t) {
-      vec3 a = vec3(0.55, 0.58, 0.72);
-      vec3 b = vec3(0.45, 0.42, 0.40);
-      vec3 c = vec3(1.0, 1.0, 1.0);
-      vec3 d = vec3(0.02, 0.14, 0.34); // cool cyan-cobalt + pearl + warm coral/amber glints
+      vec3 a = vec3(0.42, 0.42, 0.41);
+      vec3 b = vec3(0.18, 0.17, 0.14);
+      vec3 c = vec3(0.75, 0.75, 0.75);
+      vec3 d = vec3(0.08, 0.10, 0.16);
       return a + b * cos(6.28318 * (c * t + d));
     }
 
@@ -133,19 +133,19 @@ export function initFluidBackground(canvas) {
       float phase = wp.x * 0.55 + warp * 1.15 + t * 0.45 + scrollShift * 0.5 + pull * 2.2;
       vec3 iri = iridescence(phase);
 
-      // Add warm orange-amber accent glint echoing outrajas.tech #ff5a1f
-      vec3 warmGlint = vec3(1.0, 0.38, 0.14);
-      iri = mix(iri, warmGlint, smoothstep(0.58, 0.92, sin(phase * 3.1) * 0.5 + 0.5) * 0.28);
+      // Subtle brushed-brass glint echoing Obsidian & Brass (#c49a52)
+      vec3 brassGlint = vec3(0.768, 0.604, 0.322);
+      iri = mix(iri, brassGlint, smoothstep(0.60, 0.94, sin(phase * 2.8) * 0.5 + 0.5) * 0.34);
 
-      vec3 darkCol = mix(vec3(0.05, 0.06, 0.09), iri, 0.88) * (body1 * 0.48 + body2 * 0.32)
-                   + (iri * 0.85 + vec3(0.95, 0.97, 1.0) * 0.38) * spec * 0.58;
+      vec3 darkCol = mix(vec3(0.043, 0.047, 0.055), iri, 0.78) * (body1 * 0.42 + body2 * 0.28)
+                   + (iri * 0.72 + vec3(0.90, 0.88, 0.83) * 0.26) * spec * 0.42;
 
-      // Archival Paper mode: soft smoky ink & vermilion watercolor ribbon
-      vec3 paperTint = mix(vec3(0.09, 0.11, 0.14), vec3(0.78, 0.20, 0.11), smoothstep(0.35, 0.85, warp));
-      vec3 paperCol = mix(vec3(0.925, 0.918, 0.886), paperTint, glassMask * 0.22);
+      // Archival Paper mode: soft smoky graphite & antique-brass watercolor ribbon
+      vec3 paperTint = mix(vec3(0.16, 0.16, 0.15), vec3(0.56, 0.40, 0.13), smoothstep(0.35, 0.88, warp));
+      vec3 paperCol = mix(vec3(0.941, 0.929, 0.902), paperTint, glassMask * 0.20);
 
       vec3 col = mix(darkCol, paperCol, uPaper);
-      float alpha = mix(clamp(glassMask * 0.62 * uIntensity, 0.0, 0.62), clamp(glassMask * 0.28 * uIntensity, 0.0, 0.30), uPaper);
+      float alpha = mix(clamp(glassMask * 0.48 * uIntensity, 0.0, 0.48), clamp(glassMask * 0.22 * uIntensity, 0.0, 0.24), uPaper);
 
       // Subtle scanline/grain dither to prevent gradient banding
       float grain = (hash(vUv * uRes + uTime) - 0.5) * 0.025;

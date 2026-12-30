@@ -1,8 +1,8 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=252";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=253";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 import { initArchiveStage } from "./archive_stage.js";
-import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=252";
+import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=253";
 
 initSiteShell();
 

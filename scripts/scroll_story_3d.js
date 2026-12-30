@@ -9,7 +9,7 @@
  *   04 (0.68 -> 1.00): 11,600 blazing barycentric star particles form the THICK sculpted
  *                      MANO-style organic hand first; whisper-faint contour lines fade in last!
  */
-import { getLocal } from "./storage.js?v=252";
+import { getLocal } from "./storage.js?v=253";
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { buildHandwritingSegments } from "./cursive_font.js";
 
@@ -174,7 +174,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         frameMats.push(mat);
 
         const bMat = new THREE.LineBasicMaterial({
-          color: i % 3 === 0 ? 0xff5a1f : 0x4dbbcc,
+          color: i % 3 === 0 ? 0xc49a52 : 0x9ca3aa,
           transparent: true,
           opacity: 0.28,
         });
@@ -237,7 +237,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
 
       const nGeo = new THREE.SphereGeometry(0.16, 22, 22);
       const nMeshes = gNodes.map((n) => {
-        const col = n.tier === 0 ? 0xff5a1f : n.tier === 1 ? 0xeee9da : 0x4dbbcc;
+        const col = n.tier === 0 ? 0xc49a52 : n.tier === 1 ? 0xe8e3d6 : 0x9ca3aa;
         const m = new THREE.Mesh(nGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0 }));
         m.position.set(n.x, n.y, n.z);
         m.scale.setScalar(n.tier === 0 ? 1.85 : n.tier === 1 ? 1.25 : 0.82);
@@ -245,7 +245,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         return m;
       });
       const haloGeo = new THREE.RingGeometry(0.38, 0.42, 32);
-      const haloMat = new THREE.MeshBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0, side: THREE.DoubleSide });
+      const haloMat = new THREE.MeshBasicMaterial({ color: 0xc49a52, transparent: true, opacity: 0, side: THREE.DoubleSide });
       const halos = gNodes.slice(0, CORE_N).map((n) => {
         const h = new THREE.Mesh(haloGeo, haloMat);
         h.position.set(n.x, n.y, n.z);
@@ -259,7 +259,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
       });
       const eGeo = new THREE.BufferGeometry();
       eGeo.setAttribute("position", new THREE.BufferAttribute(ePos, 3));
-      const eMat = new THREE.LineBasicMaterial({ color: 0x4dbbcc, transparent: true, opacity: 0 });
+      const eMat = new THREE.LineBasicMaterial({ color: 0x9ca3aa, transparent: true, opacity: 0 });
       graphGroup.add(new THREE.LineSegments(eGeo, eMat));
 
       // ---- ACT 04: TWO Mirrored Particle MANO Hands Slowly Writing Both Cursive Lines ----
@@ -281,7 +281,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         const geo = new THREE.BufferGeometry();
         geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(segs.length * 6), 3));
         geo.setDrawRange(0, 0);
-        const mat = new THREE.LineBasicMaterial({ color: 0x7ff6ff, transparent: true, opacity: 0.96 });
+        const mat = new THREE.LineBasicMaterial({ color: 0xc49a52, transparent: true, opacity: 0.90 });
         const glowMat = new THREE.LineBasicMaterial({ color: 0xff6a2b, transparent: true, opacity: 0.48 });
         const line = new THREE.LineSegments(geo, mat);
         const glow = new THREE.LineSegments(geo, glowMat);
@@ -368,7 +368,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         depthWrite: false,
         blending: THREE.AdditiveBlending,
         uniforms: {
-          uInside: { value: new THREE.Color("#ff7338") },
+          uInside: { value: new THREE.Color("#c49a52") },
           uOutside: { value: new THREE.Color("#68f0ff") },
           uStarTint: { value: new THREE.Color("#e8eef9") },
           uColorMix: { value: 0.0 },
@@ -504,9 +504,9 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         nMeshes.forEach((m) => { m.material.opacity = graphVis * (isPaper ? 0.82 : 0.96); });
         halos.forEach((h) => { h.lookAt(camera.position); });
         haloMat.opacity = graphVis * 0.36;
-        haloMat.color.set(isPaper ? "#c8331b" : "#ff5a1f");
+        haloMat.color.set(isPaper ? "#8f6520" : "#c49a52");
         eMat.opacity = graphVis * (isPaper ? 0.16 : 0.24);
-        eMat.color.set(isPaper ? "#16150f" : "#4dbbcc");
+        eMat.color.set(isPaper ? "#171612" : "#9ca3aa");
 
         if (hudCtx && hudCanvas) {
           const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -528,7 +528,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
               if (placed.some((b) => Math.abs(b.x - lx) < 160 && Math.abs(b.y - ly) < 42)) continue;
               placed.push({ x: lx, y: ly });
 
-              const colAccent = item.node % 2 === 0 ? (isPaper ? `rgba(200,51,27,${alpha * 0.85})` : `rgba(255,90,31,${alpha * 0.85})`) : (isPaper ? `rgba(22,21,15,${alpha * 0.72})` : `rgba(77,187,204,${alpha * 0.85})`);
+              const colAccent = item.node % 2 === 0 ? (isPaper ? `rgba(143,101,32,${alpha * 0.85})` : `rgba(196,154,82,${alpha * 0.82})`) : (isPaper ? `rgba(23,22,18,${alpha * 0.72})` : `rgba(156,163,170,${alpha * 0.78})`);
               const colText = isPaper ? `rgba(22,21,15,${alpha * 0.94})` : `rgba(238,233,218,${alpha * 0.94})`;
               const colSub = isPaper ? `rgba(70,68,61,${alpha * 0.85})` : `rgba(180,178,168,${alpha * 0.80})`;
 
@@ -602,8 +602,8 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
           const writing = localDt <= dur;
           tr.spark.position.set(tip[0], tip[1], tip[2]);
           tr.spark.material.opacity = writing && hd.pen ? 0.96 : 0;
-          tr.spark.material.color.set(isPaper ? "#c8331b" : "#ffffff");
-          tr.mat.color.set(isPaper ? "#c8331b" : "#7ff6ff");
+          tr.spark.material.color.set(isPaper ? "#8f6520" : "#e8e3d6");
+          tr.mat.color.set(isPaper ? "#8f6520" : "#c49a52");
           tr.mat.opacity = smoothstep(0.68, 0.80, smoothP) * (isPaper ? 0.92 : 0.96);
           tr.glowMat.color.set(isPaper ? "#16150f" : "#ff6a2b");
           tr.glowMat.opacity = smoothstep(0.68, 0.80, smoothP) * (isPaper ? 0.20 : 0.48);
@@ -718,7 +718,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         pp.needsUpdate = true;
 
         pMat.uniforms.uTime.value = t;
-        pMat.uniforms.uInside.value.set(isPaper ? "#c8331b" : "#ff7338");
+        pMat.uniforms.uInside.value.set(isPaper ? "#8f6520" : "#c49a52");
         pMat.uniforms.uOutside.value.set(isPaper ? "#16150f" : "#68f0ff");
         pMat.uniforms.uStarTint.value.set(isPaper ? "#2c2a24" : "#eef3fa");
         pMat.blending = isPaper ? THREE.NormalBlending : THREE.AdditiveBlending;

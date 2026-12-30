@@ -1,4 +1,4 @@
-import { initSiteShell, qs, qsa, esc } from "./site.js?v=252";
+import { initSiteShell, qs, qsa, esc } from "./site.js?v=253";
 
 const shell = initSiteShell();
 const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
