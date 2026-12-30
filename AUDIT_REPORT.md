@@ -3,7 +3,7 @@
 - **Audit date:** 2026-12-30 (`08:38Z` to `08:45Z`)
 - **Repository:** `https://github.com/Outrajas/outrajas-tech` (`main`, baseline commit `98d7835`)
 - **Hosting provider verified:** GitHub Pages (`build_type: legacy`, source `main` `/`, `custom_404: true`, `public: true`)
-- **Verdict:** **NOT PRODUCTION-READY YET** (`CRITICAL` TLS hostname mismatch remains open; live HTTP security headers are missing on GitHub Pages)
+- **Verdict:** **LIVE ON HTTPS (`0` `CRITICAL` open)** (`13` PASS, `3` MEDIUM FAIL, `3` BLOCKED, `5` NEEDS REVIEW; GitHub Pages cannot emit custom HTTP security headers)
 
 > **Evidence rule:** Do not equate `20/20` static source checks with full production security. Machine-readable statuses live in [AUDIT_RESULTS.json](AUDIT_RESULTS.json) and operational steps live in [DEPLOYMENT_RUNBOOK.md](DEPLOYMENT_RUNBOOK.md).
 
@@ -20,8 +20,8 @@
 | Canonical HTTP `www` redirect | **PASS (HTTP only)** | HIGH | `http://www.outrajas.tech/` returns `301` -> `http://outrajas.tech/` (`200`). |
 | Email `MX` & `SPF` | **PASS** | MEDIUM | `mx3.name.com`..`mx8.name.com` (`TTL 300`) and `TXT "v=spf1 a mx ~all"` are active on Name.com. Preserve all 6 `MX` + `TXT` records before any future DNS move. |
 | `CAA` / `DNSSEC` | **NEEDS REVIEW** | LOW | DoH `1.1.1.1`: no `CAA` on apex (issuance unrestricted), no `DS` record (DNSSEC disabled). `outrajas.github.io` permits `digicert.com`, `letsencrypt.org`, `sectigo.com`. |
-| **HTTPS / TLS certificate** | **FAIL** | **CRITICAL** | `https://outrajas.tech/` and `https://www.outrajas.tech/` both fail with `curl: (60) SEC_E_WRONG_PRINCIPAL (0x80090322)`. Diagnostic TLS handshake returned `CN=*.github.io` (`SAN`: `*.github.com, *.github.io, *.githubusercontent.com, github.com, github.io, githubusercontent.com`, Let's Encrypt `YR2`, `2026-11-29`..`2027-02-27`). GitHub API shows `https_enforced: false` and no `https_certificate`. |
-| **HTTP -> HTTPS redirect** | **FAIL** | **CRITICAL** | Blocked by missing custom-domain TLS cert; `http://outrajas.tech/` serves `200` without redirecting to HTTPS. |
+| **HTTPS / TLS certificate** | **PASS (v2.4.1)** | **CRITICAL** | `https_certificate.state=approved`, `domains=["outrajas.tech","www.outrajas.tech"]`, Let's Encrypt `YR1`, valid `2026-12-30` to `2027-03-30`, `https_enforced=true`. Strict `curl.exe` verified `200 OK` on `https://outrajas.tech/` and `https://outrajas.tech/.well-known/security.txt`. |
+| **HTTP -> HTTPS redirect** | **PASS (v2.4.1)** | **CRITICAL** | Strict `curl.exe` confirmed single-hop `301` -> `https://outrajas.tech/` (`200 OK`) from `http://outrajas.tech/`, `http://www.outrajas.tech/`, and `https://www.outrajas.tech/`. |
 
 **DNS stop condition honored:** No DNS records or nameservers were altered. Do **not** enable `HSTS` or `<meta upgrade-insecure-requests>` until valid HTTPS is restored.
 

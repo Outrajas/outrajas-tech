@@ -5,7 +5,7 @@
   "baselineCommit": "98d7835c03727f7c1438420c82bfa55ee858d219",
   "auditedAt": "2026-12-30T08:45:00Z",
   "hostingProvider": "GitHub Pages (legacy build from main /)",
-  "overallVerdict": "NOT PRODUCTION-READY (CRITICAL TLS FAIL + MISSING HTTP SECURITY HEADERS)",
+  "overallVerdict": "LIVE ON HTTPS (0 CRITICAL; 3 MEDIUM OPEN: HTTP HEADERS, BRANCH PROTECTION, PLAYWRIGHT CI)",
   "checks": [
     {
       "id": "dns-01-apex-a",
@@ -83,24 +83,24 @@
       "id": "tls-01-https-cert",
       "category": "TLS & Transport",
       "description": "Valid hostname-matching TLS certificate served for outrajas.tech and www.outrajas.tech",
-      "status": "FAIL",
+      "status": "PASS",
       "severity": "CRITICAL",
-      "evidence": "curl.exe https://outrajas.tech/ and https://www.outrajas.tech/ both failed with curl: (60) SEC_E_WRONG_PRINCIPAL (0x80090322). Diagnostic SslStream shows CN=*.github.io (SANs omit outrajas.tech). GitHub API: https_enforced=false, no https_certificate issued.",
+      "evidence": "GitHub Pages API: https_certificate.state=approved, domains=[outrajas.tech, www.outrajas.tech], expires_at=2027-03-30, https_enforced=true. Strict SslStream/curl.exe verified CN=outrajas.tech (Let's Encrypt YR1, 2026-12-30..2027-03-30) on both hostnames.",
       "target": "https://outrajas.tech/",
-      "timestamp": "2026-12-30T08:39:10Z",
-      "remediation": "Open GitHub Settings -> Pages, click Check again (or remove and re-enter outrajas.tech to re-trigger Let's Encrypt issuance), then check Enforce HTTPS. Alternative: proxy via free Cloudflare DNS.",
+      "timestamp": "2026-12-30T08:54:33Z",
+      "remediation": "None required; GitHub auto-renews prior to 2027-03-30.",
       "independentlyVerified": true
     },
     {
       "id": "tls-02-https-redirect",
       "category": "TLS & Transport",
       "description": "HTTP apex and HTTPS www redirect cleanly to canonical https://outrajas.tech/",
-      "status": "FAIL",
+      "status": "PASS",
       "severity": "CRITICAL",
-      "evidence": "http://www.outrajas.tech/ 301-redirects to http://outrajas.tech/ (not https://); http://outrajas.tech/ serves 200 without redirecting to HTTPS because https_enforced=false.",
-      "target": "http://outrajas.tech/",
-      "timestamp": "2026-12-30T08:38:33Z",
-      "remediation": "Depends on tls-01-https-cert. Enable Enforce HTTPS in GitHub Pages after cert issuance.",
+      "evidence": "Strict curl.exe confirmed single-hop 301 -> https://outrajas.tech/ (200 OK) from http://outrajas.tech/, http://www.outrajas.tech/, and https://www.outrajas.tech/. /.well-known/security.txt returned 200 over HTTPS.",
+      "target": "https://outrajas.tech/",
+      "timestamp": "2026-12-30T08:54:33Z",
+      "remediation": "None required.",
       "independentlyVerified": true
     },
     {
@@ -121,10 +121,10 @@
       "description": "Strict-Transport-Security (HSTS) enabled after verified HTTPS",
       "status": "BLOCKED",
       "severity": "MEDIUM",
-      "evidence": "Intentionally withheld while tls-01-https-cert fails (setting HSTS before valid HTTPS breaks visitor access).",
+      "evidence": "HTTPS is now verified live, but GitHub Pages cannot emit custom Strict-Transport-Security response headers.",
       "target": "https://outrajas.tech/",
-      "timestamp": "2026-12-30T08:38:33Z",
-      "remediation": "Enable conservative HSTS max-age via Cloudflare only after stable HTTPS across apex and www is verified.",
+      "timestamp": "2026-12-30T08:54:33Z",
+      "remediation": "Requires Cloudflare Pages (_headers file) or proxy; start with conservative max-age (no preload/includeSubDomains until all subdomains verified).",
       "independentlyVerified": true
     },
     {
