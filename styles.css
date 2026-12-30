@@ -5270,6 +5270,15 @@ body.modal-open { overflow: hidden; }
 }
 
 /* Certificates Modal Grid */
+.certs-group-heading {
+  margin: 14px 0 4px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
 .certs-modal-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

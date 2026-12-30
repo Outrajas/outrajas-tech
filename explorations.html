@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=32" />
+  <link rel="stylesheet" href="./styles.css?v=33" />
 </head>
 <body class="has-cinema-stage has-boundless-page has-archive-split explorations-grid-page">
   <a class="skip-link" href="#expMain">Skip to explorations and active work</a>
@@ -107,7 +107,7 @@
       <article class="ed-side-media" id="certs-preview">
         <div class="ed-pane-head">
           <h2>Certificates</h2>
-          <span class="ed-meta">7 verified credentials</span>
+          <span class="ed-meta">6 minor, 1 standalone technical</span>
         </div>
         <button type="button" class="astro-preview-window certs-preview-window" id="openCertsModal" aria-haspopup="dialog" aria-controls="certsWindowModal">
           <span class="astro-win-chrome" aria-hidden="true">
@@ -125,7 +125,7 @@
             <span>Open window viewer with verification links</span>
           </span>
         </button>
-        <p class="ed-caption muted-txt">Six courses from Gies College of Business (University of Illinois Urbana-Champaign) for my Digital Marketing minor, plus IBM Databases and SQL for Data Science with Python.</p>
+        <p class="ed-caption muted-txt">Six UIUC Gies College of Business courses for my Digital Marketing minor, plus one separate standalone IBM technical certificate (Databases and SQL for Data Science with Python, not part of the minor).</p>
       </article>
     </section>
 
@@ -215,10 +215,10 @@
       </div>
     </section>
 
-    <!-- DIGITAL MARKETING MINOR COURSES LEDGER -->
+    <!-- DIGITAL MARKETING MINOR & SEPARATE TECHNICAL CREDENTIALS -->
     <section class="ed-ledger-section" id="courses" aria-labelledby="coursesTitle">
       <div class="ed-pane-head ed-pane-head-lg">
-        <h2 id="coursesTitle">Minor &amp; Technical Coursework Credentials</h2>
+        <h2 id="coursesTitle">Digital Marketing Minor Coursework</h2>
         <button type="button" class="editorial-link ed-inline-btn" id="openCertsModalInline">Open certificate viewer</button>
       </div>
       <div class="cred-ledger">
@@ -252,9 +252,13 @@
           <p>UIUC Gies (Oct 2026). Tactical cross-channel campaign execution, SEO/SEM, content planning, and performance measurement.</p>
           <a class="editorial-link" href="https://coursera.org/verify/BYCJK8XKX8VV" target="_blank" rel="noopener noreferrer">Verify</a>
         </div>
+      </div>
+
+      <h3 class="certs-group-heading">Standalone Technical Certificate (separate from minor)</h3>
+      <div class="cred-ledger">
         <div class="cred-row">
           <span class="cred-label">Databases &amp; SQL with Python</span>
-          <p>IBM (Apr 2026). Relational database design, DDL/DML queries, joins, aggregates, sub-queries, and programmatic Python DB-API access in notebooks.</p>
+          <p>IBM (Apr 2026). Independent technical certification, not part of the Digital Marketing minor: relational database design, DDL/DML queries, joins, aggregates, sub-queries, and Python DB-API access in notebooks.</p>
           <a class="editorial-link" href="https://coursera.org/verify/BEAEVVY3ZMPK" target="_blank" rel="noopener noreferrer">Verify</a>
         </div>
       </div>
@@ -378,7 +382,8 @@
         <button type="button" class="astro-modal-close" id="closeCertsModal" aria-label="Close certificates window">Close (ESC)</button>
       </header>
       <div class="astro-modal-body">
-        <p class="astro-modal-note muted-txt">Six courses from the University of Illinois Urbana-Champaign (Gies College of Business) supporting my Digital Marketing minor, plus IBM Databases and SQL for Data Science with Python. Every certificate links directly to Coursera verification.</p>
+        <p class="astro-modal-note muted-txt">Two separate groups: six UIUC Gies College of Business courses for my Digital Marketing minor, and one standalone IBM technical certificate unrelated to the minor.</p>
+        <h3 class="certs-group-heading">Digital Marketing Minor (UIUC Gies, 6 courses)</h3>
         <div class="certs-modal-grid">
           <figure class="cert-tile">
             <img data-src="./assets/certs/cert_uiuc_revolution.jpg" alt="Coursera certificate: The Digital Marketing Revolution (UIUC)" />
@@ -404,9 +409,12 @@
             <img data-src="./assets/certs/cert_uiuc_marketing_digital_world.jpg" alt="Coursera certificate: Marketing in a Digital World (UIUC)" />
             <figcaption><strong>Marketing in a Digital World</strong><span>UIUC Gies, Apr 20, 2026</span><a class="editorial-link" href="https://coursera.org/verify/J1C87XWM81KU" target="_blank" rel="noopener noreferrer">Verify on Coursera</a></figcaption>
           </figure>
+        </div>
+        <h3 class="certs-group-heading">Standalone Technical Certificate (IBM, separate from minor)</h3>
+        <div class="certs-modal-grid">
           <figure class="cert-tile">
             <img data-src="./assets/certs/cert_ibm_sql_python.jpg" alt="Coursera certificate: Databases and SQL for Data Science with Python (IBM)" />
-            <figcaption><strong>Databases &amp; SQL with Python</strong><span>IBM, Apr 20, 2026</span><a class="editorial-link" href="https://coursera.org/verify/BEAEVVY3ZMPK" target="_blank" rel="noopener noreferrer">Verify on Coursera</a></figcaption>
+            <figcaption><strong>Databases &amp; SQL with Python</strong><span>IBM, Apr 20, 2026 (independent technical certificate)</span><a class="editorial-link" href="https://coursera.org/verify/BEAEVVY3ZMPK" target="_blank" rel="noopener noreferrer">Verify on Coursera</a></figcaption>
           </figure>
         </div>
       </div>
@@ -418,6 +426,6 @@
     <span><a class="editorial-link" href="./audit.html">Security &amp; Status</a>, <a class="editorial-link" href="./index.html">Home</a></span>
   </footer>
 
-  <script type="module" src="./scripts/explorations_page.js?v=254"></script>
+  <script type="module" src="./scripts/explorations_page.js?v=255"></script>
 </body>
 </html>
