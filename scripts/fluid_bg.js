@@ -11,7 +11,7 @@
  *   - Adapts cleanly to Space / Paper vibes and Lite / Full perf toggle
  */
 
-import { getLocal, getSession, setSession } from "./storage.js?v=251";
+import { getLocal, getSession, setSession } from "./storage.js?v=252";
 
 export function initFluidBackground(canvas) {
   if (!canvas) return { setVibe() {}, setCalm() {} };

@@ -1,8 +1,8 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=251";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=252";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 import { initArchiveStage } from "./archive_stage.js";
-import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=251";
+import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=252";
 
 initSiteShell();
 
@@ -131,7 +131,7 @@ function renderArchive() {
         const nodes = buildAllGraphNodes(p);
         const cleanTl = (p.timeline || []).filter((t) => t.kind !== "git-day");
         const tl = (cleanTl.length ? cleanTl : (p.timeline || []))
-          .slice(0, 6)
+          .slice(0, 10)
           .map((t) => {
             const plain = (t.steps || []).find((s) => !/^\s*\[[0-9a-f]{7,}\]/i.test(s));
             return `<div class="mini-tl-row">
@@ -141,6 +141,7 @@ function renderArchive() {
           })
           .join("");
         const tests = (p.tests || [])
+          .slice(0, 10)
           .map(
             (t) => `<div class="mini-test-row">
               <span class="res-badge res-${esc(t.result)} mono">${esc(t.result)}</span>

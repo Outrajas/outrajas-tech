@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=28" />
+  <link rel="stylesheet" href="./styles.css?v=29" />
 </head>
 <body class="has-cinema-stage">
   <a class="skip-link" href="#premier">Skip to projects</a>
@@ -179,8 +179,9 @@
               <time class="mono accent-txt">Jun - Jul 2025</time>
             </header>
             <p class="exp-role">AI/ML Intern · Remote</p>
-            <p class="exp-mini-copy">Applied ML pipelines: data preprocessing, model experimentation, evaluation, and lightweight deployment integration into application workflows.</p>
-            <p class="exp-nda mono muted-txt">Proprietary details omitted under NDA.</p>
+            <p class="exp-mini-copy">Worked on applied machine learning and AI application development across data preprocessing, cleaning, model experimentation, offline evaluation, and pipeline integration workflows.</p>
+            <p class="exp-mini-copy">Explored practical deployment trade-offs for lightweight models, tested how ML components interface cleanly with application-level code, and debugged edge cases when moving from experimental notebooks into usable software systems.</p>
+            <p class="exp-nda mono muted-txt">Internal datasets, proprietary features, and implementation specifics omitted under NDA.</p>
           </div>
         </article>
 
@@ -191,24 +192,38 @@
               <h4>Astronomy Club</h4>
               <time class="mono accent-txt">MIT Manipal</time>
             </header>
-            <p class="exp-mini-copy">Management Committee. Deep-sky stacking (Sequator), noise averaging &amp; junior workshops. <a class="text-link-subtle mono" href="./explorations.html#astro">Gallery →</a></p>
+            <p class="exp-role">Management Committee Member</p>
+            <p class="exp-mini-copy">Focused on computational imaging and deep-sky long-exposure astrophotography: aligning multi-frame exposures with Sequator, balancing signal-to-noise ratio against sensor readout and light-pollution noise, and post-processing stacked results. Mentored junior members on night-sky geometry, capture planning, and stacking workflows, and helped organize an astrophotography and image-stacking workshop. <a class="text-link-subtle mono" href="./explorations.html#astro">View Gallery →</a></p>
           </div>
           <div class="exp-mini-item">
             <header class="exp-mini-head">
-              <h4>Ada Dramatics</h4>
+              <h4>Ada Dramatics Club</h4>
               <time class="mono accent-txt">Aug 2023 - Dec 2024</time>
             </header>
-            <p class="exp-mini-copy">Management Committee. Operations, mentoring &amp; stage performances at Unmaad (IIM-B) and Revels (MIT).</p>
+            <p class="exp-role">Management Committee · 1st - 2nd Year</p>
+            <p class="exp-mini-copy">Supported club operations, rehearsal logistics, and stage production coordination while guiding and mentoring junior members through collaborative script and performance work. Represented the club on stage at <strong>Unmaad</strong> (IIM Bangalore) and <strong>Revels</strong> (MIT Manipal), balancing technical execution under live deadlines with team coordination.</p>
           </div>
         </article>
 
         <article class="exp-mini-col">
           <h3 class="col-label mono">Stack &amp; Compute</h3>
           <dl class="stack-dl stack-dl-compact">
-            <div><dt>Languages</dt><dd>Python, C++, Java, JS/TS, SQL, R</dd></div>
-            <div><dt>ML / CV</dt><dd>PyTorch, TFLite, MANO, OpenCV, LangGraph, Qdrant</dd></div>
-            <div><dt>Systems</dt><dd>FastAPI, Spring Boot, SQLite, Oracle SQL, Playwright</dd></div>
-            <div><dt>Compute</dt><dd>Kaggle (2x T4, 30h/wk), Colab, Groq API, Ollama</dd></div>
+            <div>
+              <dt>Languages</dt>
+              <dd>Python (ML, scraping &amp; tooling), C++ (algorithms &amp; systems), Java (Spring Boot ERP), JavaScript/TypeScript (interactive WebGL &amp; UIs), SQL, and R for statistical coursework.</dd>
+            </div>
+            <div>
+              <dt>ML / CV</dt>
+              <dd>PyTorch, TFLite, NumPy, MANO parametric hand models, OpenCV geometric pipelines, LangGraph agent workflows, and Qdrant vector retrieval for RAG experimentation.</dd>
+            </div>
+            <div>
+              <dt>Systems</dt>
+              <dd>FastAPI, Spring Boot, SQLite audit ledgers, Oracle SQL normalized schemas, Playwright headless testing, pytest suites, GitHub Actions CI, and strict static CSP hardening.</dd>
+            </div>
+            <div>
+              <dt>Compute</dt>
+              <dd>Kaggle (2x T4, 30h/wk free quota) for batched GPU runs, Google Colab (T4) for quick prototyping, Groq API for fast low-latency LLM extraction, and local Ollama fallback.</dd>
+            </div>
           </dl>
         </article>
       </div>
@@ -228,20 +243,31 @@
         </ul>
       </div>
       <div class="contact-ledger-h">
-        <div class="cl-card">
-          <span class="mono accent-txt">Personal Email</span>
+        <div class="cl-card cl-card-preferred">
+          <div class="cl-card-head mono">
+            <span class="accent-txt">Personal Email</span>
+            <span class="cl-pref-badge">Preferred</span>
+          </div>
           <a class="cl-val" href="mailto:ojasapratim@gmail.com">ojasapratim@gmail.com</a>
-          <button class="btn copy-btn cl-copy" type="button" data-copy="ojasapratim@gmail.com"><span class="copy-state">Copy</span></button>
+          <p class="cl-card-note muted-txt">Fastest inbox for internships, collaborations, and direct outreach.</p>
+          <button class="btn btn-accent copy-btn cl-copy" type="button" data-copy="ojasapratim@gmail.com"><span class="copy-state">Copy Preferred</span></button>
         </div>
         <div class="cl-card">
-          <span class="mono accent-txt">Domain Email</span>
+          <div class="cl-card-head mono">
+            <span class="muted-txt">Domain Email</span>
+            <span class="cl-alt-badge">Secondary</span>
+          </div>
           <a class="cl-val" href="mailto:ojas@outrajas.tech">ojas@outrajas.tech</a>
+          <p class="cl-card-note muted-txt">Custom domain alias (forwarding setup; use Gmail for urgent notes).</p>
           <button class="btn copy-btn cl-copy" type="button" data-copy="ojas@outrajas.tech"><span class="copy-state">Copy</span></button>
         </div>
         <div class="cl-card">
-          <span class="mono accent-txt">Phone</span>
+          <div class="cl-card-head mono">
+            <span class="muted-txt">Phone &amp; CV</span>
+          </div>
           <a class="cl-val mono" href="tel:+916266324349">+91 6266324349</a>
-          <a class="btn btn-accent cl-copy" href="./resume.html"><span>Resume PDF →</span></a>
+          <p class="cl-card-note muted-txt">Direct phone or view the latest single-page resume in-browser.</p>
+          <a class="btn cl-copy" href="./resume.html"><span>Resume PDF →</span></a>
         </div>
       </div>
       <span class="sr-only" id="copyStatus" aria-live="polite"></span>
@@ -253,6 +279,6 @@
     <span><a href="./audit.html">Security &amp; Status</a> · Zero trackers</span>
   </footer>
 
-  <script type="module" src="./scripts/home.js?v=251"></script>
+  <script type="module" src="./scripts/home.js?v=252"></script>
 </body>
 </html>

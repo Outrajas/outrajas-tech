@@ -1,3 +1,3 @@
-import { initSiteShell } from "./site.js?v=251";
+import { initSiteShell } from "./site.js?v=252";
 
 initSiteShell();

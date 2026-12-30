@@ -4734,3 +4734,62 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .osint-ticker-track { animation: none; }
 }
+
+/* ---------- V2.7: Preferred Email Emphasis & Reading Ticker Variants ---------- */
+.cl-card-preferred {
+  border-color: var(--accent);
+  background: rgba(255, 90, 31, 0.08);
+}
+[data-vibe="paper"] .cl-card-preferred {
+  background: rgba(200, 51, 27, 0.07);
+}
+.cl-card-head {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cl-pref-badge {
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+.cl-alt-badge {
+  padding: 2px 7px;
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-muted);
+  font-size: 9.5px;
+}
+.cl-card-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.reading-ticker-track {
+  animation-duration: 38s;
+}
+.read-tag-arch,
+.read-tag-scaling,
+.read-tag-generative,
+.read-tag-alignment {
+  border-color: rgba(255, 90, 31, 0.45);
+  color: var(--accent);
+}
+.read-tag-ssl-vision,
+.read-tag-vision,
+.read-tag-geometry,
+.read-tag-sequence,
+.read-tag-systems {
+  border-color: rgba(130, 170, 255, 0.38);
+  color: var(--ink-dim);
+}
+.exp-mini-copy + .exp-mini-copy { margin-top: 6px; }
+.stack-dl-compact dd { line-height: 1.46; }

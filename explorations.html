@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=28" />
+  <link rel="stylesheet" href="./styles.css?v=29" />
 </head>
 <body class="has-cinema-stage has-boundless-page has-archive-split explorations-grid-page">
   <a class="skip-link" href="#expMain">Skip to explorations and active work</a>
@@ -104,28 +104,18 @@
         </button>
       </article>
 
-      <!-- 02. ACTIVELY READING (CIRCULATING IN GROUPS OF 5) -->
+      <!-- 02. ACTIVELY READING (CIRCULATING TICKER) -->
       <article class="bento-card bento-reading-card" id="reading-now">
         <div class="bento-head">
           <span class="mono accent-txt">02 · Actively Reading</span>
-          <span class="mono muted-txt" id="readingGroupMeta">Group 1 / 3 · 5 Topics</span>
+          <button type="button" class="ticker-btn mono" id="readingPause" aria-pressed="false">Pause</button>
         </div>
-        <div class="reading-card-top">
-          <h2 class="bento-title" id="readingGroupTitle">Foundations &amp; Inference</h2>
-          <div class="ticker-controls mono" role="group" aria-label="Reading rotation controls">
-            <button type="button" class="ticker-btn" id="readingPrev" aria-label="Previous group of 5 topics">←</button>
-            <button type="button" class="ticker-btn" id="readingPause" aria-pressed="false">Pause</button>
-            <button type="button" class="ticker-btn" id="readingNext" aria-label="Next group of 5 topics">→</button>
-          </div>
+        <h2 class="bento-title">ML Research &amp; Model Architecture</h2>
+        <p class="bento-lead-sm"><strong>Motivation:</strong> I want to work on advanced ML research and build model architectures from first principles, so I keep reading papers, derivations, and low-level implementations continuously until I catch up with current frontier developments.</p>
+        <div class="osint-ticker-viewport" id="readingViewport" aria-label="Circulating list of ML research and model architecture topics">
+          <ul class="osint-ticker-track reading-ticker-track" id="readingTrack"></ul>
         </div>
-        <ul class="reading-deck" id="readingDeck" aria-live="polite">
-          <li><span class="mono accent-txt">01</span><div><strong>Spectral Theory &amp; SVD</strong><span>Low-rank geometry, conditioning &amp; numerical stability.</span></div></li>
-          <li><span class="mono accent-txt">02</span><div><strong>Fisher Info &amp; Cramer-Rao</strong><span>Variance bounds, MLE efficiency &amp; shrinkage.</span></div></li>
-          <li><span class="mono accent-txt">03</span><div><strong>Convex Duality &amp; KKT</strong><span>Proximal optimization &amp; constrained objectives.</span></div></li>
-          <li><span class="mono accent-txt">04</span><div><strong>Reverse-Mode Autograd</strong><span>Vector-Jacobian products &amp; float64 grad checks.</span></div></li>
-          <li><span class="mono accent-txt">05</span><div><strong>Epistemology &amp; Falsifiability</strong><span>Sealed evaluation sets &amp; valid evidence standards.</span></div></li>
-        </ul>
-        <div class="reading-dots" id="readingDots" role="tablist" aria-label="Select reading group"></div>
+        <p class="bento-foot-note mono muted-txt">Hover to pause · Reading queue spans attention kernels, MoE, SSMs, diffusion/flow matching, SSL world models, RLVR post-training, and roofline-aware GPU systems.</p>
       </article>
 
       <!-- 03. OSINT & AI AUTOMATION (CIRCULATING TOOL LIST) -->
@@ -135,7 +125,7 @@
           <button type="button" class="ticker-btn mono" id="osintPause" aria-pressed="false">Pause</button>
         </div>
         <h2 class="bento-title">Recon &amp; Intelligence Tooling</h2>
-        <p class="bento-lead-sm">Exploring how open-source intelligence tools pair with LLMs for automated entity resolution, corroboration, and noise filtering across public sources only.</p>
+        <p class="bento-lead-sm"><strong>Motivation:</strong> Building Konnekt pulled me into mass data processing, cross-web clue hunts, and identity consistency. I am experimenting with how OSINT tools pair with AI agents to automate public information search, accumulation, deduplication, and structured processing.</p>
         <div class="osint-ticker-viewport" id="osintViewport" aria-label="Circulating list of OSINT and AI automation tools">
           <ul class="osint-ticker-track" id="osintTrack"></ul>
         </div>
@@ -255,6 +245,6 @@
     <span><a href="./audit.html">Security &amp; Status</a> · <a href="./index.html">← Home</a></span>
   </footer>
 
-  <script type="module" src="./scripts/explorations_page.js?v=251"></script>
+  <script type="module" src="./scripts/explorations_page.js?v=252"></script>
 </body>
 </html>

@@ -9,8 +9,8 @@
  *      through the project's REAL architecture[] stages with Play/Pause, Speed (1×/1.5×),
  *      progress scrubber, and clickable stage chips.
  */
-import { esc } from "./site.js?v=251";
-import { getLocal } from "./storage.js?v=251";
+import { esc } from "./site.js?v=252";
+import { getLocal } from "./storage.js?v=252";
 
 export function renderDemoShell(proj) {
   const demo = proj.demo;

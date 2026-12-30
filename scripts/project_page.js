@@ -1,10 +1,10 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=251";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=252";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
 import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
-import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=251";
+import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=252";
 
 const slug = document.body.dataset.project;
 let sceneCtrl = null;
@@ -71,7 +71,7 @@ function renderTimeline(proj) {
   // Show a clean, plain-language milestone timeline (raw git commit-days removed)
   const cleanAll = (proj.timeline || []).filter((item) => item.kind !== "git-day");
   const all = cleanAll.length ? cleanAll : (proj.timeline || []);
-  const items = all.slice(0, timelineLimit);
+  const items = all.slice(0, 10);
 
   const listHtml = items.length
     ? items
@@ -95,25 +95,19 @@ function renderTimeline(proj) {
         .join("")
     : `<p class="empty-note mono">No milestones logged yet.</p>`;
 
-  const moreBtn =
-    all.length > timelineLimit
-      ? `<button class="btn wl-more" type="button" id="tlMoreBtn">Show all ${all.length} milestones</button>`
-      : "";
-
   return `
     <div class="tl-spine">${listHtml}</div>
-    ${moreBtn}
   `;
 }
 
 function renderTests(proj) {
+  const recent = (proj.tests || []).slice(0, 10);
   const counts = { pass: 0, fail: 0, partial: 0 };
-  proj.tests.forEach((t) => { counts[t.result] = (counts[t.result] || 0) + 1; });
-  const all = proj.tests.filter((t) => testFilter === "all" || t.result === testFilter);
-  const items = all.slice(0, testLimit);
+  recent.forEach((t) => { counts[t.result] = (counts[t.result] || 0) + 1; });
+  const items = recent.filter((t) => testFilter === "all" || t.result === testFilter);
 
   const filterHtml = [
-    ["all", `All (${proj.tests.length})`],
+    ["all", `All (${recent.length})`],
     ["pass", `Pass (${counts.pass})`],
     ["fail", `Fail (${counts.fail})`],
     ["partial", `Partial (${counts.partial})`],
@@ -137,15 +131,10 @@ function renderTests(proj) {
         .join("")
     : `<tr><td colspan="4" class="empty-note mono">No tests match "${esc(testFilter)}".</td></tr>`;
 
-  const moreBtn =
-    all.length > testLimit
-      ? `<button class="btn wl-more" type="button" id="testMoreBtn">Show all ${all.length} tests</button>`
-      : "";
-
   return `
     <div class="sub-toolbar">
-      <div class="filter-row" role="group" aria-label="Filter tests">${filterHtml}</div>
-      <span class="mono muted-txt">${items.length} / ${all.length}</span>
+      <div class="filter-row" role="group" aria-label="Filter latest 10 checks">${filterHtml}</div>
+      <span class="mono muted-txt">Latest ${items.length} / ${recent.length}</span>
     </div>
     <div class="table-scroll">
       <table class="test-table">
@@ -153,7 +142,6 @@ function renderTests(proj) {
         <tbody>${rowsHtml}</tbody>
       </table>
     </div>
-    ${moreBtn}
   `;
 }
 
@@ -391,10 +379,10 @@ function render(proj) {
     <section class="boundless-logs">
       <div class="subtabs" role="tablist" aria-label="Project progress">
         <button class="subtab ${activeSubTab === "timeline" ? "is-active" : ""}" role="tab" aria-selected="${activeSubTab === "timeline"}" data-subtab="timeline">
-          Progress Timeline
+          Progress Timeline <span class="mono">${Math.min(10, (proj.timeline || []).filter((i) => i.kind !== "git-day").length || (proj.timeline || []).length)}</span>
         </button>
         <button class="subtab ${activeSubTab === "tests" ? "is-active" : ""}" role="tab" aria-selected="${activeSubTab === "tests"}" data-subtab="tests">
-          Key Checks <span class="mono">${proj.tests.length}</span>
+          Key Checks <span class="mono">${Math.min(10, (proj.tests || []).length)}</span>
         </button>
       </div>
       <div class="subtab-body">${subBody}</div>
@@ -437,12 +425,7 @@ function render(proj) {
     render(proj);
   }));
   qsa("[data-subtab]", rootEl).forEach((b) => b.addEventListener("click", () => { activeSubTab = b.dataset.subtab; render(proj); }));
-  qsa("[data-tl-filter]", rootEl).forEach((b) => b.addEventListener("click", () => { timelineFilter = b.dataset.tlFilter; timelineLimit = 10; render(proj); }));
-  qsa("[data-test-filter]", rootEl).forEach((b) => b.addEventListener("click", () => { testFilter = b.dataset.testFilter; testLimit = 10; render(proj); }));
-  qsa("[data-wl-type]", rootEl).forEach((b) => b.addEventListener("click", () => { worklogType = b.dataset.wlType; worklogLimit = 10; render(proj); }));
-  qs("#tlMoreBtn", rootEl)?.addEventListener("click", () => { timelineLimit = proj.timeline.length; render(proj); });
-  qs("#testMoreBtn", rootEl)?.addEventListener("click", () => { testLimit = proj.tests.length; render(proj); });
-  qs("#wlMoreBtn", rootEl)?.addEventListener("click", () => { worklogLimit += 30; render(proj); });
+  qsa("[data-test-filter]", rootEl).forEach((b) => b.addEventListener("click", () => { testFilter = b.dataset.testFilter; render(proj); }));
 
   const wlSearch = qs("#wlSearch", rootEl);
   if (wlSearch) {
@@ -462,7 +445,7 @@ function render(proj) {
     const [res, bakedSync, cfgRes] = await Promise.all([
       fetch(`./data/projects/${slug}.json?v=32`),
       loadLiveSync(),
-      fetch("./data/site_config.json?v=251").catch(() => null),
+      fetch("./data/site_config.json?v=252").catch(() => null),
     ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const baseProj = await res.json();

@@ -8,7 +8,7 @@
  *   - Automatically disabled on touch devices (pointer: coarse) and Calm / reduced-motion mode
  */
 
-import { getLocal } from "./storage.js?v=251";
+import { getLocal } from "./storage.js?v=252";
 
 export function initBlackHoleAura() {
   const coarse = window.matchMedia("(pointer: coarse)").matches;
