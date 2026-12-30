@@ -10,8 +10,7 @@
  *                      MANO-style organic hand first; whisper-faint contour lines fade in last!
  */
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
-import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
-import { buildParticleBucket, createGlassPaintOverlay } from "./bucket_splash.js";
+import { buildHandwritingSegments } from "./cursive_font.js";
 
 export const ACTS = [
   {
@@ -262,26 +261,60 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
       const eMat = new THREE.LineBasicMaterial({ color: 0x4dbbcc, transparent: true, opacity: 0 });
       graphGroup.add(new THREE.LineSegments(eGeo, eMat));
 
-      // ---- ACT 04: TWO Mirrored Particle MANO Hands + Paint Bucket Splash on Glass Wall ----
+      // ---- ACT 04: TWO Mirrored Particle MANO Hands Slowly Writing Both Cursive Lines ----
       const sculptedHand = buildSculptedHand(THREE, 0.092);
       scene.add(sculptedHand.group);
       const sculptedHandLeft = buildSculptedHand(THREE, 0.092);
       scene.add(sculptedHandLeft.group);
 
-      const bucket = buildParticleBucket(THREE);
-      bucket.setOpacity(0, vibe);
-      scene.add(bucket.group);
-
-      const splashOverlay = createGlassPaintOverlay({
-        THREE,
-        parent: trackEl.querySelector(".story-pin") || trackEl,
-        phrase: DEFAULT_HAND_PHRASE,
-        bandYFrac: 0.28,
-      });
-      let act4Splashed = false;
-      let bucketVis = 0;
-      let curCurls = [...POSES.grasp.curls];
-      let smoothR = { x: 1.12, y: -0.42 }, smoothL = { x: -1.12, y: -0.42 };
+      function buildDualTrail(text) {
+        const segs = buildHandwritingSegments(THREE, text, 1.0, { singleLine: true });
+        let minX = 999, maxX = -999, minY = 999, maxY = -999;
+        for (const s of segs) {
+          if (!s.pen) continue;
+          minX = Math.min(minX, s.a.x, s.b.x);
+          maxX = Math.max(maxX, s.a.x, s.b.x);
+          minY = Math.min(minY, s.a.y, s.b.y);
+          maxY = Math.max(maxY, s.a.y, s.b.y);
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(segs.length * 6), 3));
+        geo.setDrawRange(0, 0);
+        const mat = new THREE.LineBasicMaterial({ color: 0x7ff6ff, transparent: true, opacity: 0.96 });
+        const glowMat = new THREE.LineBasicMaterial({ color: 0xff6a2b, transparent: true, opacity: 0.48 });
+        const line = new THREE.LineSegments(geo, mat);
+        const glow = new THREE.LineSegments(geo, glowMat);
+        glow.position.set(0.018, -0.018, -0.015);
+        scene.add(line);
+        scene.add(glow);
+        const spark = new THREE.Mesh(
+          new THREE.SphereGeometry(0.068, 14, 14),
+          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }),
+        );
+        scene.add(spark);
+        return {
+          segs,
+          geo,
+          mat,
+          glowMat,
+          spark,
+          w: Math.max(0.01, maxX - minX),
+          h: Math.max(0.01, maxY - minY),
+          cx: (minX + maxX) * 0.5,
+          cy: (minY + maxY) * 0.5,
+          dispose() {
+            geo.dispose(); mat.dispose(); glowMat.dispose();
+            spark.geometry.dispose(); spark.material.dispose();
+          },
+        };
+      }
+      const trail1 = buildDualTrail("hello im ojas");
+      const trail2 = buildDualTrail("welcome to my base of operations!");
+      let act4WriteStart = null;
+      let curCurlsL = [...POSES.wave.curls];
+      let curCurlsR = [...POSES.wave.curls];
+      let smoothL = { x: -1.85, y: -0.35 };
+      let smoothR = { x: 1.85, y: -0.35 };
 
       // ---- 11,600 Blazing Barycentric Hand Particles + Cosmic Spiral Vortex ----
       const P_COUNT = 11600;
@@ -520,68 +553,121 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
           }
         }
 
-        // Act 04: Hands materialize FIRST -> bucket appears calmly between them -> heave paint -> squeegee wipes away all excess leaving ONLY handwritten cursive words!
+        // Act 04: Both hands materialize FIRST -> pause calmly -> Left writes Line 1 & Right writes Line 2 slowly together!
         const isWide = window.innerWidth > 900;
-        if (handMatPhase >= 0.94 && !act4Splashed) {
-          act4Splashed = true;
-          splashOverlay.start(t);
-        } else if (smoothP < 0.62 && act4Splashed) {
-          act4Splashed = false;
-          splashOverlay.clear();
+        const viewHalfH = Math.tan((48 * Math.PI) / 360) * 7.6;
+        const viewHalfW = viewHalfH * camera.aspect;
+        const targetSpan = viewHalfW * (isWide ? 1.52 : 1.68);
+        // Scale Line 2 to span ~76% of the viewport width; match Line 1 letter height identically!
+        const scale2 = targetSpan / trail2.w;
+        const scale1 = scale2 * (trail2.h / trail1.h);
+        const yLine1 = isWide ? 1.62 : 1.46;
+        const yLine2 = isWide ? 0.78 : 0.68;
+        const czText = 0.65;
+
+        if (handMatPhase >= 0.92 && act4WriteStart === null) {
+          act4WriteStart = t;
+        } else if (smoothP < 0.62 && act4WriteStart !== null) {
+          act4WriteStart = null;
+          trail1.geo.setDrawRange(0, 0);
+          trail2.geo.setDrawRange(0, 0);
+          trail1.spark.material.opacity = 0;
+          trail2.spark.material.opacity = 0;
         }
-        const sState = splashOverlay.update(t, vibe);
-        const handsReadyForBucket = handMatPhase >= 0.80;
-        const holdingBucket = (!sState.active && handsReadyForBucket) || (sState.active && !sState.released);
-        const targetBucket = holdingBucket
-          ? smoothstep(0.80, 0.96, handMatPhase)
-          : (sState.active ? Math.max(0, 1 - sState.impact * 1.6) * smoothstep(0.80, 0.96, handMatPhase) : 0);
-        bucketVis += (targetBucket - bucketVis) * 0.12;
-        bucket.setOpacity(bucketVis, vibe);
 
-        const targetPose = holdingBucket ? POSES.grasp : POSES.wave;
-        for (let i = 0; i < 5; i += 1) curCurls[i] += (targetPose.curls[i] - curCurls[i]) * 0.10;
-        const joints = computeHandJoints(curCurls, targetPose.spread, t, holdingBucket ? 0.0 : waveAmp);
-        const hScale = isWide ? 0.96 : Math.max(0.56, Math.min(0.76, window.innerWidth / 460));
-        const swingY = -sState.windup * 0.24 + sState.heave * 0.44;
-        const swingZ = -sState.windup * 0.42 + sState.heave * 0.85;
-        // Start slightly tilted forward (+0.28) so the glowing paint pool inside is clearly visible!
-        const tiltX = 0.28 - sState.windup * 0.36 + sState.heave * 1.18;
+        function updateTrail(tr, sc, dt, delay, dur, yCenter) {
+          const localDt = dt - delay;
+          if (act4WriteStart === null || localDt < 0) {
+            tr.geo.setDrawRange(0, 0);
+            tr.spark.material.opacity = 0;
+            return { writing: false, tip: null };
+          }
+          const frac = Math.max(0, Math.min(1, localDt / dur));
+          const count = Math.max(1, Math.min(tr.segs.length, Math.floor(frac * tr.segs.length)));
+          const arr = tr.geo.getAttribute("position");
+          let vPtr = 0;
+          for (let i = 0; i < count; i += 1) {
+            const s = tr.segs[i];
+            if (!s.pen) continue;
+            arr.setXYZ(vPtr, (s.a.x - tr.cx) * sc, yCenter + (s.a.y - tr.cy) * sc, czText);
+            arr.setXYZ(vPtr + 1, (s.b.x - tr.cx) * sc, yCenter + (s.b.y - tr.cy) * sc, czText);
+            vPtr += 2;
+          }
+          arr.needsUpdate = true;
+          tr.geo.setDrawRange(0, vPtr);
+          const hd = tr.segs[count - 1];
+          const tip = [(hd.b.x - tr.cx) * sc, yCenter + (hd.b.y - tr.cy) * sc, czText];
+          const writing = localDt <= dur;
+          tr.spark.position.set(tip[0], tip[1], tip[2]);
+          tr.spark.material.opacity = writing && hd.pen ? 0.96 : 0;
+          tr.spark.material.color.set(isPaper ? "#c8331b" : "#ffffff");
+          tr.mat.color.set(isPaper ? "#c8331b" : "#7ff6ff");
+          tr.mat.opacity = smoothstep(0.68, 0.80, smoothP) * (isPaper ? 0.92 : 0.96);
+          tr.glowMat.color.set(isPaper ? "#16150f" : "#ff6a2b");
+          tr.glowMat.opacity = smoothstep(0.68, 0.80, smoothP) * (isPaper ? 0.20 : 0.48);
+          return { writing, tip };
+        }
 
-        // Exact clean cradle spacing so fingertips hug outer bucket wall with zero poke-through
-        const spreadX = holdingBucket ? (isWide ? 1.42 : 0.92) : (isWide ? 1.98 : 1.04);
-        const targetRY = (holdingBucket ? -0.78 : -0.48) + swingY;
-        const targetLX = -spreadX;
-        const targetRX = spreadX;
-        smoothR.x += (targetRX - smoothR.x) * 0.12;
-        smoothR.y += (targetRY - smoothR.y) * 0.12;
-        smoothL.x += (targetLX - smoothL.x) * 0.12;
-        smoothL.y += (targetRY - smoothL.y) * 0.12;
+        const dtWrite = act4WriteStart === null ? -1 : t - act4WriteStart;
+        // Stagger softly so both hands write calmly without overlapping in center
+        const w1 = updateTrail(trail1, scale1, dtWrite, 0.35, 3.8, yLine1);
+        const w2 = updateTrail(trail2, scale2, dtWrite, 1.35, 4.8, yLine2);
 
-        sculptedHand.group.position.set(smoothR.x, smoothR.y, swingZ);
-        sculptedHand.group.rotation.set(
-          holdingBucket ? 0.16 + tiltX * 0.25 : -mouseY * 0.20 + 0.08,
-          holdingBucket ? -0.34 : -0.26 + mouseX * 0.35 + Math.sin(t * 0.35) * 0.12,
-          holdingBucket ? 0.42 : Math.sin(t * 2.1) * 0.13,
-        );
-        sculptedHand.group.scale.set(hScale, hScale, hScale);
+        const poseL = w1.writing ? POSES.point : POSES.wave;
+        const poseR = w2.writing ? POSES.point : POSES.wave;
+        for (let i = 0; i < 5; i += 1) {
+          curCurlsL[i] += (poseL.curls[i] - curCurlsL[i]) * 0.10;
+          curCurlsR[i] += (poseR.curls[i] - curCurlsR[i]) * 0.10;
+        }
+        const jointsL = computeHandJoints(curCurlsL, poseL.spread, t, w1.writing ? 0.0 : waveAmp);
+        const jointsR = computeHandJoints(curCurlsR, poseR.spread, t, w2.writing ? 0.0 : waveAmp);
+        const hScale = isWide ? 0.92 : Math.max(0.56, Math.min(0.76, window.innerWidth / 460));
 
-        sculptedHandLeft.group.position.set(smoothL.x, smoothL.y, swingZ);
+        // Left mirrored hand writes Line 1 ("hello im ojas")
+        let tLX = isWide ? -1.95 : -0.95;
+        let tLY = isWide ? -0.45 : -0.25;
+        let tLZ = 0.0;
+        if (w1.writing && w1.tip) {
+          const tipL = jointsL[8];
+          // Left hand has scale.x = -hScale, so fingertip X offset is negated
+          tLX = w1.tip[0] + tipL[0] * hScale;
+          tLY = w1.tip[1] - tipL[1] * hScale;
+          tLZ = w1.tip[2] - tipL[2] * hScale - 0.12;
+        }
+        smoothL.x += (tLX - smoothL.x) * (w1.writing ? 0.18 : 0.07);
+        smoothL.y += (tLY - smoothL.y) * (w1.writing ? 0.18 : 0.07);
+        sculptedHandLeft.group.position.set(smoothL.x, smoothL.y, tLZ);
         sculptedHandLeft.group.rotation.set(
-          holdingBucket ? 0.16 + tiltX * 0.25 : -mouseY * 0.20 + 0.08,
-          holdingBucket ? 0.34 : 0.26 + mouseX * 0.35 - Math.sin(t * 0.35) * 0.12,
-          holdingBucket ? -0.42 : -Math.sin(t * 2.1) * 0.13,
+          w1.writing ? -0.10 : -mouseY * 0.20 + 0.08,
+          w1.writing ? 0.06 : 0.26 + mouseX * 0.35 - Math.sin(t * 0.35) * 0.12,
+          w1.writing ? 0.0 : -Math.sin(t * 2.1) * 0.13,
         );
         sculptedHandLeft.group.scale.set(-hScale, hScale, hScale);
 
-        // Bucket centered cleanly ABOVE/BETWEEN both palms with unobstructed rim & paint pool
-        bucket.group.position.set(0, (smoothL.y + smoothR.y) * 0.5 + 0.72, swingZ + 0.18);
-        bucket.group.rotation.set(tiltX, Math.sin(t * 0.5) * 0.04, 0);
-        bucket.group.scale.setScalar(isWide ? 0.96 : 0.68);
+        // Right hand writes Line 2 ("welcome to my base of operations!")
+        let tRX = isWide ? 1.95 : 0.95;
+        let tRY = isWide ? -0.45 : -0.25;
+        let tRZ = 0.0;
+        if (w2.writing && w2.tip) {
+          const tipR = jointsR[8];
+          tRX = w2.tip[0] - tipR[0] * hScale;
+          tRY = w2.tip[1] - tipR[1] * hScale;
+          tRZ = w2.tip[2] - tipR[2] * hScale - 0.12;
+        }
+        smoothR.x += (tRX - smoothR.x) * (w2.writing ? 0.18 : 0.07);
+        smoothR.y += (tRY - smoothR.y) * (w2.writing ? 0.18 : 0.07);
+        sculptedHand.group.position.set(smoothR.x, smoothR.y, tRZ);
+        sculptedHand.group.rotation.set(
+          w2.writing ? -0.10 : -mouseY * 0.20 + 0.08,
+          w2.writing ? -0.06 : -0.26 + mouseX * 0.35 + Math.sin(t * 0.35) * 0.12,
+          w2.writing ? 0.0 : Math.sin(t * 2.1) * 0.13,
+        );
+        sculptedHand.group.scale.set(hScale, hScale, hScale);
 
         const surfOpacity = smoothstep(0.82, 0.96, smoothP) * (isPaper ? 0.03 : 0.08);
         const wireOpacity = smoothstep(0.84, 0.98, smoothP) * (isPaper ? 0.06 : 0.048);
-        sculptedHand.update(joints, t, surfOpacity, wireOpacity, vibe);
-        sculptedHandLeft.update(joints, t, surfOpacity, wireOpacity, vibe);
+        sculptedHand.update(jointsR, t, surfOpacity, wireOpacity, vibe);
+        sculptedHandLeft.update(jointsL, t, surfOpacity, wireOpacity, vibe);
         sculptedHand.group.updateMatrixWorld();
         sculptedHandLeft.group.updateMatrixWorld();
         const hm = sculptedHand.group.matrixWorld.elements;
@@ -654,8 +740,8 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         nGeo.dispose(); haloGeo.dispose(); haloMat.dispose();
         eGeo.dispose(); eMat.dispose();
         pGeo.dispose(); pMat.dispose();
-        bucket.dispose();
-        splashOverlay.dispose();
+        trail1.dispose();
+        trail2.dispose();
         sculptedHandLeft.dispose();
         sculptedHand.dispose();
         renderer.dispose();
