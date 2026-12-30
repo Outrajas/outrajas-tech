@@ -1,5 +1,5 @@
-import { esc, safeUrl } from "./site.js?v=254";
-import { getLocal, setLocal } from "./storage.js?v=254";
+import { esc, safeUrl } from "./site.js?v=255";
+import { getLocal, setLocal } from "./storage.js?v=255";
 
 const LIVE_CACHE_PREFIX = "outrajas-gh-live-v1:";
 const LIVE_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes per visitor browser

@@ -9,39 +9,39 @@
  *   04 (0.68 -> 1.00): 11,600 blazing barycentric star particles form the THICK sculpted
  *                      MANO-style organic hand first; whisper-faint contour lines fade in last!
  */
-import { getLocal } from "./storage.js?v=254";
+import { getLocal } from "./storage.js?v=255";
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { buildHandwritingSegments } from "./cursive_font.js";
 
 export const ACTS = [
   {
     idx: 0,
-    label: "01 Ojas",
-    kicker: "OJAS APRATIM · MIT MANIPAL · GRADUATING MAY 2027",
+    label: "Ojas",
+    kicker: "Ojas Apratim, MIT Manipal, graduating May 2027",
     title: "Mathematics, ML & Software Systems.",
-    body: "B.Tech in Mathematics and Computing (CS Specialization) at Manipal Institute of Technology. Building instrumented AI pipelines, real-time 3D hand tracking, and verifiable systems from first principles.",
-    cta: { text: "Explore Konnekt →", href: "./konnekt.html" },
+    body: "B.Tech in Mathematics and Computing (CS Specialization) with a Minor Specialization in Digital Marketing at Manipal Institute of Technology. Building instrumented AI pipelines, real-time 3D hand tracking, and verifiable systems from first principles.",
+    cta: { text: "Explore Konnekt", href: "./konnekt.html" },
   },
   {
     idx: 1,
-    label: "02 Identity",
-    kicker: "KONNEKT · OSINT & ENRICHMENT",
+    label: "Identity",
+    kicker: "Konnekt, OSINT and enrichment",
     title: "Mapping identity from raw web.",
     body: "11,383 unique pages visited across 623 domain ledgers. Linking companies, roles, and verified evidence behind mandatory human review.",
-    cta: { text: "Inspect Entity Graph →", href: "./konnekt.html#decisions" },
+    cta: { text: "Inspect Entity Graph", href: "./konnekt.html#decisions" },
   },
   {
     idx: 2,
-    label: "03 Spatial",
-    kicker: "RESEARCH ARC · SYSTEMS TO GEOMETRY",
+    label: "Spatial",
+    kicker: "Research arc, systems to geometry",
     title: "Structured state at CPU speed.",
     body: "Consistent discipline across domains: noisy observations distilled into clean representations, low-latency pipelines, and verifiable benchmarks.",
-    cta: { text: "Built to Learn →", href: "./archive.html" },
+    cta: { text: "Built to Learn", href: "./archive.html" },
   },
   {
     idx: 3,
-    label: "04 GSFT",
-    kicker: "GSFT HAND TRACKER · LIVE LBS",
+    label: "GSFT",
+    kicker: "GSFT Hand Tracker, live LBS",
     title: "21-DOF organic skinning.",
     body: "~0.6-1 ms direct surface skinning, 21.59 fresh states/s on CPU, 36.78 ms read-to-display median. Active Gate 1: controlled webcam 3D dataset.",
     cta: { text: "Open Hand Tracker →", href: "./hand-tracker.html" },
