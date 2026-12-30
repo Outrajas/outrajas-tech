@@ -1,4 +1,5 @@
-import { esc, safeUrl } from "./site.js?v=240";
+import { esc, safeUrl } from "./site.js?v=250";
+import { getLocal, setLocal } from "./storage.js?v=250";
 
 const LIVE_CACHE_PREFIX = "outrajas-gh-live-v1:";
 const LIVE_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes per visitor browser
@@ -27,7 +28,7 @@ export async function loadLiveSync() {
 
 function readBrowserCache(key) {
   try {
-    const raw = localStorage.getItem(LIVE_CACHE_PREFIX + key);
+    const raw = getLocal(LIVE_CACHE_PREFIX + key);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || Date.now() - parsed.ts > LIVE_CACHE_TTL_MS) return null;
@@ -39,7 +40,7 @@ function readBrowserCache(key) {
 
 function writeBrowserCache(key, data) {
   try {
-    localStorage.setItem(LIVE_CACHE_PREFIX + key, JSON.stringify({ ts: Date.now(), data }));
+    setLocal(LIVE_CACHE_PREFIX + key, JSON.stringify({ ts: Date.now(), data }));
   } catch {}
 }
 
@@ -63,10 +64,8 @@ export async function getFreshRepoSync(slug, repoUrl, bakedDoc = null) {
     return liveTs >= bakedTs ? { ...baked, ...cached, totalCommits: Math.max(baked.totalCommits || 0, cached.totalCommits || 0) } : baked;
   }
 
-  try {
-    const until = Number(localStorage.getItem(RATE_LIMIT_KEY) || 0);
-    if (until > Date.now()) return baked;
-  } catch {}
+  const until = Number(getLocal(RATE_LIMIT_KEY, "0") || 0);
+  if (until > Date.now()) return baked;
 
   try {
     const base = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}`;
@@ -75,7 +74,7 @@ export async function getFreshRepoSync(slug, repoUrl, bakedDoc = null) {
       fetch(`${base}/commits?per_page=15`, { headers: { Accept: "application/vnd.github+json" } }),
     ]);
     if (metaRes.status === 403 || metaRes.status === 429 || commitsRes.status === 403 || commitsRes.status === 429) {
-      try { localStorage.setItem(RATE_LIMIT_KEY, String(Date.now() + RATE_LIMIT_COOLDOWN_MS)); } catch {}
+      setLocal(RATE_LIMIT_KEY, String(Date.now() + RATE_LIMIT_COOLDOWN_MS));
       return baked;
     }
     if (!metaRes.ok || !commitsRes.ok) return baked;

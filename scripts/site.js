@@ -1,6 +1,7 @@
 import { initFluidBackground } from "./fluid_bg.js";
 import { initBlackHoleAura } from "./blackhole.js";
-import { initPrivacyAnalytics } from "./analytics_hook.js?v=240";
+import { initPrivacyAnalytics } from "./analytics_hook.js?v=250";
+import { getLocal, setLocal } from "./storage.js?v=250";
 
 export const qs = (sel, root = document) => root.querySelector(sel);
 export const qsa = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -58,8 +59,8 @@ export function safeUrl(raw, fallback = "#") {
 export function initSiteShell({ onVibeChange, onCalmChange, skipFluid = false } = {}) {
   const root = document.documentElement;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const savedVibe = localStorage.getItem("outrajas-vibe") || "space";
-  const savedCalm = localStorage.getItem("outrajas-perf") === "calm" || reduced;
+  const savedVibe = getLocal("outrajas-vibe", "space") || "space";
+  const savedCalm = getLocal("outrajas-perf") === "calm" || reduced;
 
   root.setAttribute("data-vibe", savedVibe);
 
@@ -136,7 +137,7 @@ export function initSiteShell({ onVibeChange, onCalmChange, skipFluid = false } 
   const applyVibe = (next) => {
     currentVibe = next === "paper" ? "paper" : "space";
     root.setAttribute("data-vibe", currentVibe);
-    localStorage.setItem("outrajas-vibe", currentVibe);
+    setLocal("outrajas-vibe", currentVibe);
     if (vibeLabel) vibeLabel.textContent = currentVibe === "paper" ? "Paper" : "Space";
     if (metaTheme) metaTheme.setAttribute("content", currentVibe === "paper" ? "#eceae2" : "#0c0d0f");
     fluid.setVibe(currentVibe);
@@ -150,7 +151,7 @@ export function initSiteShell({ onVibeChange, onCalmChange, skipFluid = false } 
   const perfLabel = qs("#perfLabel");
   const applyCalm = (next) => {
     currentCalm = Boolean(next);
-    localStorage.setItem("outrajas-perf", currentCalm ? "calm" : "full");
+    setLocal("outrajas-perf", currentCalm ? "calm" : "full");
     if (perfLabel) perfLabel.textContent = currentCalm ? "Calm" : "Full";
     fluid.setCalm(currentCalm);
     blackHole.setCalm(currentCalm);

@@ -1,13 +1,13 @@
 {
-  "auditedAt": "2026-12-30T08:45:47Z",
+  "auditedAt": "2026-12-30T09:04:28Z",
   "schemaVersion": 2,
   "site": "outrajas.tech",
   "scopeNote": "Static repository audit only. Does NOT certify live HTTPS, HTTP response headers, or external hosting controls; see AUDIT_RESULTS.json for full evidence.",
-  "passed": 20,
-  "total": 20,
+  "passed": 23,
+  "total": 23,
   "pinnedDependencies": [
-    "pdfjs-dist@4.8.69",
-    "three@0.160.0"
+    "self-hosted: three@0.160.0",
+    "self-hosted: pdfjs-dist@4.8.69"
   ],
   "htmlPagesAudited": [
     "404.html",
@@ -20,7 +20,7 @@
     "resume.html",
     "step.html"
   ],
-  "jsModulesAudited": 21,
+  "jsModulesAudited": 22,
   "jsonFilesAudited": 10,
   "checks": [
     {
@@ -45,7 +45,7 @@
       "label": "All committed files under 50 MB GitHub limit",
       "status": "pass",
       "severity": "medium",
-      "detail": "124 files checked, max under 50 MB"
+      "detail": "135 files checked, max under 50 MB"
     },
     {
       "id": "secret_scan",
@@ -109,7 +109,7 @@
       "label": "Zero eval(), new Function(), document.write(), or javascript: URIs",
       "status": "pass",
       "severity": "high",
-      "detail": "0 unsafe sinks across 21 JS and 9 HTML files"
+      "detail": "0 unsafe sinks across 22 JS and 9 HTML files"
     },
     {
       "id": "no_mixed_content",
@@ -122,10 +122,10 @@
     {
       "id": "pinned_cdn",
       "category": "Supply Chain",
-      "label": "All external CDN packages pinned to exact semver",
+      "label": "All JS libraries pinned (self-hosted vendor/ or exact semver CDN)",
       "status": "pass",
       "severity": "high",
-      "detail": "Pinned: pdfjs-dist@4.8.69, three@0.160.0"
+      "detail": "0 external JS CDN imports (Three.js & PDF.js self-hosted)"
     },
     {
       "id": "json_valid",
@@ -165,7 +165,7 @@
       "label": "GitHub Actions pinned to full 40-char commit SHAs",
       "status": "pass",
       "severity": "high",
-      "detail": "All actions across 2 workflows SHA-pinned"
+      "detail": "All actions across 3 workflows SHA-pinned"
     },
     {
       "id": "audit_noindex",
@@ -182,6 +182,30 @@
       "status": "pass",
       "severity": "high",
       "detail": "safeUrl tests passed: 17/17"
+    },
+    {
+      "id": "storage_unit_test",
+      "category": "Reliability",
+      "label": "Guarded storage helpers handle denied access and quota errors",
+      "status": "pass",
+      "severity": "medium",
+      "detail": "storage tests passed: 12/12"
+    },
+    {
+      "id": "self_hosted_js",
+      "category": "Supply Chain",
+      "label": "Three.js and PDF.js self-hosted in vendor/ (script-src 'self')",
+      "status": "pass",
+      "severity": "medium",
+      "detail": "3/3 vendor bundles present locally; zero external JS CDN imports"
+    },
+    {
+      "id": "guarded_storage",
+      "category": "Reliability",
+      "label": "Zero unguarded direct localStorage/sessionStorage calls",
+      "status": "pass",
+      "severity": "medium",
+      "detail": "All browser storage routed through scripts/storage.js"
     }
   ],
   "githubPagesLimitations": [

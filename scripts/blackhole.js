@@ -8,12 +8,14 @@
  *   - Automatically disabled on touch devices (pointer: coarse) and Calm / reduced-motion mode
  */
 
+import { getLocal } from "./storage.js?v=250";
+
 export function initBlackHoleAura() {
   const coarse = window.matchMedia("(pointer: coarse)").matches;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (coarse) return { getPos: () => null, setCalm() {} };
 
-  let isCalm = reduced || localStorage.getItem("outrajas-perf") === "calm";
+  let isCalm = reduced || getLocal("outrajas-perf") === "calm";
 
   const aura = document.createElement("div");
   aura.className = "void-aura";

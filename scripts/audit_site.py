@@ -281,9 +281,9 @@ def run_audit() -> dict[str, Any]:
         checks,
         "pinned_cdn",
         "Supply Chain",
-        "All external CDN packages pinned to exact semver",
+        "All JS libraries pinned (self-hosted vendor/ or exact semver CDN)",
         not unpinned_cdn,
-        f"Pinned: {', '.join(sorted(cdn_pkgs))}" if not unpinned_cdn else f"Unpinned: {', '.join(unpinned_cdn)}",
+        f"Pinned CDN: {', '.join(sorted(cdn_pkgs))}" if cdn_pkgs else "0 external JS CDN imports (Three.js & PDF.js self-hosted)",
     )
 
     # 10. JSON validity + local asset integrity + em-dash hygiene
@@ -397,7 +397,7 @@ def run_audit() -> dict[str, Any]:
         severity="low",
     )
 
-    # 14. safeUrl() regression test harness via Node (when available)
+    # 14. safeUrl() and storage helper unit tests via Node (when available)
     node_bin = shutil.which("node")
     safeurl_script = ROOT / "scripts" / "test_safeurl.mjs"
     if node_bin and safeurl_script.exists():
@@ -412,6 +412,52 @@ def run_audit() -> dict[str, Any]:
             severity="high",
         )
 
+    storage_script = ROOT / "scripts" / "test_storage.mjs"
+    if node_bin and storage_script.exists():
+        proc_s = subprocess.run([node_bin, str(storage_script)], capture_output=True, text=True)
+        add_check(
+            checks,
+            "storage_unit_test",
+            "Reliability",
+            "Guarded storage helpers handle denied access and quota errors",
+            proc_s.returncode == 0,
+            (proc_s.stdout or proc_s.stderr).strip(),
+            severity="medium",
+        )
+
+    # 15. Self-hosted vendor JS libraries verified (zero external JS CDNs)
+    vendor_req = ["three-0.160.0.module.min.js", "pdf-4.8.69.min.mjs", "pdf-4.8.69.worker.min.mjs"]
+    missing_vendor = [f for f in vendor_req if not (ROOT / "vendor" / f).exists()]
+    add_check(
+        checks,
+        "self_hosted_js",
+        "Supply Chain",
+        "Three.js and PDF.js self-hosted in vendor/ (script-src 'self')",
+        not missing_vendor and not unpinned_cdn,
+        "3/3 vendor bundles present locally; zero external JS CDN imports" if (not missing_vendor and not unpinned_cdn) else f"Missing: {', '.join(missing_vendor)}",
+        severity="medium",
+    )
+
+    # 16. No unguarded bare localStorage/sessionStorage outside scripts/storage.js
+    bare_storage = []
+    for jsf in js_files:
+        if jsf.name in ("storage.js",):
+            continue
+        for i, ln in enumerate(jsf.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+            if ln.strip().startswith(("*", "//")):
+                continue
+            if re.search(r"\b(localStorage|sessionStorage)\.", ln):
+                bare_storage.append(f"{jsf.name}:{i}")
+    add_check(
+        checks,
+        "guarded_storage",
+        "Reliability",
+        "Zero unguarded direct localStorage/sessionStorage calls",
+        not bare_storage,
+        "All browser storage routed through scripts/storage.js" if not bare_storage else f"Unguarded: {', '.join(bare_storage)}",
+        severity="medium",
+    )
+
     passed = sum(1 for c in checks if c["status"] == "pass")
     total = len(checks)
     # NOTE: Intentionally omit a single "100/100 overall security score" because
@@ -423,7 +469,7 @@ def run_audit() -> dict[str, Any]:
         "scopeNote": "Static repository audit only. Does NOT certify live HTTPS, HTTP response headers, or external hosting controls; see AUDIT_RESULTS.json for full evidence.",
         "passed": passed,
         "total": total,
-        "pinnedDependencies": sorted(cdn_pkgs),
+        "pinnedDependencies": sorted(cdn_pkgs) if cdn_pkgs else ["self-hosted: three@0.160.0", "self-hosted: pdfjs-dist@4.8.69"],
         "htmlPagesAudited": [h.name for h in html_files],
         "jsModulesAudited": len(js_files),
         "jsonFilesAudited": len(json_files),

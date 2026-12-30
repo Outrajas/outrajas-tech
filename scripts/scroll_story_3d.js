@@ -9,6 +9,7 @@
  *   04 (0.68 -> 1.00): 11,600 blazing barycentric star particles form the THICK sculpted
  *                      MANO-style organic hand first; whisper-faint contour lines fade in last!
  */
+import { getLocal } from "./storage.js?v=250";
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { buildHandwritingSegments } from "./cursive_font.js";
 
@@ -75,7 +76,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
   if (!trackEl || !canvas) return { setVibe() {}, setCalm() {}, jumpToAct() {} };
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let isCalm = reduced || localStorage.getItem("outrajas-perf") === "calm";
+  let isCalm = reduced || getLocal("outrajas-perf") === "calm";
   let vibe = document.documentElement.getAttribute("data-vibe") || "space";
   let manualProgress = null;
   let curAct = -1;
@@ -104,7 +105,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
       return;
     }
     try {
-      const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js");
+      const THREE = await import("../vendor/three-0.160.0.module.min.js");
       if (isCalm) return;
 
       let pageEntries = [];

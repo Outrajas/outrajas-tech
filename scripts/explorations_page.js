@@ -1,4 +1,4 @@
-import { initSiteShell, qs, qsa, esc } from "./site.js?v=240";
+import { initSiteShell, qs, qsa, esc } from "./site.js?v=250";
 
 initSiteShell();
 
@@ -17,16 +17,32 @@ initSiteShell();
       img.src = img.getAttribute("data-src");
       img.removeAttribute("data-src");
     });
+    modal.querySelectorAll("video[data-lazy-video]").forEach((vid) => {
+      vid.querySelectorAll("source[data-src]").forEach((src) => {
+        src.src = src.getAttribute("data-src");
+        src.removeAttribute("data-src");
+      });
+      vid.load();
+    });
+  }
+
+  function setVideosPlaying(play) {
+    modal.querySelectorAll("video[data-lazy-video]").forEach((vid) => {
+      if (play) vid.play().catch(() => {});
+      else vid.pause();
+    });
   }
 
   function openModal() {
     hydrateMedia();
     modal.hidden = false;
     document.body.classList.add("modal-open");
+    setVideosPlaying(true);
     closeBtn?.focus();
   }
 
   function closeModal() {
+    setVideosPlaying(false);
     modal.hidden = true;
     document.body.classList.remove("modal-open");
     openBtn.focus();

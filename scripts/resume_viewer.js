@@ -1,4 +1,4 @@
-import { initSiteShell, qs, esc } from "./site.js?v=240";
+import { initSiteShell, qs, esc } from "./site.js?v=250";
 
 initSiteShell();
 
@@ -18,8 +18,8 @@ const pageLabel = qs("#pageLabel");
 const downloadBtn = qs("#downloadResumeBtn");
 const rawBtn = qs("#openRawResumeBtn");
 
-const PDFJS_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs";
-const PDFJS_WORKER_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs";
+const PDFJS_URL = "../vendor/pdf-4.8.69.min.mjs";
+const PDFJS_WORKER_URL = "./vendor/pdf-4.8.69.worker.min.mjs";
 
 let pdfDoc = null;
 let currentPage = 1;

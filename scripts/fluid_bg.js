@@ -11,12 +11,14 @@
  *   - Adapts cleanly to Space / Paper vibes and Lite / Full perf toggle
  */
 
+import { getLocal, getSession, setSession } from "./storage.js?v=250";
+
 export function initFluidBackground(canvas) {
   if (!canvas) return { setVibe() {}, setCalm() {} };
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let isCalm = reduced || localStorage.getItem("outrajas-perf") === "calm";
-  let vibe = document.documentElement.getAttribute("data-vibe") || localStorage.getItem("outrajas-vibe") || "space";
+  let isCalm = reduced || getLocal("outrajas-perf") === "calm";
+  let vibe = document.documentElement.getAttribute("data-vibe") || getLocal("outrajas-vibe", "space") || "space";
 
   // Try WebGL 1 for universal support
   const gl = canvas.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" })
@@ -194,7 +196,7 @@ export function initFluidBackground(canvas) {
   const uIntensity = gl.getUniformLocation(prog, "uIntensity");
 
   // Restore continuous phase across page navigations
-  const savedPhase = parseFloat(sessionStorage.getItem("outrajas-fluid-t") || "0") || 0;
+  const savedPhase = parseFloat(getSession("outrajas-fluid-t", "0") || "0") || 0;
   let startMs = performance.now();
   let timeOffset = savedPhase;
   let currentT = savedPhase;
@@ -222,7 +224,7 @@ export function initFluidBackground(canvas) {
   }, { passive: true });
 
   window.addEventListener("pagehide", () => {
-    try { sessionStorage.setItem("outrajas-fluid-t", currentT.toFixed(3)); } catch {}
+    setSession("outrajas-fluid-t", currentT.toFixed(3));
   });
 
   gl.enable(gl.BLEND);

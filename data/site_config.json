@@ -1,10 +1,16 @@
 {
   "site": "outrajas.tech",
   "owner": "Ojas Apratim",
+  "hosting": "github-pages",
+  "sync": {
+    "liveApiOverlay": false,
+    "liveActionsOverlay": false,
+    "note": "Static-first by default: data/live_sync.json (6-hour GitHub Action) is authoritative so visitors never hit GitHub API 403 rate limits."
+  },
   "analytics": {
     "enabled": false,
     "provider": "none",
-    "note": "Zero trackers active by default. Set enabled=true and provider='cloudflare' (plus token) to turn on cookie-free analytics, and add https://static.cloudflareinsights.com to script-src/connect-src CSP."
+    "note": "Zero trackers active by default. No paid analytics or third-party scripts."
   },
   "security": {
     "cspMetaEnforced": true,

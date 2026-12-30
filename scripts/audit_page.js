@@ -1,5 +1,5 @@
-import { initSiteShell, qs, esc, safeUrl } from "./site.js?v=240";
-import { loadLiveSync, formatRelativeDate } from "./live_sync.js?v=240";
+import { initSiteShell, qs, esc, safeUrl } from "./site.js?v=250";
+import { loadLiveSync, formatRelativeDate } from "./live_sync.js?v=250";
 
 initSiteShell();
 
@@ -15,16 +15,17 @@ async function fetchJsonSafe(url) {
   }
 }
 
-async function fetchRecentWorkflowRuns() {
+async function fetchRecentWorkflowRuns(enabled) {
+  if (!enabled) return { mode: "static", runs: [] };
   try {
     const res = await fetch("https://api.github.com/repos/Outrajas/outrajas-tech/actions/runs?per_page=6", {
       headers: { Accept: "application/vnd.github+json" },
     });
-    if (!res.ok) return [];
+    if (!res.ok) return { mode: "rate_limited", runs: [] };
     const data = await res.json();
-    return Array.isArray(data?.workflow_runs) ? data.workflow_runs : [];
+    return { mode: "live", runs: Array.isArray(data?.workflow_runs) ? data.workflow_runs : [] };
   } catch {
-    return [];
+    return { mode: "offline", runs: [] };
   }
 }
 
@@ -42,15 +43,36 @@ function badgeClass(status) {
   return "res-partial";
 }
 
-function renderAudit(report, fullResults, syncDoc, resumeMeta, cfg, runs) {
+function renderAudit(report, fullResults, syncDoc, resumeMeta, cfg, ciInfo) {
   const staticChecks = report?.checks || [];
-  const deps = report?.pinnedDependencies || [];
-  const limits = report?.githubPagesLimitations || [];
   const repos = Object.values(syncDoc?.repos || {});
   const analyticsState = cfg?.analytics?.enabled
     ? `Active (${cfg.analytics.provider})`
     : "Zero Trackers (Dormant)";
   const fullSummary = summarizeResults(fullResults);
+
+  const implemented = fullSummary.items.filter((c) => c.status === "PASS");
+  const acceptedLimits = fullSummary.items.filter((c) => c.group === "accepted-limitation");
+  const deferredOrOpen = fullSummary.items.filter((c) => c.group === "deferred" || (c.status === "FAIL" && c.group !== "accepted-limitation"));
+  const operational = fullSummary.items.filter((c) => c.group === "operational");
+
+  const renderGroupTable = (rows, emptyMsg) => {
+    if (!rows.length) return `<p class="empty-note mono">${esc(emptyMsg)}</p>`;
+    return `
+      <div class="table-scroll">
+        <table class="test-table audit-table">
+          <thead><tr><th>Category</th><th>Item &amp; Evidence</th><th>Status</th></tr></thead>
+          <tbody>
+            ${rows.map((c) => `
+              <tr>
+                <td class="mono muted-txt">${esc(c.category)} · ${esc(c.severity)}</td>
+                <td><strong>${esc(c.description)}</strong><div class="audit-detail">${esc(c.evidence)}</div></td>
+                <td><span class="res-badge ${badgeClass(c.status)} mono">${esc(c.status)}</span></td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>`;
+  };
 
   const staticRowsHtml = staticChecks
     .map(
@@ -59,18 +81,6 @@ function renderAudit(report, fullResults, syncDoc, resumeMeta, cfg, runs) {
         <td class="mono muted-txt">${esc(c.category)}</td>
         <td><strong>${esc(c.label)}</strong><div class="audit-detail">${esc(c.detail)}</div></td>
         <td><span class="res-badge ${c.status === "pass" ? "res-pass" : "res-fail"} mono">${esc(c.status)}</span></td>
-      </tr>`,
-    )
-    .join("");
-
-  const liveRowsHtml = fullSummary.items
-    .filter((c) => c.category !== "Static")
-    .map(
-      (c) => `
-      <tr>
-        <td class="mono muted-txt">${esc(c.category)} · ${esc(c.severity)}</td>
-        <td><strong>${esc(c.description)}</strong><div class="audit-detail">${esc(c.evidence)}</div></td>
-        <td><span class="res-badge ${badgeClass(c.status)} mono">${esc(c.status)}</span></td>
       </tr>`,
     )
     .join("");
@@ -89,27 +99,21 @@ function renderAudit(report, fullResults, syncDoc, resumeMeta, cfg, runs) {
     })
     .join("");
 
-  const runsHtml = runs.length
-    ? runs
-        .map((r) => {
+  const ciNotice = ciInfo.mode === "static"
+    ? `<p class="empty-note mono">Static-first mode: browser does not poll <code>api.github.com</code> by default (prevents HTTP 403 rate limits). <a class="text-link-subtle" href="https://github.com/Outrajas/outrajas-tech/actions" target="_blank" rel="noopener noreferrer">Inspect live workflow runs on GitHub ↗</a></p>`
+    : ciInfo.runs.length
+      ? `<div class="table-scroll"><table class="test-table audit-table"><thead><tr><th>Workflow</th><th>Trigger</th><th>Result</th><th>Updated</th></tr></thead><tbody>${ciInfo.runs.map((r) => {
           const outcome = r.conclusion || r.status || "running";
           const cls = outcome === "success" ? "res-pass" : outcome === "failure" ? "res-fail" : "res-partial";
-          return `
-          <tr>
-            <td><a class="text-link-subtle" href="${esc(safeUrl(r.html_url))}" target="_blank" rel="noopener noreferrer"><strong>${esc(r.name)}</strong> ↗</a></td>
-            <td class="mono muted-txt">${esc(r.event)}</td>
-            <td><span class="res-badge ${cls} mono">${esc(outcome)}</span></td>
-            <td class="mono muted-txt">${esc(formatRelativeDate(r.updated_at || r.created_at))}</td>
-          </tr>`;
-        })
-        .join("")
-    : `<tr><td colspan="4" class="empty-note mono">Live GitHub Actions runs unavailable (API rate limit or offline). Check Actions directly on GitHub.</td></tr>`;
+          return `<tr><td><a class="text-link-subtle" href="${esc(safeUrl(r.html_url))}" target="_blank" rel="noopener noreferrer"><strong>${esc(r.name)}</strong> ↗</a></td><td class="mono muted-txt">${esc(r.event)}</td><td><span class="res-badge ${cls} mono">${esc(outcome)}</span></td><td class="mono muted-txt">${esc(formatRelativeDate(r.updated_at || r.created_at))}</td></tr>`;
+        }).join("")}</tbody></table></div>`
+      : `<p class="empty-note mono">Live GitHub Actions API unavailable (${esc(ciInfo.mode)}). Check Actions directly on GitHub.</p>`;
 
   root.innerHTML = `
     <section class="boundless-hero">
-      <p class="mono kicker">Evidence-Based Audit · Hosting Safeguards · Operational Status (noindex)</p>
+      <p class="mono kicker">Evidence-Based Engineering Record · GitHub Pages Only · noindex</p>
       <h1 class="giant-title">Security &amp; Status</h1>
-      <p class="boundless-summary">Separated by evidence type rather than a single misleading score. Static source checks passing does not imply live HTTPS, HTTP response headers, or external monitoring are complete.</p>
+      <p class="boundless-summary">Honest breakdown separating implemented controls, accepted GitHub Pages limitations, deferred work, and external operational checks. No single score padding.</p>
       <div class="proj-mast-links">
         <a class="btn btn-accent" href="https://github.com/Outrajas/outrajas-tech/actions" target="_blank" rel="noopener noreferrer"><span>GitHub Actions ↗</span></a>
         <a class="btn" href="./.well-known/security.txt"><span>security.txt ↗</span></a>
@@ -120,34 +124,45 @@ function renderAudit(report, fullResults, syncDoc, resumeMeta, cfg, runs) {
     <section class="boundless-metrics audit-metrics" aria-label="Evidence-based audit breakdown">
       <div class="boundless-metric">
         <span class="bm-val">${esc(report ? `${report.passed}/${report.total}` : "-")}</span>
-        <span class="bm-lbl mono">Static repo checks (CI)</span>
+        <span class="bm-lbl mono">Static CI checks</span>
       </div>
       <div class="boundless-metric">
-        <span class="bm-val">${esc(fullResults ? `${fullSummary.counts.PASS}` : "-")}</span>
-        <span class="bm-lbl mono">Full audit PASS</span>
+        <span class="bm-val">${esc(fullResults ? `${implemented.length}` : "-")}</span>
+        <span class="bm-lbl mono">Implemented &amp; verified</span>
       </div>
       <div class="boundless-metric">
-        <span class="bm-val">${esc(fullResults ? `${fullSummary.counts.FAIL}` : "-")}</span>
-        <span class="bm-lbl mono">Open FAIL (incl. HTTPS)</span>
+        <span class="bm-val">${esc(fullResults ? `${acceptedLimits.length}` : "-")}</span>
+        <span class="bm-lbl mono">Accepted GH Pages limits</span>
       </div>
       <div class="boundless-metric">
-        <span class="bm-val">${esc(fullResults ? `${fullSummary.counts.BLOCKED + fullSummary.counts["NEEDS REVIEW"]}` : "-")}</span>
-        <span class="bm-lbl mono">BLOCKED / Needs Review</span>
+        <span class="bm-val">${esc(fullResults ? `${deferredOrOpen.length + operational.length}` : "-")}</span>
+        <span class="bm-lbl mono">Deferred / Operational</span>
       </div>
     </section>
 
-    ${liveRowsHtml ? `
-    <section class="audit-section" aria-labelledby="liveAuditTitle">
+    ${fullResults ? `
+    <section class="audit-section" aria-labelledby="implTitle">
       <div class="section-head">
-        <p class="mono kicker">Snapshot ${esc(fullResults?.auditedAt || "pending")} · AUDIT_RESULTS.json</p>
-        <h2 class="section-h2" id="liveAuditTitle">Production TLS, Headers, Runtime &amp; Blocked Checks</h2>
+        <p class="mono kicker">Snapshot ${esc(fullResults.auditedAt || "pending")}</p>
+        <h2 class="section-h2" id="implTitle">Implemented &amp; Verified Controls</h2>
       </div>
-      <div class="table-scroll">
-        <table class="test-table audit-table">
-          <thead><tr><th>Category</th><th>Finding &amp; Evidence</th><th>Status</th></tr></thead>
-          <tbody>${liveRowsHtml}</tbody>
-        </table>
+      ${renderGroupTable(implemented, "No verified items recorded.")}
+    </section>
+
+    <section class="audit-section" aria-labelledby="accTitle">
+      <div class="section-head">
+        <p class="mono kicker">Fixed Constraint · Free GitHub Pages Hosting</p>
+        <h2 class="section-h2" id="accTitle">Accepted Platform Limitations</h2>
       </div>
+      ${renderGroupTable(acceptedLimits, "No accepted limitations listed.")}
+    </section>
+
+    <section class="audit-section" aria-labelledby="defTitle">
+      <div class="section-head">
+        <p class="mono kicker">Open Engineering &amp; Operational Follow-Ups</p>
+        <h2 class="section-h2" id="defTitle">Deferred &amp; Operational Checks</h2>
+      </div>
+      ${renderGroupTable([...deferredOrOpen, ...operational], "No deferred or operational checks listed.")}
     </section>` : ""}
 
     <section class="audit-section" aria-labelledby="checksTitle">
@@ -165,7 +180,7 @@ function renderAudit(report, fullResults, syncDoc, resumeMeta, cfg, runs) {
 
     <section class="audit-section" aria-labelledby="syncTitle">
       <div class="section-head">
-        <p class="mono kicker">Synced ${esc(syncDoc?.syncedAt || "pending")}</p>
+        <p class="mono kicker">Authoritative Snapshot · Synced ${esc(syncDoc?.syncedAt || "pending")}</p>
         <h2 class="section-h2" id="syncTitle">Connected Project Repositories</h2>
       </div>
       <div class="table-scroll">
@@ -178,15 +193,10 @@ function renderAudit(report, fullResults, syncDoc, resumeMeta, cfg, runs) {
 
     <section class="audit-section" aria-labelledby="ciTitle">
       <div class="section-head">
-        <p class="mono kicker">Live Public API · Unauthenticated</p>
-        <h2 class="section-h2" id="ciTitle">Recent GitHub Actions Runs</h2>
+        <p class="mono kicker">CI Status</p>
+        <h2 class="section-h2" id="ciTitle">GitHub Actions Workflows</h2>
       </div>
-      <div class="table-scroll">
-        <table class="test-table audit-table">
-          <thead><tr><th>Workflow</th><th>Trigger</th><th>Result</th><th>Updated</th></tr></thead>
-          <tbody>${runsHtml}</tbody>
-        </table>
-      </div>
+      ${ciNotice}
     </section>
 
     <section class="audit-grid-2">
@@ -201,37 +211,26 @@ function renderAudit(report, fullResults, syncDoc, resumeMeta, cfg, runs) {
         </dl>
       </article>
       <article class="audit-card">
-        <p class="mono kicker">Traffic Analytics Posture</p>
+        <p class="mono kicker">Privacy &amp; Self-Hosted Runtime</p>
         <h3>${esc(analyticsState)}</h3>
-        <p class="audit-copy">Zero tracking cookies and zero third-party analytics calls by default. Functional UI prefs use <code>localStorage</code>/<code>sessionStorage</code> only. Toggle free Cloudflare Web Analytics anytime inside <code>data/site_config.json</code>.</p>
-        <p class="audit-copy mono muted-txt">Pinned CDN deps: ${esc(deps.join(", ") || "none")}</p>
+        <p class="audit-copy">Zero tracking cookies, zero third-party analytics calls, and zero external JS CDNs. Three.js and PDF.js are self-hosted in <code>vendor/</code> under strict <code>script-src 'self'</code>. Functional UI prefs use guarded <code>localStorage</code>/<code>sessionStorage</code> helpers only.</p>
       </article>
-    </section>
-
-    <section class="audit-section" aria-labelledby="limitsTitle">
-      <div class="section-head">
-        <p class="mono kicker">Honest Platform Boundaries</p>
-        <h2 class="section-h2" id="limitsTitle">GitHub Pages Edge Cases</h2>
-      </div>
-      <ul class="blocker-list">
-        ${limits.map((l) => `<li>${esc(l)}</li>`).join("")}
-      </ul>
     </section>
   `;
 }
 
 (async () => {
-  const [report, fullResults, syncDoc, resumeMeta, cfg, runs] = await Promise.all([
-    fetchJsonSafe("./data/audit_report.json?v=240"),
-    fetchJsonSafe("./AUDIT_RESULTS.json?v=240"),
+  const [report, fullResults, syncDoc, resumeMeta, cfg] = await Promise.all([
+    fetchJsonSafe("./data/audit_report.json?v=250"),
+    fetchJsonSafe("./AUDIT_RESULTS.json?v=250"),
     loadLiveSync(),
-    fetchJsonSafe("./data/resume_meta.json?v=240"),
-    fetchJsonSafe("./data/site_config.json?v=240"),
-    fetchRecentWorkflowRuns(),
+    fetchJsonSafe("./data/resume_meta.json?v=250"),
+    fetchJsonSafe("./data/site_config.json?v=250"),
   ]);
+  const ciInfo = await fetchRecentWorkflowRuns(cfg?.sync?.liveActionsOverlay === true);
   if (!report) {
     root.innerHTML = `<p class="boundless-caveat">Audit report unavailable. Run <code>python scripts/audit_site.py</code> to generate <code>data/audit_report.json</code>.</p>`;
     return;
   }
-  renderAudit(report, fullResults, syncDoc, resumeMeta, cfg, runs);
+  renderAudit(report, fullResults, syncDoc, resumeMeta, cfg, ciInfo);
 })();

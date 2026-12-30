@@ -8,7 +8,7 @@
   <meta property="og:title" content="Explorations | outrajas.tech" />
   <meta property="og:description" content="Structured self-study across mathematics, statistics, machine learning, astrophotography, passive OSINT concepts, and epistemology." />
   <meta property="og:type" content="website" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://api.github.com; worker-src 'self' blob:; object-src 'self'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://outrajas.tech/explorations.html" />
   <meta name="theme-color" content="#050608" />
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=26" />
+  <link rel="stylesheet" href="./styles.css?v=27" />
 </head>
 <body class="has-cinema-stage has-boundless-page has-archive-split explorations-grid-page">
   <a class="skip-link" href="#expMain">Skip to explorations</a>
@@ -241,20 +241,32 @@
 
         <div class="astro-mosaic-row4">
           <figure class="astro-tile">
-            <img data-src="./assets/astro/timelapse_andromeda.gif" alt="Full-length Andromeda and starfield timelapse GIF (7.20s)" />
-            <figcaption class="mono">Timelapse 01 · 7.20s (108f · 640px)</figcaption>
+            <video class="astro-video" data-lazy-video preload="none" muted loop playsinline aria-label="Full-length Andromeda and starfield timelapse (7.20s)">
+              <source data-src="./assets/astro/timelapse_andromeda.webm" type="video/webm" />
+              <source data-src="./assets/astro/timelapse_andromeda.mp4" type="video/mp4" />
+            </video>
+            <figcaption class="mono">Timelapse 01 · 7.20s (WebM/MP4)</figcaption>
           </figure>
           <figure class="astro-tile">
-            <img data-src="./assets/astro/timelapse_star_rotation.gif" alt="Full-length blue-hour sky rotation timelapse GIF (5.20s)" />
-            <figcaption class="mono">Timelapse 02 · 5.20s (78f · 640px)</figcaption>
+            <video class="astro-video" data-lazy-video preload="none" muted loop playsinline aria-label="Full-length blue-hour sky rotation timelapse (5.20s)">
+              <source data-src="./assets/astro/timelapse_star_rotation.webm" type="video/webm" />
+              <source data-src="./assets/astro/timelapse_star_rotation.mp4" type="video/mp4" />
+            </video>
+            <figcaption class="mono">Timelapse 02 · 5.20s (WebM/MP4)</figcaption>
           </figure>
           <figure class="astro-tile">
-            <img data-src="./assets/astro/timelapse_streak.gif" alt="Full-length dense starfield with orbital streak GIF (3.80s)" />
-            <figcaption class="mono">Timelapse 03 · 3.80s (57f · 640px)</figcaption>
+            <video class="astro-video" data-lazy-video preload="none" muted loop playsinline aria-label="Full-length dense starfield with orbital streak (3.80s)">
+              <source data-src="./assets/astro/timelapse_streak.webm" type="video/webm" />
+              <source data-src="./assets/astro/timelapse_streak.mp4" type="video/mp4" />
+            </video>
+            <figcaption class="mono">Timelapse 03 · 3.80s (WebM/MP4)</figcaption>
           </figure>
           <figure class="astro-tile">
-            <img data-src="./assets/astro/timelapse_twilight.gif" alt="Full-length twilight sky drift timelapse GIF (8.91s)" />
-            <figcaption class="mono">Timelapse 04 · 8.91s (107f · 640px)</figcaption>
+            <video class="astro-video" data-lazy-video preload="none" muted loop playsinline aria-label="Full-length twilight sky drift timelapse (8.91s)">
+              <source data-src="./assets/astro/timelapse_twilight.webm" type="video/webm" />
+              <source data-src="./assets/astro/timelapse_twilight.mp4" type="video/mp4" />
+            </video>
+            <figcaption class="mono">Timelapse 04 · 8.91s (WebM/MP4)</figcaption>
           </figure>
         </div>
 
@@ -285,6 +297,6 @@
     <span><a href="./audit.html">Security &amp; Status</a> · <a href="./index.html">← Home</a></span>
   </footer>
 
-  <script type="module" src="./scripts/explorations_page.js?v=240"></script>
+  <script type="module" src="./scripts/explorations_page.js?v=250"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
  * - Keeps all interactive poses (Open, Wave, Pinch, Point, Grasp, Hello) AND custom
  *   index-finger cursive writing (cursive_font.js) cleanly on the right side!
  */
+import { getLocal } from "./storage.js?v=250";
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { buildHandwritingSegments } from "./cursive_font.js";
 
@@ -28,7 +29,7 @@ export function initHandTrackerBackdrop(canvas) {
   if (!canvas) return { setPose() {}, setVibe() {}, setCalm() {}, triggerWave() {}, writeText() {} };
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let isCalm = reduced || localStorage.getItem("outrajas-perf") === "calm";
+  let isCalm = reduced || getLocal("outrajas-perf") === "calm";
   let vibe = document.documentElement.getAttribute("data-vibe") || "space";
   let poseName = "wave";
   let waveBurst = 0.6;
@@ -44,7 +45,7 @@ export function initHandTrackerBackdrop(canvas) {
     if (isCalm) return;
 
     try {
-      const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js");
+      const THREE = await import("../vendor/three-0.160.0.module.min.js");
       if (isCalm) return;
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true, powerPreference: "high-performance" });

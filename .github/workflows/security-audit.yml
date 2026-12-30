@@ -33,8 +33,10 @@ jobs:
       - name: Run formal static security & integrity audit
         run: python scripts/audit_site.py
 
-      - name: Run safeUrl() security unit tests
-        run: node scripts/test_safeurl.mjs
+      - name: Run safeUrl() and storage resilience unit tests
+        run: |
+          node scripts/test_safeurl.mjs
+          node scripts/test_storage.mjs
 
       - name: Check JS module syntax
         run: |

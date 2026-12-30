@@ -9,7 +9,8 @@
  *      through the project's REAL architecture[] stages with Play/Pause, Speed (1×/1.5×),
  *      progress scrubber, and clickable stage chips.
  */
-import { esc } from "./site.js?v=240";
+import { esc } from "./site.js?v=250";
+import { getLocal } from "./storage.js?v=250";
 
 export function renderDemoShell(proj) {
   const demo = proj.demo;
@@ -162,7 +163,7 @@ export function mountDemoPlayer(frameEl, proj, { onPose } = {}) {
   const chips = [...frameEl.querySelectorAll("[data-demo-chap]")];
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let playing = !reduced && localStorage.getItem("outrajas-perf") !== "calm";
+  let playing = !reduced && getLocal("outrajas-perf") !== "calm";
   let speed = 1;
   let elapsed = 0;
   let lastTs = performance.now();

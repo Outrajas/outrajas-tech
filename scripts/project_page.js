@@ -1,10 +1,10 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=240";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=250";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
 import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
-import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=240";
+import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=250";
 
 const slug = document.body.dataset.project;
 let sceneCtrl = null;
@@ -475,26 +475,31 @@ function render(proj) {
 (async () => {
   if (!rootEl || !slug) return;
   try {
-    const [res, bakedSync] = await Promise.all([
+    const [res, bakedSync, cfgRes] = await Promise.all([
       fetch(`./data/projects/${slug}.json?v=32`),
       loadLiveSync(),
+      fetch("./data/site_config.json?v=250").catch(() => null),
     ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const baseProj = await res.json();
+    const cfg = cfgRes?.ok ? await cfgRes.json().catch(() => null) : null;
     liveSyncEntry = bakedSync?.repos?.[slug] || null;
     const merged = mergeLiveCommitsIntoProject(baseProj, liveSyncEntry);
     liveAddedCount = merged.addedCommits;
     cachedNodes = [];
     render(merged.project);
 
-    // Non-blocking fresh GitHub API overlay (cached 30 min per visitor browser)
-    const fresh = await getFreshRepoSync(slug, baseProj.repo, bakedSync);
-    if (fresh && (fresh.pushedAt !== liveSyncEntry?.pushedAt || (fresh.recentCommits?.[0]?.shortSha !== liveSyncEntry?.recentCommits?.[0]?.shortSha))) {
-      liveSyncEntry = fresh;
-      const reMerged = mergeLiveCommitsIntoProject(baseProj, liveSyncEntry);
-      liveAddedCount = reMerged.addedCommits;
-      cachedNodes = [];
-      render(reMerged.project);
+    // Static-first: data/live_sync.json is authoritative by default so visitors never hit GitHub 403 limits.
+    // Opt-in browser polling only runs when data/site_config.json sets sync.liveApiOverlay = true.
+    if (cfg?.sync?.liveApiOverlay === true) {
+      const fresh = await getFreshRepoSync(slug, baseProj.repo, bakedSync);
+      if (fresh && (fresh.pushedAt !== liveSyncEntry?.pushedAt || (fresh.recentCommits?.[0]?.shortSha !== liveSyncEntry?.recentCommits?.[0]?.shortSha))) {
+        liveSyncEntry = fresh;
+        const reMerged = mergeLiveCommitsIntoProject(baseProj, liveSyncEntry);
+        liveAddedCount = reMerged.addedCommits;
+        cachedNodes = [];
+        render(reMerged.project);
+      }
     }
   } catch (err) {
     rootEl.innerHTML = `<p class="boundless-caveat">Failed to load project data (${esc(err.message)}).</p>`;
