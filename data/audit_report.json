@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-30T15:03:56Z",
+  "auditedAt": "2026-12-30T17:47:51Z",
   "schemaVersion": 2,
   "site": "outrajas.tech",
   "scopeNote": "Static repository audit only. Does NOT certify live HTTPS, HTTP response headers, or external hosting controls; see AUDIT_RESULTS.json for full evidence.",
@@ -12,7 +12,6 @@
   "htmlPagesAudited": [
     "404.html",
     "archive.html",
-    "audit.html",
     "explorations.html",
     "hand-tracker.html",
     "index.html",
@@ -20,7 +19,7 @@
     "resume.html",
     "step.html"
   ],
-  "jsModulesAudited": 22,
+  "jsModulesAudited": 21,
   "jsonFilesAudited": 10,
   "checks": [
     {
@@ -45,7 +44,7 @@
       "label": "All committed files under 50 MB GitHub limit",
       "status": "pass",
       "severity": "medium",
-      "detail": "143 files checked, max under 50 MB"
+      "detail": "141 files checked, max under 50 MB"
     },
     {
       "id": "secret_scan",
@@ -61,7 +60,7 @@
       "label": "Strict CSP meta (zero unsafe-inline/eval in script-src)",
       "status": "pass",
       "severity": "high",
-      "detail": "9/9 HTML pages enforced"
+      "detail": "8/8 HTML pages enforced"
     },
     {
       "id": "referrer_policy",
@@ -69,7 +68,7 @@
       "label": "Referrer policy meta on all HTML pages",
       "status": "pass",
       "severity": "medium",
-      "detail": "9/9 pages set strict-origin-when-cross-origin"
+      "detail": "8/8 pages set strict-origin-when-cross-origin"
     },
     {
       "id": "canonical_urls",
@@ -77,7 +76,7 @@
       "label": "Canonical URLs on all indexable pages",
       "status": "pass",
       "severity": "low",
-      "detail": "8/8 indexable pages canonicalized"
+      "detail": "7/7 indexable pages canonicalized"
     },
     {
       "id": "no_inline_scripts",
@@ -109,7 +108,7 @@
       "label": "Zero eval(), new Function(), document.write(), or javascript: URIs",
       "status": "pass",
       "severity": "high",
-      "detail": "0 unsafe sinks across 22 JS and 9 HTML files"
+      "detail": "0 unsafe sinks across 21 JS and 8 HTML files"
     },
     {
       "id": "no_mixed_content",
@@ -141,7 +140,7 @@
       "label": "All local HTML href/src references resolve on disk",
       "status": "pass",
       "severity": "high",
-      "detail": "0 broken local references across 9 pages"
+      "detail": "0 broken local references across 8 pages"
     },
     {
       "id": "copy_hygiene",
@@ -170,10 +169,10 @@
     {
       "id": "audit_noindex",
       "category": "SEO & Privacy",
-      "label": "Operational audit.html set noindex and omitted from sitemap",
+      "label": "Public audit.html dashboard removed and absent from sitemap",
       "status": "pass",
       "severity": "low",
-      "detail": "audit.html has noindex and is absent from sitemap.xml"
+      "detail": "audit.html removed and absent from sitemap.xml"
     },
     {
       "id": "safeurl_unit_test",

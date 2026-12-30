@@ -18,7 +18,6 @@ const ROUTES = [
   "/archive.html",
   "/explorations.html",
   "/resume.html",
-  "/audit.html",
   "/step.html?project=konnekt&id=k1",
 ];
 

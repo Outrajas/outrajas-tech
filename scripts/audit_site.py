@@ -383,17 +383,16 @@ def run_audit() -> dict[str, Any]:
         severity="high",
     )
 
-    # 13. Operational dashboard excluded from search indexing
-    audit_html = (ROOT / "audit.html").read_text(encoding="utf-8", errors="ignore") if (ROOT / "audit.html").exists() else ""
+    # 13. Public audit dashboard removed (internal CI only)
     sitemap_txt = (ROOT / "sitemap.xml").read_text(encoding="utf-8", errors="ignore") if (ROOT / "sitemap.xml").exists() else ""
-    noindex_ok = 'name="robots" content="noindex"' in audit_html and "audit.html" not in sitemap_txt
+    no_public_audit = not (ROOT / "audit.html").exists() and "audit.html" not in sitemap_txt
     add_check(
         checks,
         "audit_noindex",
         "SEO & Privacy",
-        "Operational audit.html set noindex and omitted from sitemap",
-        noindex_ok,
-        "audit.html has noindex and is absent from sitemap.xml" if noindex_ok else "audit.html missing noindex or still in sitemap.xml",
+        "Public audit.html dashboard removed and absent from sitemap",
+        no_public_audit,
+        "audit.html removed and absent from sitemap.xml" if no_public_audit else "audit.html still exists or appears in sitemap.xml",
         severity="low",
     )
 
