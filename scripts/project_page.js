@@ -1,10 +1,10 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=255";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=256";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
 import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
-import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=255";
+import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=256";
 
 const slug = document.body.dataset.project;
 let sceneCtrl = null;
@@ -445,7 +445,7 @@ function render(proj) {
     const [res, bakedSync, cfgRes] = await Promise.all([
       fetch(`./data/projects/${slug}.json?v=32`),
       loadLiveSync(),
-      fetch("./data/site_config.json?v=255").catch(() => null),
+      fetch("./data/site_config.json?v=256").catch(() => null),
     ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const baseProj = await res.json();

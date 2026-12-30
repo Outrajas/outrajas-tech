@@ -6,7 +6,7 @@
  * - Keeps all interactive poses (Open, Wave, Pinch, Point, Grasp, Hello) AND custom
  *   index-finger cursive writing (cursive_font.js) cleanly on the right side!
  */
-import { getLocal } from "./storage.js?v=255";
+import { getLocal } from "./storage.js?v=256";
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { buildHandwritingSegments } from "./cursive_font.js";
 
