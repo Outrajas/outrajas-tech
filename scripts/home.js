@@ -1,6 +1,6 @@
-import { initSiteShell, qs, qsa } from "./site.js?v=253";
+import { initSiteShell, qs, qsa } from "./site.js?v=254";
 import { initScrollStory3D, ACTS } from "./scroll_story_3d.js";
-import { loadLiveSync, formatRelativeDate } from "./live_sync.js?v=253";
+import { loadLiveSync, formatRelativeDate } from "./live_sync.js?v=254";
 
 let story3D = null;
 const shell = initSiteShell({
@@ -55,9 +55,9 @@ stepBtns.forEach((btn) => {
     const fmtMeta = (slug, p) => {
       if (!p) return "";
       const s = syncDoc?.repos?.[slug];
-      const pushed = s?.pushedAt ? ` · updated ${formatRelativeDate(s.pushedAt)}` : "";
+      const pushed = s?.pushedAt ? `, updated ${formatRelativeDate(s.pushedAt)}` : "";
       const phaseShort = String(p.phase || "").split("·")[0].trim();
-      return `${p.percent}%${phaseShort ? ` · ${phaseShort}` : ""}${pushed}`;
+      return `${p.percent}%${phaseShort ? `, ${phaseShort}` : ""}${pushed}`;
     };
     const k = m.projects.find((p) => p.slug === "konnekt");
     const g = m.projects.find((p) => p.slug === "gsft");

@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-30T10:02:48Z",
+  "auditedAt": "2026-12-30T15:03:56Z",
   "schemaVersion": 2,
   "site": "outrajas.tech",
   "scopeNote": "Static repository audit only. Does NOT certify live HTTPS, HTTP response headers, or external hosting controls; see AUDIT_RESULTS.json for full evidence.",
@@ -45,7 +45,7 @@
       "label": "All committed files under 50 MB GitHub limit",
       "status": "pass",
       "severity": "medium",
-      "detail": "135 files checked, max under 50 MB"
+      "detail": "143 files checked, max under 50 MB"
     },
     {
       "id": "secret_scan",

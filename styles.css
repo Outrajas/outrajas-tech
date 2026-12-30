@@ -4793,3 +4793,533 @@ body.modal-open { overflow: hidden; }
 }
 .exp-mini-copy + .exp-mini-copy { margin-top: 6px; }
 .stack-dl-compact dd { line-height: 1.46; }
+
+/* ---------- V3.0: Editorial Typography, Grounded Header, Asymmetric Layout ---------- */
+/* 1. Grounded flat header (no backdrop blur, no floating pill) */
+.site-header,
+.header-cinema {
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--line);
+}
+[data-vibe="paper"] .site-header,
+[data-vibe="paper"] .header-cinema {
+  background: var(--bg);
+}
+
+/* 2. Reserve monospace strictly for code, raw data tables, and terminal output */
+.brand,
+.nav-links a,
+.tool-btn,
+.nav-resume,
+.menu-btn,
+.site-footer,
+.kicker,
+.status-tag,
+.res-badge,
+.td-date,
+.tl-date-col,
+.btn,
+.chip-btn,
+.pose-btn,
+.ticker-btn,
+.astro-win-chrome,
+.astro-modal-chrome,
+.astro-modal-close,
+.astro-tile figcaption,
+.astro-tile-bar,
+.astro-compare-label,
+.live-sync-strip {
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.brand {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink-dim);
+}
+.nav-links a.is-current {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--accent);
+}
+.nav-links a:hover { color: var(--ink); }
+.tool-btn,
+.nav-resume,
+.menu-btn {
+  font-size: 0.8125rem;
+  border-color: var(--line);
+  background: transparent;
+}
+.site-footer {
+  font-size: 0.8125rem;
+  background: var(--bg);
+}
+
+/* 3. Ditch uppercase tracked kickers; sentence-case muted eyebrows */
+.kicker,
+.story-eyebrow,
+.ed-meta,
+.col-label {
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.col-label {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.story-eyebrow {
+  margin: 0 0 8px;
+  color: var(--ink-dim);
+}
+.coords {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--ink-dim);
+}
+
+/* 4. Remove tight negative tracking on body/medium headings (keep strictly on >=48px display) */
+.section-h2,
+.bento-title,
+.bl-title,
+.exp-mini-head h4,
+.ed-proj-title-col h3,
+.paper-title,
+.acad-block h3 {
+  letter-spacing: 0;
+}
+.story-body-bare,
+.boundless-summary,
+.cw-compact-lead,
+.exp-mini-copy,
+.bento-lead-sm {
+  letter-spacing: 0;
+}
+
+/* 5. Kill pulsing live-status dot */
+.live-dot {
+  display: none !important;
+  animation: none !important;
+}
+
+/* 6. Plain underlined links limited to actual interactive actions */
+.editorial-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+.editorial-link:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+.editorial-link.muted-txt {
+  color: var(--ink-dim);
+  text-decoration-color: var(--line-strong);
+}
+.editorial-link.muted-txt:hover { color: var(--ink); }
+.ed-inline-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.section-lead-sm {
+  margin: 6px 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-dim);
+  max-width: 62ch;
+}
+
+/* 7. Open Homepage Layouts (whitespace + tonal surface + hairline rows, zero 1px card soup) */
+.ed-academics-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.acad-block {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.acad-block:first-of-type { padding-top: 0; border-top: 0; }
+.acad-block h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.acad-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+.ed-premier-list {
+  border-top: 1px solid var(--line-strong);
+}
+.ed-proj-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.6fr) auto;
+  gap: 12px clamp(20px, 3vw, 44px);
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 160ms ease;
+}
+.ed-proj-row:hover {
+  background: rgba(232, 227, 214, 0.025);
+}
+[data-vibe="paper"] .ed-proj-row:hover {
+  background: rgba(23, 22, 18, 0.03);
+}
+.ed-proj-title-col { display: grid; gap: 3px; }
+.ed-proj-title-col h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.ed-proj-row p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+.ed-action {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Credentials / Research / Observatory hairline ledger */
+.cred-ledger {
+  border-top: 1px solid var(--line-strong);
+}
+.cred-row {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.55fr) minmax(0, 1.45fr) auto;
+  gap: 8px clamp(20px, 3vw, 40px);
+  align-items: baseline;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cred-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.cred-row p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.52;
+  color: var(--ink-dim);
+}
+
+/* Borderless Contact cards via subtle tonal contrast (only Preferred gets an accent top rule) */
+.cl-card {
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--surface);
+  padding: 18px 18px 16px;
+}
+.cl-card-preferred {
+  border-top: 2px solid var(--accent);
+  background: var(--surface-raised);
+}
+[data-vibe="paper"] .cl-card-preferred {
+  background: var(--surface-raised);
+}
+.cl-role-lbl {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-dim);
+}
+.cl-pref-badge {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+.cl-alt-badge {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  border: 0;
+  padding: 2px 0;
+  color: var(--ink-muted);
+}
+
+/* 8. Explorations & Active Work: Asymmetric Editorial Layout (no 3-col bento grid!) */
+.exp-editorial-main {
+  display: grid;
+  gap: clamp(32px, 5vh, 56px);
+}
+.exp-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 8px;
+}
+.ed-pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 14px;
+}
+.ed-pane-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+.ed-pane-head-lg h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+}
+
+.ed-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.92fr);
+  gap: 24px clamp(28px, 3.6vw, 52px);
+  align-items: start;
+}
+.ed-feature-media,
+.ed-side-media,
+.ed-open-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ed-caption {
+  margin: 10px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.astro-preview-window {
+  border: 0;
+  border-radius: 2px;
+}
+.certs-preview-window {
+  min-height: 290px;
+}
+.certs-stack-preview {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+  background: var(--surface);
+  overflow: hidden;
+  padding: 14px;
+  display: grid;
+  place-items: center;
+}
+.certs-stack-preview img {
+  position: absolute;
+  width: 78%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 240ms ease;
+}
+.certs-stack-preview img:nth-child(1) { transform: translate(-18px, -18px) rotate(-3deg); z-index: 3; }
+.certs-stack-preview img:nth-child(2) { transform: translate(12px, -2px) rotate(2deg); z-index: 2; }
+.certs-stack-preview img:nth-child(3) { transform: translate(24px, 16px) rotate(5deg); z-index: 1; opacity: 0.92; }
+.certs-preview-window:hover .certs-stack-preview img:nth-child(1) { transform: translate(-22px, -24px) rotate(-4deg); }
+.certs-preview-window:hover .certs-stack-preview img:nth-child(2) { transform: translate(18px, -2px) rotate(3deg); }
+
+.ed-reading-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px clamp(28px, 4vw, 60px);
+  align-items: start;
+}
+.osint-item {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 2px;
+}
+[data-vibe="paper"] .osint-item {
+  background: transparent;
+}
+.osint-tag {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  border: 0;
+  padding: 0;
+  color: var(--ink-muted);
+}
+.osint-tag-active,
+.read-tag-architecture,
+.read-tag-scaling,
+.read-tag-generative,
+.read-tag-alignment {
+  color: var(--accent);
+}
+
+/* Research Paper Ledger */
+.exp-editorial-main > *,
+.ed-showcase > *,
+.ed-reading-split > *,
+.ed-ledger-section,
+.ed-ledger-section > *,
+.paper-two-col > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ed-ledger-section {
+  display: grid;
+  gap: 16px;
+}
+.paper-note {
+  margin: -6px 0 0;
+  font-size: 0.9rem;
+}
+.paper-header-block {
+  padding: 20px 22px;
+  background: var(--surface);
+  display: grid;
+  gap: 14px;
+}
+.paper-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.paper-meta-dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.paper-meta-dl > div {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  gap: 8px 20px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.paper-meta-dl dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.paper-meta-dl dd {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.paper-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
+  gap: 24px clamp(24px, 3.2vw, 48px);
+  align-items: start;
+}
+.paper-table td.mono,
+.paper-table th {
+  font-size: 0.84rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.paper-caveats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Certificates Modal Grid */
+.certs-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.cert-tile {
+  margin: 0;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+.cert-tile img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cert-tile figcaption {
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+}
+.cert-tile figcaption strong { color: var(--ink); font-weight: 600; }
+.cert-tile figcaption span { color: var(--ink-dim); font-size: 0.82rem; }
+
+/* Remove excessive 1px borders from nested reading/info lists */
+.stack-dl-compact > div:last-child { border-bottom: 0; }
+.intro-ledger-compact .il-row dt {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+@media (max-width: 1020px) {
+  .ed-showcase,
+  .ed-reading-split,
+  .paper-two-col {
+    grid-template-columns: 1fr;
+  }
+  .ed-proj-row,
+  .cred-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+@media (max-width: 720px) {
+  .paper-meta-dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .certs-modal-grid { grid-template-columns: 1fr; }
+  .certs-stack-preview img { width: 86%; }
+}

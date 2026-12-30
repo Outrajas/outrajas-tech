@@ -1,10 +1,10 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=253";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=254";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
 import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
-import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=253";
+import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=254";
 
 const slug = document.body.dataset.project;
 let sceneCtrl = null;
@@ -200,7 +200,7 @@ function renderInspector(sel) {
         <span class="res-badge status-pill-${esc(sel.status)} mono">${esc(sel.status)}</span>
         ${sel.externalUrl
           ? `<a class="btn btn-accent" href="${esc(safeUrl(sel.externalUrl))}" target="_blank" rel="noopener noreferrer"><span>View Commit on GitHub ↗</span></a>`
-          : `<a class="btn btn-accent" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(sel.id)}"><span>Open Full Step →</span></a>`}
+          : `<a class="btn btn-accent" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(sel.id)}"><span>Open Full Step</span></a>`}
       </div>
     </div>
     <div class="ti-grid">
@@ -306,8 +306,8 @@ function render(proj) {
       <h1 class="giant-title">${esc(proj.title)}</h1>
       <p class="boundless-summary">${esc(proj.summary)}</p>
       <div class="proj-mast-links">
-        ${proj.repo ? `<a class="btn btn-accent" href="${esc(safeUrl(proj.repo))}" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>` : ""}
-        <a class="btn" href="#decisions"><span>Progress Graph (${cachedNodes.length}) ↓</span></a>
+        ${proj.repo ? `<a class="btn btn-accent" href="${esc(safeUrl(proj.repo))}" target="_blank" rel="noopener noreferrer"><span>GitHub</span></a>` : ""}
+        <a class="btn" href="#decisions"><span>Progress Graph (${cachedNodes.length})</span></a>
       </div>
       ${renderLiveRepoStrip(liveSyncEntry, { addedCommits: liveAddedCount })}
       <div class="mode-toggle" role="tablist" aria-label="Reading depth">
@@ -329,7 +329,7 @@ function render(proj) {
     <section class="boundless-blob-sec" id="decisions" aria-labelledby="decTitle">
       <div class="dec-head">
         <div>
-          <p class="mono kicker">${cachedNodes.length} Key Milestones &amp; Decisions · Click Any Node for Details</p>
+          <p class="ed-meta">${cachedNodes.length} key milestones and decisions, select any node for details</p>
           <h2 class="section-h2" id="decTitle">Progress Graph</h2>
         </div>
         <div class="tree-legend mono">
@@ -445,7 +445,7 @@ function render(proj) {
     const [res, bakedSync, cfgRes] = await Promise.all([
       fetch(`./data/projects/${slug}.json?v=32`),
       loadLiveSync(),
-      fetch("./data/site_config.json?v=253").catch(() => null),
+      fetch("./data/site_config.json?v=254").catch(() => null),
     ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const baseProj = await res.json();

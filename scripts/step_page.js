@@ -1,4 +1,4 @@
-import { initSiteShell, qs, esc } from "./site.js?v=253";
+import { initSiteShell, qs, esc } from "./site.js?v=254";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
 
@@ -79,14 +79,14 @@ const root = qs("#stepRoot");
       ? `<div class="lineage-children">
           <span class="mono muted-txt">Subsequent connected steps (${children.length})</span>
           <ul class="lineage-list">
-            ${children.map((c) => `<li><a class="text-link-subtle mono" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(c.id)}">${esc(c.date)} · ${esc(c.topic)} →</a></li>`).join("")}
+            ${children.map((c) => `<li><a class="editorial-link" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(c.id)}">${esc(c.date)}, ${esc(c.topic)}</a></li>`).join("")}
           </ul>
         </div>`
       : "";
 
     root.innerHTML = `
       <nav class="step-crumb mono" aria-label="Breadcrumb">
-        <a class="text-link-subtle" href="${esc(backPage.href)}">← Back to ${esc(backPage.label)} (${steps.length} nodes)</a>
+        <a class="editorial-link" href="${esc(backPage.href)}">Back to ${esc(backPage.label)} (${steps.length} nodes)</a>
         <span class="muted-txt">Step ${idx + 1} of ${steps.length}</span>
       </nav>
 
@@ -121,17 +121,17 @@ const root = qs("#stepRoot");
 
       <section class="step-lineage">
         ${parent
-          ? `<div class="lineage-parent"><span class="mono muted-txt">Branched from</span><a class="text-link" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(parent.id)}">← ${esc(parent.date)} · ${esc(parent.topic)}</a></div>`
+          ? `<div class="lineage-parent"><span class="mono muted-txt">Branched from</span><a class="editorial-link" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(parent.id)}">${esc(parent.date)}, ${esc(parent.topic)}</a></div>`
           : `<div class="lineage-parent"><span class="mono muted-txt">Root step · Start of recorded history</span></div>`}
         ${childrenHtml}
       </section>
 
       <nav class="step-pager" aria-label="Chronological step navigation">
         ${prev
-          ? `<a class="pager-link" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(prev.id)}"><span class="mono muted-txt">← Previous (${esc(prev.date)})</span><strong>${esc(prev.topic)}</strong></a>`
+          ? `<a class="pager-link" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(prev.id)}"><span class="muted-txt">Previous (${esc(prev.date)})</span><strong>${esc(prev.topic)}</strong></a>`
           : `<span class="pager-link is-empty mono muted-txt">Start of history</span>`}
         ${next
-          ? `<a class="pager-link pager-next" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(next.id)}"><span class="mono muted-txt">Next (${esc(next.date)}) →</span><strong>${esc(next.topic)}</strong></a>`
+          ? `<a class="pager-link pager-next" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(next.id)}"><span class="muted-txt">Next (${esc(next.date)})</span><strong>${esc(next.topic)}</strong></a>`
           : `<span class="pager-link pager-next is-empty mono muted-txt">Latest step</span>`}
       </nav>
     `;

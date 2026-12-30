@@ -1,5 +1,5 @@
-import { esc, safeUrl } from "./site.js?v=253";
-import { getLocal, setLocal } from "./storage.js?v=253";
+import { esc, safeUrl } from "./site.js?v=254";
+import { getLocal, setLocal } from "./storage.js?v=254";
 
 const LIVE_CACHE_PREFIX = "outrajas-gh-live-v1:";
 const LIVE_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes per visitor browser
@@ -155,14 +155,11 @@ export function renderLiveRepoStrip(syncEntry, { compact = false } = {}) {
   const pushedLabel = formatRelativeDate(syncEntry.pushedAt) || String(syncEntry.pushedAt || "").slice(0, 10);
   if (!pushedLabel) return "";
   return `
-    <div class="live-sync-strip mono ${compact ? "is-compact" : ""}" role="status" aria-label="Last repository update">
+    <div class="live-sync-strip ${compact ? "is-compact" : ""}" role="status" aria-label="Last repository update">
       <div class="live-sync-meta">
-        <span class="live-sync-badge"><i class="live-dot" aria-hidden="true"></i>Updated ${esc(pushedLabel)}</span>
+        <span class="live-sync-badge">Updated ${esc(pushedLabel)}</span>
         <span class="muted-txt">${esc(syncEntry.defaultBranch || "main")}</span>
       </div>
-      <a class="live-sync-commit" href="${esc(safeUrl(syncEntry.repo))}" target="_blank" rel="noopener noreferrer">
-        <span class="live-sync-msg">View source on GitHub</span>
-        <span aria-hidden="true">↗</span>
-      </a>
+      <a class="editorial-link" href="${esc(safeUrl(syncEntry.repo))}" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
     </div>`;
 }
