@@ -1,8 +1,8 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=250";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=251";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 import { initArchiveStage } from "./archive_stage.js";
-import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=250";
+import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=251";
 
 initSiteShell();
 
@@ -129,13 +129,16 @@ function renderArchive() {
           .map((a) => `<div class="b-arch-step"><span class="mono accent-txt">${esc(a.step)}</span><small>${esc(a.detail)}</small></div>`)
           .join("");
         const nodes = buildAllGraphNodes(p);
-        const tl = (p.timeline || [])
-          .map(
-            (t) => `<div class="mini-tl-row">
+        const cleanTl = (p.timeline || []).filter((t) => t.kind !== "git-day");
+        const tl = (cleanTl.length ? cleanTl : (p.timeline || []))
+          .slice(0, 6)
+          .map((t) => {
+            const plain = (t.steps || []).find((s) => !/^\s*\[[0-9a-f]{7,}\]/i.test(s));
+            return `<div class="mini-tl-row">
               <time class="mono">${esc(t.date)}</time>
-              <div><strong>${esc(t.summary)}</strong>${t.steps?.[0] ? `<p>${esc(t.steps[0])}</p>` : ""}</div>
-            </div>`,
-          )
+              <div><strong>${esc(String(t.summary || "").replace(/\s*\(\d+\s+commits?\)/i, ""))}</strong>${plain ? `<p>${esc(plain)}</p>` : ""}</div>
+            </div>`;
+          })
           .join("");
         const tests = (p.tests || [])
           .map(
@@ -217,8 +220,8 @@ function renderArchive() {
             ${arch ? `<div class="b-arch-row">${arch}</div>` : ""}
 
             <div class="archive-blob-wrap">
-              <p class="mono kicker" style="margin:0 0 6px;">${nodes.length} Nodes · Click Any Node to Open Full Technical Step →</p>
-              <canvas class="blob-canvas blob-canvas-sm" data-archive-blob="${esc(p.slug)}" aria-label="${esc(p.title)} step constellation"></canvas>
+              <p class="mono kicker" style="margin:0 0 6px;">${nodes.length} Key Steps · Click Any Node for Details →</p>
+              <canvas class="blob-canvas blob-canvas-sm" data-archive-blob="${esc(p.slug)}" aria-label="${esc(p.title)} progress graph"></canvas>
             </div>
 
             <div class="learn-grid">

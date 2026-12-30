@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=26" />
+  <link rel="stylesheet" href="./styles.css?v=28" />
 </head>
 <body class="has-cinema-stage">
   <a class="skip-link" href="#premier">Skip to projects</a>
@@ -33,7 +33,7 @@
       <a href="./konnekt.html">Konnekt</a>
       <a href="./hand-tracker.html">Hand Tracker</a>
       <a href="./archive.html">Built to Learn</a>
-      <a href="./explorations.html">Explorations</a>
+      <a href="./explorations.html">Explorations &amp; Active Work</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="header-tools">
@@ -50,7 +50,7 @@
     <a href="./konnekt.html">Konnekt Pipeline</a>
     <a href="./hand-tracker.html">Hand Tracker</a>
     <a href="./archive.html">Built to Learn</a>
-    <a href="./explorations.html">Explorations</a>
+    <a href="./explorations.html">Explorations &amp; Active Work</a>
     <a href="#contact">Contact</a>
     <a href="./resume.html">Resume PDF</a>
   </nav>
@@ -75,7 +75,7 @@
               <p class="story-body-bare" id="actBody">B.Tech in Mathematics and Computing (CS Specialization) at Manipal Institute of Technology. Building instrumented AI pipelines, real-time 3D hand tracking, and verifiable systems from first principles.</p>
               <div class="story-actions-bare">
                 <a class="text-link" id="actCta" href="./konnekt.html">Explore Konnekt →</a>
-                <a class="mono muted-txt text-link-subtle" href="./explorations.html">Study Plan ↗</a>
+                <a class="mono muted-txt text-link-subtle" href="./explorations.html">Explorations &amp; Active Work ↗</a>
                 <a class="mono muted-txt text-link-subtle" href="./resume.html">Resume ↗</a>
               </div>
             </div>
@@ -84,87 +84,51 @@
       </div>
     </section>
 
-    <!-- PROFILE & EDUCATION LEDGER -->
-    <section class="plain cinema-band intro-ledger-sec" id="intro" aria-labelledby="introTitle">
-      <div class="section-head">
-        <p class="mono kicker">Profile &amp; Academic Standing</p>
-        <h2 class="section-h2" id="introTitle">Ojas Apratim, in brief.</h2>
-      </div>
-      <dl class="intro-ledger">
-        <div class="il-row" data-slot="intro-01">
-          <dt class="mono accent-txt">Institution</dt>
-          <dd><strong>Manipal Institute of Technology (MIT), Manipal</strong> (MAHE). B.Tech in Mathematics and Computing (Computer Science Specialization), Batch of 2023-2027, graduating <strong>May 2027</strong>.</dd>
+    <!-- PROFILE + COURSEWORK (compact horizontal 2-column band) -->
+    <section class="plain cinema-band home-compact-band" id="intro" aria-labelledby="introTitle">
+      <div class="home-split-band">
+        <div class="home-split-col">
+          <div class="section-head section-head-tight">
+            <p class="mono kicker">Profile</p>
+            <h2 class="section-h2" id="introTitle">Ojas Apratim, in brief.</h2>
+          </div>
+          <dl class="intro-ledger intro-ledger-compact">
+            <div class="il-row">
+              <dt class="mono accent-txt">Institution</dt>
+              <dd><strong>MIT Manipal</strong> (MAHE), B.Tech Mathematics &amp; Computing (CS Spec.), graduating <strong>May 2027</strong>.</dd>
+            </div>
+            <div class="il-row">
+              <dt class="mono accent-txt">Focus</dt>
+              <dd>Applied ML, LLM systems, computer vision, geometric hand modelling, and passive OSINT research.</dd>
+            </div>
+            <div class="il-row">
+              <dt class="mono accent-txt">Availability</dt>
+              <dd>Internships starting <strong>Jan 2027+</strong> (4+ months, remote or on-site). Preferred: <a class="text-link-subtle" href="mailto:ojasapratim@gmail.com">ojasapratim@gmail.com</a>.</dd>
+            </div>
+          </dl>
         </div>
-        <div class="il-row" data-slot="intro-02">
-          <dt class="mono accent-txt">Technical Focus</dt>
-          <dd>Applied ML and LLM pipelines, computer vision, geometric hand modelling, OSINT-assisted entity enrichment, and measurable CPU-first software systems.</dd>
-        </div>
-        <div class="il-row" data-slot="intro-03">
-          <dt class="mono accent-txt">Engineering Method</dt>
-          <dd>Instrument first, verify against controlled baselines, document failed experiments openly, and separate production-ready components from active research gates.</dd>
-        </div>
-        <div class="il-row" data-slot="intro-04">
-          <dt class="mono accent-txt">Availability</dt>
-          <dd>Seeking AI/ML, LLM Systems, or Computer Vision internships starting January 2027 and later (remote or on-site, 4+ months). Preferred contact: <a class="text-link-subtle" href="mailto:ojasapratim@gmail.com">ojasapratim@gmail.com</a>.</dd>
-        </div>
-      </dl>
-    </section>
 
-    <!-- MIT MANIPAL MATHEMATICS & COMPUTING COURSEWORK -->
-    <section class="plain cinema-band coursework-sec" id="coursework" aria-labelledby="cwTitle">
-      <div class="section-head">
-        <p class="mono kicker">MIT Manipal · B.Tech Mathematics &amp; Computing (2023-2027)</p>
-        <h2 class="section-h2" id="cwTitle">Core Coursework &amp; Mathematical Foundations.</h2>
+        <div class="home-split-col cw-compact-card" id="coursework" aria-labelledby="cwTitle">
+          <div class="section-head section-head-tight">
+            <p class="mono kicker">MIT Manipal · B.Tech M&amp;C (2023-2027)</p>
+            <h2 class="section-h2" id="cwTitle">Coursework.</h2>
+          </div>
+          <p class="cw-compact-lead">Combines pure and applied mathematics with core computer science: linear algebra, probability, real &amp; vector analysis, discrete math, algorithms, DBMS, OS, ML, and AI with labs and electives.</p>
+          <div class="cw-pill-row mono" aria-label="Coursework areas">
+            <span>Math &amp; Stats</span>
+            <span>CS Core &amp; Systems</span>
+            <span>ML, AI &amp; Electives</span>
+          </div>
+          <a class="btn btn-accent cw-syllabus-btn" href="https://www.manipal.edu/academics/programs/btech-in-mathematics-and-computing-mit-manipal" target="_blank" rel="noopener noreferrer">
+            <span>Official MIT Manipal Syllabus</span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
-      <p class="cw-lead">Structured around the intersection of pure/applied mathematics, probability, and core computer science. Summarized by concept and applied aspect rather than linking a raw syllabus PDF.</p>
-      <div class="cw-grid">
-        <article class="cw-item">
-          <span class="mono accent-txt">Sem III · Math + Systems</span>
-          <h3>Computational Linear Algebra</h3>
-          <p>Vector spaces, matrix factorizations (QR, SVD, eigendecomposition), conditioning, and numerical stability. Directly underpins 3D rotation kinematics in GSFT and subspace geometry in ML.</p>
-        </article>
-        <article class="cw-item">
-          <span class="mono accent-txt">Sem III · Theory</span>
-          <h3>Probability &amp; Stochastic Processes</h3>
-          <p>Distributions, expectation, convergence, Markov chains, and estimation fundamentals. Forms the basis for confidence scoring, noise averaging in astrophotography stacking, and ML evaluation.</p>
-        </article>
-        <article class="cw-item">
-          <span class="mono accent-txt">Sem III · CS Core</span>
-          <h3>Data Structures &amp; Advanced Programming</h3>
-          <p>Trees, graphs, hashing, asymptotic complexity, and modular implementation with accompanying labs. Applied directly in Konnekt's traversal graphs and caching layers.</p>
-        </article>
-        <article class="cw-item">
-          <span class="mono accent-txt">Sem III · Foundations</span>
-          <h3>Discrete Math &amp; Elementary Number Theory</h3>
-          <p>Combinatorics, graph theory, modular arithmetic, proofs, and induction. Builds formal reasoning for algorithmic correctness and state-space constraints.</p>
-        </article>
-        <article class="cw-item">
-          <span class="mono accent-txt">Sem IV · Analysis</span>
-          <h3>Real Analysis, Vector Analysis &amp; Complex Variables</h3>
-          <p>Limits, continuity, metric convergence, multivariable calculus, gradients, and complex methods. Grounds continuous optimization and differentiable skinning/kinematic losses.</p>
-        </article>
-        <article class="cw-item">
-          <span class="mono accent-txt">Sem IV · Algebra &amp; Logic</span>
-          <h3>Algebraic Structures, Logic &amp; Computability</h3>
-          <p>Groups, rings, formal logic, automata, and computability limits. Clarifies transformation groups such as SO(3) and decidability boundaries in rule-based pipelines.</p>
-        </article>
-        <article class="cw-item">
-          <span class="mono accent-txt">Sem IV · Systems</span>
-          <h3>Database Systems &amp; Operating Systems</h3>
-          <p>Relational normalization, SQL, indexing, transactions, processes, scheduling, memory, and concurrency (with labs). Applied in SQLite audit ledgers and Oracle-backed ERP design.</p>
-        </article>
-        <article class="cw-item">
-          <span class="mono accent-txt">Year III-IV · Applied</span>
-          <h3>Algorithms, ML, AI &amp; Numerical Methods</h3>
-          <p>Design and analysis of algorithms, machine learning, artificial intelligence, multivariate and time-series analysis, software engineering, and program/open electives.</p>
-        </article>
-      </div>
-      <p class="interests-note mono muted-txt">Source: MIT Manipal B.Tech Mathematics &amp; Computing curriculum outline (common Year I foundation + specialized Year II-IV core, labs, electives, and final-year project).</p>
     </section>
 
     <!-- PREMIER SYSTEMS -->
-    <section class="plain cinema-band" id="premier" aria-labelledby="premierTitle">
-      <div class="section-head">
+    <section class="plain cinema-band home-compact-band" id="premier" aria-labelledby="premierTitle">
+      <div class="section-head section-head-tight">
         <p class="mono kicker">Premier Systems</p>
         <h2 class="section-h2" id="premierTitle">Two flagship builds with real logs and audit trails.</h2>
       </div>
@@ -173,7 +137,7 @@
         <a class="bp-item" href="./konnekt.html">
           <div class="pc-top mono">
             <span class="accent-txt">01 · KONNEKT</span>
-            <span id="konnektMeta">83% · 25 dates · 10 tests</span>
+            <span id="konnektMeta">83% · Active</span>
           </div>
           <h3>Konnekt Pipeline</h3>
           <p>Local-first discovery, OSINT-assisted entity enrichment, cloud/local LLM processing, and mandatory human review. Audited from 47 to 83/100 across 22,524 run_log rows.</p>
@@ -183,7 +147,7 @@
         <a class="bp-item" href="./hand-tracker.html">
           <div class="pc-top mono">
             <span class="accent-txt">02 · GSFT</span>
-            <span id="gsftMeta">58% · 20 dates · 23 tests</span>
+            <span id="gsftMeta">58% · Active</span>
           </div>
           <h3>GSFT Hand Tracker</h3>
           <p>Real-time 21-DOF MANO hand tracking with direct CPU surface skinning (~0.6-1 ms), controlled replay benchmarks, and real K-G-R simulator demonstrations.</p>
@@ -200,152 +164,87 @@
       </a>
     </section>
 
-    <!-- INTELLECTUAL INTERESTS -->
-    <section class="plain cinema-band interests-sec" id="interests" aria-labelledby="interestsTitle">
-      <div class="section-head interests-head">
-        <div>
-          <p class="mono kicker">Domains &amp; Research Directions</p>
-          <h2 class="section-h2" id="interestsTitle">Core focus and adjacent disciplines.</h2>
-        </div>
-        <a class="mono text-link-subtle" href="./explorations.html">Open Study Plan &amp; Reading Notes →</a>
-      </div>
-      <div class="interests-grid">
-        <article class="interest-room">
-          <span class="mono accent-txt">01 · Foundations</span>
-          <h3>Mathematics &amp; theoretical structure</h3>
-          <p>Linear algebra, SVD, optimization, probability, numerical methods, and geometry underpinning modern computation.</p>
-        </article>
-        <article class="interest-room">
-          <span class="mono accent-txt">02 · Professional Focus</span>
-          <h3>Machine learning &amp; computer vision</h3>
-          <p>Representation learning, geometric hand modelling, dataset audits, and controlled error analysis under real-world drift.</p>
-        </article>
-        <article class="interest-room">
-          <span class="mono accent-txt">03 · Inquiry</span>
-          <h3>Philosophy &amp; epistemology</h3>
-          <p>Scientific realism, uncertainty, falsifiability, and what counts as valid evidence when evaluating models.</p>
-        </article>
-        <article class="interest-room">
-          <span class="mono accent-txt">04 · Natural Sciences</span>
-          <h3>Astronomy &amp; computational imaging</h3>
-          <p>Deep-sky image stacking (Sequator), noise averaging, signal-to-noise ratio, and inferring structure from faint observations.</p>
-        </article>
-        <article class="interest-room">
-          <span class="mono accent-txt">05 · Professional Focus</span>
-          <h3>Software engineering &amp; systems</h3>
-          <p>Backend APIs, SQLite/Oracle schemas, caching, OSINT enrichment pipelines, telemetry, and Colab/Kaggle batch compute.</p>
-        </article>
-        <article class="interest-room">
-          <span class="mono accent-txt">06 · Extracurricular</span>
-          <h3>Theatre &amp; collaborative production</h3>
-          <p>Stage performance and management committee work with Ada Dramatics Club at MIT Manipal.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- BACKGROUND -->
-    <section class="plain cinema-band" id="about" aria-labelledby="aboutTitle">
-      <div class="section-head">
+    <!-- BACKGROUND (compact horizontal 3-column strip) -->
+    <section class="plain cinema-band home-compact-band" id="about" aria-labelledby="aboutTitle">
+      <div class="section-head section-head-tight">
         <p class="mono kicker">Background</p>
         <h2 class="section-h2" id="aboutTitle">Experience, Activities &amp; Stack.</h2>
       </div>
-      <div class="exp-spread">
-        <div class="exp-col">
+      <div class="exp-tri-grid">
+        <article class="exp-mini-col">
           <h3 class="col-label mono">Experience</h3>
-          <article class="exp-entry">
-            <header class="exp-head">
-              <div><h4>MadTales.ai</h4><p class="exp-role">AI/ML Intern · Remote</p></div>
+          <div class="exp-mini-item">
+            <header class="exp-mini-head">
+              <h4>MadTales.ai</h4>
               <time class="mono accent-txt">Jun - Jul 2025</time>
             </header>
-            <div class="exp-prose">
-              <p>Worked on applied machine learning and AI application development, contributing to data preprocessing, model experimentation, evaluation, and integration workflows.</p>
-              <p>The experience involved working with practical ML pipelines, exploring lightweight model deployment considerations, and testing the integration of machine learning components into application-level environments.</p>
-              <p>This provided exposure to the engineering challenges involved in moving machine learning models beyond experimentation and into usable software systems.</p>
-            </div>
-            <p class="exp-nda mono muted-txt">Internal datasets, proprietary functionality, and implementation specifics omitted under NDA.</p>
-          </article>
+            <p class="exp-role">AI/ML Intern · Remote</p>
+            <p class="exp-mini-copy">Applied ML pipelines: data preprocessing, model experimentation, evaluation, and lightweight deployment integration into application workflows.</p>
+            <p class="exp-nda mono muted-txt">Proprietary details omitted under NDA.</p>
+          </div>
+        </article>
 
-          <h3 class="col-label mono exp-subhead">Extracurriculars &amp; Campus Roles</h3>
-          <article class="exp-entry">
-            <header class="exp-head">
-              <div><h4>Astronomy Club, MIT Manipal</h4><p class="exp-role">Management Committee Member</p></div>
+        <article class="exp-mini-col">
+          <h3 class="col-label mono">Campus Roles</h3>
+          <div class="exp-mini-item">
+            <header class="exp-mini-head">
+              <h4>Astronomy Club</h4>
               <time class="mono accent-txt">MIT Manipal</time>
             </header>
-            <div class="exp-prose">
-              <p>My involvement with the Astronomy Club extended beyond observational astronomy into the computational and image-processing side of the discipline.</p>
-              <p>I spent considerable time exploring long-exposure and deep-sky astrophotography, particularly the challenges involved in extracting useful astronomical information from noisy observations. This included image stacking, post-processing, signal-to-noise trade-offs, and understanding how multiple exposures can be combined to improve the final image.</p>
-              <p>I also contributed to helping junior members learn these techniques, covering astronomical observation, geometric navigation and orientation in the night sky, image acquisition, and post-processing workflows using tools such as Sequator. Additionally, I participated in organising and conducting a workshop covering astrophotography and image-stacking techniques in collaboration with the astronomy community. <a class="text-link-subtle mono" href="./explorations.html#astro">View Astrophotography Grid →</a></p>
-            </div>
-          </article>
-          <article class="exp-entry">
-            <header class="exp-head">
-              <div><h4>Ada Dramatics Club, MIT Manipal</h4><p class="exp-role">Management Committee Member</p></div>
-              <time class="mono accent-txt">Aug 2023 - Dec 2024 (1st - 2nd Year)</time>
+            <p class="exp-mini-copy">Management Committee. Deep-sky stacking (Sequator), noise averaging &amp; junior workshops. <a class="text-link-subtle mono" href="./explorations.html#astro">Gallery →</a></p>
+          </div>
+          <div class="exp-mini-item">
+            <header class="exp-mini-head">
+              <h4>Ada Dramatics</h4>
+              <time class="mono accent-txt">Aug 2023 - Dec 2024</time>
             </header>
-            <div class="exp-prose">
-              <p>Participated in theatrical productions and the organisational activities of the club, contributing to managing club operations and teaching and guiding junior members.</p>
-            </div>
-            <ul class="exp-list">
-              <li>Performed in <strong>Unmaad</strong>, IIM Bangalore.</li>
-              <li>Performed in <strong>Revels</strong>, MIT Manipal.</li>
-            </ul>
-          </article>
-        </div>
-        <div class="exp-col exp-col-side">
-          <div>
-            <h3 class="col-label mono">Education</h3>
-            <div class="exp-entry">
-              <header class="exp-head">
-                <div><h4>Manipal Institute of Technology</h4><p class="exp-role">B.Tech Mathematics &amp; Computing (CS Spec.)</p></div>
-                <time class="mono accent-txt">2023 - May 2027</time>
-              </header>
-            </div>
+            <p class="exp-mini-copy">Management Committee. Operations, mentoring &amp; stage performances at Unmaad (IIM-B) and Revels (MIT).</p>
           </div>
-          <div>
-            <h3 class="col-label mono">Technical Stack</h3>
-            <dl class="stack-dl">
-              <div><dt>Languages</dt><dd>Python, C++, Java, TypeScript/JS, SQL, R</dd></div>
-              <div><dt>ML / CV</dt><dd>PyTorch, TFLite, MANO, OpenCV, LangGraph, Qdrant</dd></div>
-              <div><dt>Systems</dt><dd>FastAPI, Spring Boot, SQLite, Oracle SQL, Playwright, pytest</dd></div>
-              <div><dt>Cloud / Compute</dt><dd>Kaggle (2x T4, 30h/wk), Google Colab (T4), Groq API, Ollama</dd></div>
-            </dl>
-          </div>
-        </div>
+        </article>
+
+        <article class="exp-mini-col">
+          <h3 class="col-label mono">Stack &amp; Compute</h3>
+          <dl class="stack-dl stack-dl-compact">
+            <div><dt>Languages</dt><dd>Python, C++, Java, JS/TS, SQL, R</dd></div>
+            <div><dt>ML / CV</dt><dd>PyTorch, TFLite, MANO, OpenCV, LangGraph, Qdrant</dd></div>
+            <div><dt>Systems</dt><dd>FastAPI, Spring Boot, SQLite, Oracle SQL, Playwright</dd></div>
+            <div><dt>Compute</dt><dd>Kaggle (2x T4, 30h/wk), Colab, Groq API, Ollama</dd></div>
+          </dl>
+        </article>
       </div>
     </section>
 
-    <!-- CONTACT (clean balanced two-email hairline ledger) -->
-    <section class="plain contact-sec cinema-band" id="contact" aria-labelledby="contactTitle">
-      <div class="section-head">
-        <p class="mono kicker">Contact · Open for Jan 2027 and Later</p>
-        <h2 class="section-h2" id="contactTitle">Direct Contact.</h2>
+    <!-- CONTACT (compact horizontal strip) -->
+    <section class="plain contact-sec cinema-band home-compact-band" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-band-head">
+        <div>
+          <p class="mono kicker" style="margin-bottom:4px;">Contact · Open for Jan 2027+</p>
+          <h2 class="section-h2" id="contactTitle">Direct Contact.</h2>
+        </div>
+        <ul class="contact-links-inline mono">
+          <li><a href="https://github.com/Outrajas" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/ojas-apratim-653785318" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href="./resume.html">Resume PDF →</a></li>
+        </ul>
       </div>
-      <div class="contact-ledger">
-        <div class="cl-row">
+      <div class="contact-ledger-h">
+        <div class="cl-card">
           <span class="mono accent-txt">Personal Email</span>
           <a class="cl-val" href="mailto:ojasapratim@gmail.com">ojasapratim@gmail.com</a>
-          <button class="btn copy-btn cl-copy" type="button" data-copy="ojasapratim@gmail.com">
-            <span class="copy-state">Copy</span>
-          </button>
+          <button class="btn copy-btn cl-copy" type="button" data-copy="ojasapratim@gmail.com"><span class="copy-state">Copy</span></button>
         </div>
-        <div class="cl-row">
+        <div class="cl-card">
           <span class="mono accent-txt">Domain Email</span>
           <a class="cl-val" href="mailto:ojas@outrajas.tech">ojas@outrajas.tech</a>
-          <button class="btn copy-btn cl-copy" type="button" data-copy="ojas@outrajas.tech">
-            <span class="copy-state">Copy</span>
-          </button>
+          <button class="btn copy-btn cl-copy" type="button" data-copy="ojas@outrajas.tech"><span class="copy-state">Copy</span></button>
         </div>
-        <div class="cl-row">
+        <div class="cl-card">
           <span class="mono accent-txt">Phone</span>
           <a class="cl-val mono" href="tel:+916266324349">+91 6266324349</a>
           <a class="btn btn-accent cl-copy" href="./resume.html"><span>Resume PDF →</span></a>
         </div>
       </div>
       <span class="sr-only" id="copyStatus" aria-live="polite"></span>
-      <ul class="contact-links mono">
-        <li><a href="https://github.com/Outrajas" target="_blank" rel="noopener noreferrer">GitHub / Outrajas ↗</a></li>
-        <li><a href="https://www.linkedin.com/in/ojas-apratim-653785318" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-      </ul>
     </section>
   </main>
 
@@ -354,6 +253,6 @@
     <span><a href="./audit.html">Security &amp; Status</a> · Zero trackers</span>
   </footer>
 
-  <script type="module" src="./scripts/home.js?v=250"></script>
+  <script type="module" src="./scripts/home.js?v=251"></script>
 </body>
 </html>

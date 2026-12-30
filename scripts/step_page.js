@@ -1,4 +1,4 @@
-import { initSiteShell, qs, esc } from "./site.js?v=250";
+import { initSiteShell, qs, esc } from "./site.js?v=251";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
 
@@ -42,7 +42,17 @@ const root = qs("#stepRoot");
     const res = await fetch(`./data/projects/${slug}.json`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const proj = await res.json();
-    const steps = proj.steps || [];
+    const rawSteps = proj.steps || [];
+    const keepKinds = new Set(["decision", "milestone", "architecture", "insight"]);
+    const filteredSteps = rawSteps.filter((s) => keepKinds.has(s.kind) || s.tier === 0);
+    const cleanText = (v) => String(v || "").replace(/\s*\(commit\s+[0-9a-f]+\)/gi, "").replace(/^\s*\[[0-9a-f]{7,}\]\s*/i, "").replace(/\[[0-9a-f]{7,}\]\s*/gi, "").trim();
+    const steps = (filteredSteps.length >= 4 ? filteredSteps : rawSteps.filter((s) => s.kind !== "commit")).map((s) => ({
+      ...s,
+      topic: cleanText(s.topic || s.summary || ""),
+      summary: cleanText(s.summary || s.topic || ""),
+      details: cleanText(s.details || ""),
+      artifact: s.kind || "",
+    }));
     if (!steps.length) throw new Error("No step entries available for this project.");
 
     let idx = steps.findIndex((s) => s.id === stepId);

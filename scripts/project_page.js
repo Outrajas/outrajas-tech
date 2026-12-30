@@ -1,10 +1,10 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=250";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=251";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
 import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
-import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=250";
+import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=251";
 
 const slug = document.body.dataset.project;
 let sceneCtrl = null;
@@ -68,47 +68,39 @@ let liveSyncEntry = null;
 let liveAddedCount = 0;
 
 function renderTimeline(proj) {
-  const all = proj.timeline.filter((item) => timelineFilter === "all" || item.kind === timelineFilter);
+  // Show a clean, plain-language milestone timeline (raw git commit-days removed)
+  const cleanAll = (proj.timeline || []).filter((item) => item.kind !== "git-day");
+  const all = cleanAll.length ? cleanAll : (proj.timeline || []);
   const items = all.slice(0, timelineLimit);
-  const kinds = ["all", ...new Set(proj.timeline.map((t) => t.kind))];
-  const filtersHtml = kinds
-    .map(
-      (k) => `<button class="chip-btn ${timelineFilter === k ? "is-active" : ""}" type="button" data-tl-filter="${esc(k)}">${esc(k === "git-day" ? "git" : k)}</button>`,
-    )
-    .join("");
 
   const listHtml = items.length
     ? items
-    .map(
-      (t) => `
+        .map((t) => {
+          const plainStep = (t.steps || []).find((s) => !/^\s*\[[0-9a-f]{7,}\]/i.test(s) && !/\+\d+\s+more commits/i.test(s));
+          return `
         <article class="tl-entry">
           <div class="tl-date-col mono">
             <span class="tl-pip" aria-hidden="true"></span>
             <time>${esc(t.date)}</time>
-            <span class="tl-kind">${esc(t.kind === "git-day" ? "git" : t.kind)}</span>
           </div>
           <div class="tl-body">
             <div class="tl-head">
-              <h4>${t.url ? `<a class="text-link-subtle" href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener noreferrer">${esc(t.summary)} ↗</a>` : esc(t.summary)}</h4>
-              ${t.status ? `<span class="status-tag mono">${esc(t.status)}</span>` : ""}
+              <h4>${esc(String(t.summary || "").replace(/\s*\(\d+\s+commits?\)/i, "").replace(/\s*\(commit\s+[0-9a-f]+\)/i, ""))}</h4>
+              ${t.status && t.status !== "Committed" ? `<span class="status-tag mono">${esc(t.status)}</span>` : ""}
             </div>
-            ${t.steps?.length ? `<ul class="tl-steps">${t.steps.slice(0, 3).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+            ${plainStep ? `<p class="tl-plain-note">${esc(plainStep)}</p>` : ""}
           </div>
-        </article>`,
-    )
+        </article>`;
+        })
         .join("")
-    : `<p class="empty-note mono">No entries match "${esc(timelineFilter)}".</p>`;
+    : `<p class="empty-note mono">No milestones logged yet.</p>`;
 
   const moreBtn =
     all.length > timelineLimit
-      ? `<button class="btn wl-more" type="button" id="tlMoreBtn">Show all ${all.length} entries</button>`
+      ? `<button class="btn wl-more" type="button" id="tlMoreBtn">Show all ${all.length} milestones</button>`
       : "";
 
   return `
-    <div class="sub-toolbar">
-      <div class="filter-row" role="group" aria-label="Filter timeline">${filtersHtml}</div>
-      <span class="mono muted-txt">${items.length} / ${all.length}</span>
-    </div>
     <div class="tl-spine">${listHtml}</div>
     ${moreBtn}
   `;
@@ -317,10 +309,8 @@ function render(proj) {
     </section>` : "";
 
   let subBody = "";
-  if (activeSubTab === "timeline") subBody = renderTimeline(proj);
-  else if (activeSubTab === "tests") subBody = renderTests(proj);
-  else if (activeSubTab === "worklog") subBody = renderWorklog(proj);
-  else subBody = `<ul class="sources-list">${sourcesHtml}</ul>`;
+  if (activeSubTab === "tests") subBody = renderTests(proj);
+  else subBody = renderTimeline(proj);
 
   rootEl.innerHTML = `
     <section class="boundless-hero">
@@ -329,7 +319,7 @@ function render(proj) {
       <p class="boundless-summary">${esc(proj.summary)}</p>
       <div class="proj-mast-links">
         ${proj.repo ? `<a class="btn btn-accent" href="${esc(safeUrl(proj.repo))}" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>` : ""}
-        <a class="btn" href="#decisions"><span>Full Graph (${cachedNodes.length}) ↓</span></a>
+        <a class="btn" href="#decisions"><span>Progress Graph (${cachedNodes.length}) ↓</span></a>
       </div>
       ${renderLiveRepoStrip(liveSyncEntry, { addedCommits: liveAddedCount })}
       <div class="mode-toggle" role="tablist" aria-label="Reading depth">
@@ -351,8 +341,8 @@ function render(proj) {
     <section class="boundless-blob-sec" id="decisions" aria-labelledby="decTitle">
       <div class="dec-head">
         <div>
-          <p class="mono kicker">${cachedNodes.length} Nodes · Click Any Node to Open Full Technical Step Page</p>
-          <h2 class="section-h2" id="decTitle">Complete Engineering History</h2>
+          <p class="mono kicker">${cachedNodes.length} Key Milestones &amp; Decisions · Click Any Node for Details</p>
+          <h2 class="section-h2" id="decTitle">Progress Graph</h2>
         </div>
         <div class="tree-legend mono">
           <span><i class="lg-dot s-shipped"></i>Shipped</span>
@@ -399,18 +389,12 @@ function render(proj) {
     </section>
 
     <section class="boundless-logs">
-      <div class="subtabs" role="tablist" aria-label="Project logs">
+      <div class="subtabs" role="tablist" aria-label="Project progress">
         <button class="subtab ${activeSubTab === "timeline" ? "is-active" : ""}" role="tab" aria-selected="${activeSubTab === "timeline"}" data-subtab="timeline">
-          Changes <span class="mono">${Math.min(timelineLimit, proj.timeline.length)}/${proj.timeline.length}</span>
+          Progress Timeline
         </button>
         <button class="subtab ${activeSubTab === "tests" ? "is-active" : ""}" role="tab" aria-selected="${activeSubTab === "tests"}" data-subtab="tests">
-          Tests <span class="mono">${proj.tests.length}</span>
-        </button>
-        <button class="subtab ${activeSubTab === "worklog" ? "is-active" : ""}" role="tab" aria-selected="${activeSubTab === "worklog"}" data-subtab="worklog">
-          Work Log <span class="mono">${proj.worklog.length}</span>
-        </button>
-        <button class="subtab ${activeSubTab === "sources" ? "is-active" : ""}" role="tab" aria-selected="${activeSubTab === "sources"}" data-subtab="sources">
-          Sources
+          Key Checks <span class="mono">${proj.tests.length}</span>
         </button>
       </div>
       <div class="subtab-body">${subBody}</div>
@@ -478,7 +462,7 @@ function render(proj) {
     const [res, bakedSync, cfgRes] = await Promise.all([
       fetch(`./data/projects/${slug}.json?v=32`),
       loadLiveSync(),
-      fetch("./data/site_config.json?v=250").catch(() => null),
+      fetch("./data/site_config.json?v=251").catch(() => null),
     ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const baseProj = await res.json();

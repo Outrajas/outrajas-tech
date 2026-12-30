@@ -1,8 +1,9 @@
-import { initSiteShell, qs, qsa, esc } from "./site.js?v=250";
+import { initSiteShell, qs, qsa, esc } from "./site.js?v=251";
 
-initSiteShell();
+const shell = initSiteShell();
+const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
 
-// Window-in-window Astrophotography Gallery Modal (hydrates heavy GIFs on demand when opened)
+// Window-in-window Astrophotography Gallery Modal (hydrates heavy videos on demand when opened)
 (() => {
   const openBtn = qs("#openAstroModal");
   const modal = qs("#astroWindowModal");
@@ -85,71 +86,182 @@ initSiteShell();
   applySplit(range.value || 50);
 })();
 
-// Interconnected Concept Map focused on study disciplines & theory
-const MAP_NODES = [
-  { id: "la",     x: 110, y: 120, r: 15, label: "Linear Algebra",      group: "math",    desc: "Subspaces, QR/SVD, eigenvalues, spectral theorem, and numerical conditioning.", links: [["Stage 01 Plan", "#ai-plan"], ["Primary Texts", "#sources"]] },
-  { id: "prob",   x: 265, y: 78,  r: 14, label: "Probability & Stats", group: "math",    desc: "MLE, Fisher information, James-Stein shrinkage, FDR control, and Monte Carlo basics.", links: [["Stage 02 Plan", "#ai-plan"], ["Primary Texts", "#sources"]] },
-  { id: "opt",    x: 420, y: 118, r: 15, label: "Convex Opt & ML",     group: "ml",      desc: "Duality, KKT, proximal methods, calibration (ECE/Brier), and causal DAGs.", links: [["Stage 03 Plan", "#ai-plan"]] },
-  { id: "astro",  x: 140, y: 245, r: 12, label: "Astronomy & SNR",     group: "science", desc: "Deep-sky image stacking, photon signal vs. readout noise, and √N averaging.", links: [["Astro Gallery", "#astro-preview"]] },
-  { id: "epist",  x: 295, y: 215, r: 13, label: "Epistemology",        group: "phil",    desc: "Scientific realism, falsifiability, sealed evaluation, and justification under uncertainty.", links: [["Primary Texts", "#sources"], ["OSINT Concepts", "#osint-concepts"]] },
-  { id: "osint",  x: 465, y: 240, r: 14, label: "OSINT & Hygiene",     group: "sys",     desc: "Passive reconnaissance, CT logs, entity corroboration, and strict professional boundaries.", links: [["OSINT Concepts", "#osint-concepts"]] },
-  { id: "dl",     x: 615, y: 165, r: 14, label: "DL / SSL / LLMs",     group: "ml",      desc: "Autograd, ViT, RoPE/GQA Transformers, diffusion/flow matching, DINO/JEPA, and RLVR.", links: [["Stages 04-09", "#ai-plan"]] },
-  { id: "sys",    x: 595, y: 290, r: 13, label: "GPU & Systems",       group: "sys",     desc: "Roofline models, collective communication math, memory-bound profiling, and CUDA kernels.", links: [["Stage 10 Plan", "#ai-plan"]] },
-  { id: "drama",  x: 345, y: 315, r: 11, label: "Theatre & Clarity",   group: "craft",   desc: "Stage work and clear technical communication through Ada Dramatics Club.", links: [["Background", "./index.html#about"]] },
+// Actively Reading rotator (circulating in groups of 5)
+const READING_GROUPS = [
+  {
+    label: "Foundations & Inference",
+    items: [
+      ["01", "Spectral Theory & SVD", "Low-rank geometry, conditioning & numerical stability."],
+      ["02", "Fisher Info & Cramer-Rao", "Variance bounds, MLE efficiency & shrinkage."],
+      ["03", "Convex Duality & KKT", "Proximal optimization & constrained objectives."],
+      ["04", "Reverse-Mode Autograd", "Vector-Jacobian products & float64 grad checks."],
+      ["05", "Epistemology & Falsifiability", "Sealed evaluation sets & valid evidence standards."],
+    ],
+  },
+  {
+    label: "Modern ML & Vision",
+    items: [
+      ["06", "RoPE, GQA & KV-Cache", "Long-context attention scaling & memory budgets."],
+      ["07", "Flow Matching & Score Models", "Continuous denoising paths & sample quality."],
+      ["08", "DINO & JEPA World Models", "Self-supervised representations & collapse diagnostics."],
+      ["09", "GRPO & Verifiable Rewards", "RL post-training loops without critic bloat."],
+      ["10", "Geometric Hand Kinematics", "MANO pose spaces & real-time CPU skinning."],
+    ],
+  },
+  {
+    label: "Systems & Imaging",
+    items: [
+      ["11", "Roofline & Tiled Kernels", "Compute vs. bandwidth ceilings in GPU code."],
+      ["12", "Calibration & Drift Audits", "ECE, Brier scores & dataset shift checks."],
+      ["13", "Graph Traversal & Dedup", "Canonical URLs, suffix guards & frontier control."],
+      ["14", "Signal-to-Noise Stacking", "Exposure alignment, calibration & sqrt(N) gains."],
+      ["15", "Entity Resolution & Proofs", "Cross-source corroboration & proximity bounds."],
+    ],
+  },
 ];
 
-const MAP_EDGES = [
-  ["la", "prob"], ["la", "opt"], ["la", "astro"], ["prob", "opt"],
-  ["astro", "epist"], ["opt", "dl"], ["epist", "osint"], ["epist", "prob"],
-  ["osint", "dl"], ["dl", "sys"], ["la", "dl"], ["la", "sys"],
-  ["epist", "drama"], ["drama", "osint"],
-];
+(() => {
+  const deckEl = qs("#readingDeck");
+  const titleEl = qs("#readingGroupTitle");
+  const metaEl = qs("#readingGroupMeta");
+  const dotsEl = qs("#readingDots");
+  const prevBtn = qs("#readingPrev");
+  const nextBtn = qs("#readingNext");
+  const pauseBtn = qs("#readingPause");
+  const cardEl = qs("#reading-now");
+  if (!deckEl || !dotsEl) return;
 
-const mapWrap = qs("#knowledgeMap");
-const mapInspector = qs("#mapInspector");
+  let groupIdx = 0;
+  let paused = prefersReducedMotion || shell.isCalm();
+  let hovered = false;
+  let timer = null;
 
-if (mapWrap && mapInspector) {
-  let selId = "la";
-  const byId = Object.fromEntries(MAP_NODES.map((n) => [n.id, n]));
-
-  function renderMap() {
-    const active = byId[selId];
-    const connected = new Set([selId]);
-    MAP_EDGES.forEach(([a, b]) => {
-      if (a === selId) connected.add(b);
-      if (b === selId) connected.add(a);
+  function renderDots() {
+    dotsEl.innerHTML = READING_GROUPS.map(
+      (g, i) =>
+        `<button type="button" class="reading-dot ${i === groupIdx ? "is-active" : ""}" role="tab" aria-selected="${i === groupIdx}" aria-label="Group ${i + 1}: ${esc(g.label)}" data-group="${i}"></button>`,
+    ).join("");
+    dotsEl.querySelectorAll("[data-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showGroup(Number(btn.dataset.group));
+        restartTimer();
+      });
     });
-
-    const edgesSvg = MAP_EDGES.map(([a, b]) => {
-      const na = byId[a], nb = byId[b];
-      const hot = a === selId || b === selId;
-      return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" class="km-edge ${hot ? "is-hot" : ""}" />`;
-    }).join("");
-
-    const nodesSvg = MAP_NODES.map((n) => {
-      const isSel = n.id === selId;
-      const isNbr = connected.has(n.id);
-      return `<g class="km-node km-${n.group} ${isSel ? "is-sel" : ""} ${isNbr ? "is-lit" : ""}" data-km="${n.id}" tabindex="0" role="button" aria-label="${esc(n.label)}">
-        <circle cx="${n.x}" cy="${n.y}" r="${n.r + (isSel ? 5 : 0)}" class="km-halo" />
-        <circle cx="${n.x}" cy="${n.y}" r="${n.r * 0.56}" class="km-core" />
-        <text x="${n.x}" y="${n.y + n.r + 16}" text-anchor="middle" class="km-lbl">${esc(n.label)}</text>
-      </g>`;
-    }).join("");
-
-    mapWrap.innerHTML = `<svg viewBox="0 0 720 370" class="km-svg" role="img" aria-label="Interconnected map of study areas and theory">${edgesSvg}${nodesSvg}</svg>`;
-    mapWrap.querySelectorAll("[data-km]").forEach((el) => {
-      const select = () => { selId = el.dataset.km; renderMap(); };
-      el.addEventListener("click", select);
-      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
-    });
-
-    mapInspector.innerHTML = `
-      <span class="mono accent-txt">${esc(active.label)}</span>
-      <p>${esc(active.desc)}</p>
-      <div class="km-links mono">
-        ${active.links.map(([lbl, href]) => `<a class="text-link-subtle" href="${esc(href)}">${esc(lbl)} →</a>`).join("")}
-      </div>
-    `;
   }
-  renderMap();
-}
+
+  function showGroup(idx) {
+    groupIdx = (idx + READING_GROUPS.length) % READING_GROUPS.length;
+    const g = READING_GROUPS[groupIdx];
+    deckEl.classList.add("is-swapping");
+    window.setTimeout(() => {
+      if (titleEl) titleEl.textContent = g.label;
+      if (metaEl) metaEl.textContent = `Group ${groupIdx + 1} / ${READING_GROUPS.length} · 5 Topics`;
+      deckEl.innerHTML = g.items
+        .map(
+          ([num, title, desc]) =>
+            `<li><span class="mono accent-txt">${esc(num)}</span><div><strong>${esc(title)}</strong><span>${esc(desc)}</span></div></li>`,
+        )
+        .join("");
+      renderDots();
+      deckEl.classList.remove("is-swapping");
+    }, 150);
+  }
+
+  function syncPauseBtn() {
+    if (!pauseBtn) return;
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.textContent = paused ? "Resume" : "Pause";
+  }
+
+  function restartTimer() {
+    if (timer) window.clearInterval(timer);
+    if (paused) {
+      timer = null;
+      return;
+    }
+    timer = window.setInterval(() => {
+      if (!hovered && document.visibilityState === "visible") {
+        showGroup(groupIdx + 1);
+      }
+    }, 5500);
+  }
+
+  prevBtn?.addEventListener("click", () => {
+    showGroup(groupIdx - 1);
+    restartTimer();
+  });
+  nextBtn?.addEventListener("click", () => {
+    showGroup(groupIdx + 1);
+    restartTimer();
+  });
+  pauseBtn?.addEventListener("click", () => {
+    paused = !paused;
+    syncPauseBtn();
+    restartTimer();
+  });
+  cardEl?.addEventListener("mouseenter", () => { hovered = true; });
+  cardEl?.addEventListener("mouseleave", () => { hovered = false; });
+  cardEl?.addEventListener("focusin", () => { hovered = true; });
+  cardEl?.addEventListener("focusout", () => { hovered = false; });
+
+  renderDots();
+  syncPauseBtn();
+  restartTimer();
+})();
+
+// OSINT & AI Automation circulating tool ticker
+const OSINT_TOOLS = [
+  { name: "SpiderFoot", tag: "CONCEPTUAL", desc: "Automated OSINT footprinting & domain correlation graphs." },
+  { name: "theHarvester", tag: "CONCEPTUAL", desc: "Passive domain, subdomain, host & public index discovery." },
+  { name: "Maigret", tag: "EXCLUDED", desc: "Public username enumeration studied conceptually (not in Konnekt)." },
+  { name: "Holehe", tag: "EXCLUDED", desc: "Account-existence research reference (excluded from outreach)." },
+  { name: "SearXNG", tag: "ACTIVE", desc: "Self-hosted metasearch aggregation & fallback discovery." },
+  { name: "Wayback CDX", tag: "RESEARCH", desc: "Historical archive lookups for stale or moved public pages." },
+  { name: "Scrapling", tag: "ACTIVE", desc: "Adaptive HTML parsing & structured entity extraction." },
+  { name: "curl_cffi", tag: "ACTIVE", desc: "Lightweight HTTP/TLS fetching before browser escalation." },
+  { name: "Patchright", tag: "ACTIVE", desc: "Last-resort headless rendering with blocked media/trackers." },
+  { name: "DNS MX / SPF / PGP", tag: "PASSIVE", desc: "Mail-host records & public OpenPGP key verification." },
+  { name: "Gravatar / GitHub", tag: "PASSIVE", desc: "Public handle resolution & open-source identity corroboration." },
+  { name: "AI Triage Loop", tag: "ACTIVE", desc: "LLM proximity attribution, dedup & low-signal filtering." },
+];
+
+(() => {
+  const viewport = qs("#osintViewport");
+  const track = qs("#osintTrack");
+  const pauseBtn = qs("#osintPause");
+  if (!viewport || !track) return;
+
+  const renderItem = (t, dup = false) =>
+    `<li class="osint-item"${dup ? ' aria-hidden="true"' : ""}>
+      <div class="osint-item-top">
+        <strong>${esc(t.name)}</strong>
+        <span class="mono osint-tag osint-tag-${esc(t.tag.toLowerCase())}">${esc(t.tag)}</span>
+      </div>
+      <span>${esc(t.desc)}</span>
+    </li>`;
+
+  let paused = prefersReducedMotion || shell.isCalm();
+  const useStatic = prefersReducedMotion || shell.isCalm();
+
+  track.innerHTML = useStatic
+    ? OSINT_TOOLS.map((t) => renderItem(t, false)).join("")
+    : OSINT_TOOLS.map((t) => renderItem(t, false)).join("") +
+      OSINT_TOOLS.map((t) => renderItem(t, true)).join("");
+
+  function syncState() {
+    viewport.classList.toggle("is-paused", paused);
+    viewport.classList.toggle("is-static", useStatic);
+    if (pauseBtn) {
+      pauseBtn.hidden = useStatic;
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+      pauseBtn.textContent = paused ? "Play" : "Pause";
+    }
+  }
+
+  pauseBtn?.addEventListener("click", () => {
+    paused = !paused;
+    syncState();
+  });
+
+  syncState();
+})();
