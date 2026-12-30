@@ -10,12 +10,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://outrajas.tech/" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="canonical" href="https://outrajas.tech/" />
   <meta name="theme-color" content="#040406" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=25" />
+  <link rel="stylesheet" href="./styles.css?v=26" />
 </head>
 <body class="has-cinema-stage">
   <a class="skip-link" href="#premier">Skip to projects</a>
@@ -340,17 +343,17 @@
       </div>
       <span class="sr-only" id="copyStatus" aria-live="polite"></span>
       <ul class="contact-links mono">
-        <li><a href="https://github.com/Outrajas" target="_blank" rel="noopener">GitHub / Outrajas ↗</a></li>
-        <li><a href="https://www.linkedin.com/in/ojas-apratim-653785318" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/Outrajas" target="_blank" rel="noopener noreferrer">GitHub / Outrajas ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/ojas-apratim-653785318" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer mono">
     <span>© <span id="year">2026</span> Ojas Apratim · outrajas.tech</span>
-    <span>MIT Manipal (2023-2027) · Zero trackers</span>
+    <span><a href="./audit.html">Security &amp; Status</a> · Zero trackers</span>
   </footer>
 
-  <script type="module" src="./scripts/home.js?v=32"></script>
+  <script type="module" src="./scripts/home.js?v=230"></script>
 </body>
 </html>

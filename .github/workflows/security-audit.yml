@@ -1,0 +1,51 @@
+name: Formal Security & Site Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly audit check every Monday at 04:00 UTC
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run formal static security & integrity audit
+        run: python scripts/audit_site.py
+
+      - name: Check JS module syntax
+        run: |
+          for f in scripts/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Check Python script syntax
+        run: python -m py_compile scripts/*.py
+
+      - name: Verify live HTTP/HTTPS health (informational while cert provisions)
+        continue-on-error: true
+        run: |
+          curl -sSIL --max-time 10 "http://outrajas.tech/" | head -n 5
+          curl -sSIL --max-time 10 "https://outrajas.tech/" | head -n 5
+          curl -sSf --max-time 10 "https://outrajas.tech/.well-known/security.txt" || curl -sSf --max-time 10 "http://outrajas.tech/.well-known/security.txt"

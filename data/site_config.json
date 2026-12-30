@@ -1,0 +1,15 @@
+{
+  "site": "outrajas.tech",
+  "owner": "Ojas Apratim",
+  "analytics": {
+    "enabled": false,
+    "provider": "none",
+    "note": "Zero trackers active by default. Set enabled=true and provider='cloudflare' (plus token) to turn on cookie-free analytics, and add https://static.cloudflareinsights.com to script-src/connect-src CSP."
+  },
+  "security": {
+    "cspMetaEnforced": true,
+    "referrerPolicy": "strict-origin-when-cross-origin",
+    "securityTxt": "https://outrajas.tech/.well-known/security.txt",
+    "auditDashboard": "https://outrajas.tech/audit.html"
+  }
+}

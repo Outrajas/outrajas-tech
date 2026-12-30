@@ -4,28 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 | outrajas.tech</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#0c0d0f" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=26" />
 </head>
-<body style="display:grid;place-items:center;min-height:100svh;padding:24px;">
+<body class="not-found-page">
   <canvas id="fluidCanvas" class="fluid-bg" aria-hidden="true"></canvas>
   <div class="draft-grid" aria-hidden="true"></div>
-  <main class="surface-veil pad-box" style="max-width:46ch;position:relative;z-index:1;">
+  <main class="surface-veil pad-box not-found-card">
     <p class="mono kicker">HTTP 404 · Not Found</p>
-    <h1 style="font-family:var(--font-display);font-size:clamp(2.4rem,5vw,3.6rem);font-weight:500;line-height:1;margin:0 0 14px;">Nothing at this <em>route.</em></h1>
-    <p class="muted-copy" style="margin:0 0 26px;">Head back to the outrajas.tech home page.</p>
-    <a class="btn btn-accent" href="./index.html">
+    <h1 class="not-found-title">Nothing at this <em>route.</em></h1>
+    <p class="muted-copy not-found-copy">Head back to the outrajas.tech home page.</p>
+    <a class="btn btn-accent" href="/index.html">
       <span>Back Home</span>
       <span aria-hidden="true">←</span>
     </a>
   </main>
-  <script type="module">
-    import { initSiteShell } from "./scripts/site.js";
-    initSiteShell();
-  </script>
+  <script type="module" src="/scripts/not_found.js?v=230"></script>
 </body>
 </html>

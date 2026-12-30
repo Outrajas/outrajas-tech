@@ -1,5 +1,6 @@
 import { initFluidBackground } from "./fluid_bg.js";
 import { initBlackHoleAura } from "./blackhole.js";
+import { initPrivacyAnalytics } from "./analytics_hook.js?v=230";
 
 export const qs = (sel, root = document) => root.querySelector(sel);
 export const qsa = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -12,6 +13,29 @@ export const esc = (str) =>
     "'": "&#39;",
   }[ch]));
 export const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+/**
+ * Strict URL sanitizer for dynamic href/src/window.open values coming from JSON
+ * or external APIs. Blocks javascript:, vbscript:, and arbitrary data: payloads.
+ */
+export function safeUrl(raw, fallback = "#") {
+  const s = String(raw ?? "").trim();
+  if (!s) return fallback;
+  if (s.startsWith("./") || s.startsWith("/") || s.startsWith("#") || s.startsWith("?")) {
+    // Reject protocol-relative //evil.example bypasses
+    if (s.startsWith("//")) return fallback;
+    return s;
+  }
+  try {
+    const parsed = new URL(s, window.location.origin);
+    if (["https:", "http:", "mailto:", "tel:"].includes(parsed.protocol)) {
+      return s;
+    }
+    return fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 /**
  * Shared site shell initialized identically on every page:
@@ -194,6 +218,9 @@ export function initSiteShell({ onVibeChange, onCalmChange, skipFluid = false } 
 
   const yr = qs("#year");
   if (yr) yr.textContent = String(new Date().getFullYear());
+
+  // Optional zero-cookie analytics hook (dormant by default; configured in data/site_config.json)
+  initPrivacyAnalytics();
 
   return { getVibe: () => currentVibe, isCalm: () => currentCalm };
 }

@@ -1,0 +1,162 @@
+{
+  "auditedAt": "2026-12-30T08:10:09Z",
+  "schemaVersion": 1,
+  "site": "outrajas.tech",
+  "score": 100,
+  "passed": 16,
+  "total": 16,
+  "pinnedDependencies": [
+    "pdfjs-dist@4.8.69",
+    "three@0.160.0"
+  ],
+  "htmlPagesAudited": [
+    "404.html",
+    "archive.html",
+    "audit.html",
+    "explorations.html",
+    "hand-tracker.html",
+    "index.html",
+    "konnekt.html",
+    "resume.html",
+    "step.html"
+  ],
+  "jsModulesAudited": 21,
+  "jsonFilesAudited": 10,
+  "checks": [
+    {
+      "id": "hosting_files",
+      "category": "Hosting",
+      "label": "Required hosting & RFC 9116 disclosure files",
+      "status": "pass",
+      "severity": "high",
+      "detail": "All 9 files present"
+    },
+    {
+      "id": "forbidden_files",
+      "category": "Secrets",
+      "label": "No .env, database, key, or raw CSV files committed",
+      "status": "pass",
+      "severity": "high",
+      "detail": "0 sensitive files found"
+    },
+    {
+      "id": "file_size_guard",
+      "category": "Hosting",
+      "label": "All committed files under 50 MB GitHub limit",
+      "status": "pass",
+      "severity": "medium",
+      "detail": "120 files checked, max under 50 MB"
+    },
+    {
+      "id": "secret_scan",
+      "category": "Secrets",
+      "label": "Zero API keys, tokens, or private keys in source",
+      "status": "pass",
+      "severity": "high",
+      "detail": "0 secret patterns detected"
+    },
+    {
+      "id": "csp_meta",
+      "category": "Browser Security",
+      "label": "Strict CSP meta (zero unsafe-inline/eval in script-src)",
+      "status": "pass",
+      "severity": "high",
+      "detail": "9/9 HTML pages enforced"
+    },
+    {
+      "id": "referrer_policy",
+      "category": "Browser Security",
+      "label": "Referrer policy meta on all HTML pages",
+      "status": "pass",
+      "severity": "medium",
+      "detail": "9/9 pages set strict-origin-when-cross-origin"
+    },
+    {
+      "id": "canonical_urls",
+      "category": "SEO & Integrity",
+      "label": "Canonical URLs on all indexable pages",
+      "status": "pass",
+      "severity": "low",
+      "detail": "8/8 indexable pages canonicalized"
+    },
+    {
+      "id": "no_inline_scripts",
+      "category": "Browser Security",
+      "label": "Zero inline <script> blocks or on*= event handlers",
+      "status": "pass",
+      "severity": "high",
+      "detail": "All scripts externalized cleanly"
+    },
+    {
+      "id": "not_found_paths",
+      "category": "Hosting",
+      "label": "404.html uses root-relative asset paths for nested URLs",
+      "status": "pass",
+      "severity": "medium",
+      "detail": "Root-relative /styles.css and /scripts/ verified"
+    },
+    {
+      "id": "tabnabbing_guard",
+      "category": "Browser Security",
+      "label": "All target=\"_blank\" links set rel=\"noopener noreferrer\"",
+      "status": "pass",
+      "severity": "medium",
+      "detail": "0 unprotected external links"
+    },
+    {
+      "id": "dangerous_sinks",
+      "category": "Browser Security",
+      "label": "Zero eval(), new Function(), document.write(), or javascript: URIs",
+      "status": "pass",
+      "severity": "high",
+      "detail": "0 unsafe sinks across 21 JS and 9 HTML files"
+    },
+    {
+      "id": "no_mixed_content",
+      "category": "Transport",
+      "label": "Zero plain http:// external dependencies",
+      "status": "pass",
+      "severity": "high",
+      "detail": "All external resources use HTTPS"
+    },
+    {
+      "id": "pinned_cdn",
+      "category": "Supply Chain",
+      "label": "All external CDN packages pinned to exact semver",
+      "status": "pass",
+      "severity": "high",
+      "detail": "Pinned: pdfjs-dist@4.8.69, three@0.160.0"
+    },
+    {
+      "id": "json_valid",
+      "category": "Integrity",
+      "label": "All JSON data files parse cleanly",
+      "status": "pass",
+      "severity": "high",
+      "detail": "10/10 valid JSON files"
+    },
+    {
+      "id": "local_links",
+      "category": "Integrity",
+      "label": "All local HTML href/src references resolve on disk",
+      "status": "pass",
+      "severity": "high",
+      "detail": "0 broken local references across 9 pages"
+    },
+    {
+      "id": "copy_hygiene",
+      "category": "Integrity",
+      "label": "Zero stray em dashes across site files",
+      "status": "pass",
+      "severity": "low",
+      "detail": "0 em-dash hits"
+    }
+  ],
+  "githubPagesLimitations": [
+    "Strict-Transport-Security (HSTS) response header requires Cloudflare proxy",
+    "X-Frame-Options / CSP frame-ancestors requires HTTP response headers",
+    "X-Content-Type-Options: nosniff requires HTTP response headers",
+    "Permissions-Policy HTTP header requires Cloudflare proxy",
+    "ES module dynamic import() does not support SRI hashes natively; mitigated via exact version pinning"
+  ]
+}

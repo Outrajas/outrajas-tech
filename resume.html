@@ -9,12 +9,15 @@
   <meta property="og:description" content="Single-page resume for Ojas Apratim, AI/ML, Computer Vision, and Systems Engineering." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://outrajas.tech/resume.html" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'self'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="canonical" href="https://outrajas.tech/resume.html" />
   <meta name="theme-color" content="#050608" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=25" />
+  <link rel="stylesheet" href="./styles.css?v=26" />
 </head>
 <body class="has-cinema-stage has-boundless-page resume-page">
   <a class="skip-link" href="#resumeStage">Skip to resume</a>
@@ -73,7 +76,7 @@
           <button class="tool-btn" id="nextPageBtn" type="button" aria-label="Next page">→</button>
         </div>
         <a class="btn btn-accent" id="downloadResumeBtn" href="./resume.pdf" download="Ojas_Apratim_Resume.pdf"><span>Download PDF</span></a>
-        <a class="btn" id="openRawResumeBtn" href="./resume.pdf" target="_blank" rel="noopener"><span>Raw PDF ↗</span></a>
+        <a class="btn" id="openRawResumeBtn" href="./resume.pdf" target="_blank" rel="noopener noreferrer"><span>Raw PDF ↗</span></a>
       </div>
     </section>
 
@@ -88,9 +91,9 @@
 
   <footer class="site-footer mono">
     <span>© <span id="year">2026</span> Ojas Apratim · outrajas.tech</span>
-    <span><a href="./index.html">← Home</a></span>
+    <span><a href="./audit.html">Security &amp; Status</a> · <a href="./index.html">← Home</a></span>
   </footer>
 
-  <script type="module" src="./scripts/resume_viewer.js?v=1"></script>
+  <script type="module" src="./scripts/resume_viewer.js?v=230"></script>
 </body>
 </html>

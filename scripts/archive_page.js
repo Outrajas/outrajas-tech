@@ -1,8 +1,8 @@
-import { initSiteShell, qs, qsa, esc } from "./site.js";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=230";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 import { initArchiveStage } from "./archive_stage.js";
-import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js";
+import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=230";
 
 initSiteShell();
 
@@ -198,7 +198,7 @@ function renderArchive() {
             </div>
             <div class="learn-head-right">
               <span class="learn-pct">${p.progress.percent}<small>%</small></span>
-              ${p.repo ? `<a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a>` : ""}
+              ${p.repo ? `<a class="btn" href="${esc(safeUrl(p.repo))}" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>` : ""}
             </div>
           </div>
 
@@ -278,7 +278,8 @@ function renderArchive() {
             onSelect: (id) => {
               const hit = nodes.find((n) => n.id === id);
               if (hit?.externalUrl) {
-                window.open(hit.externalUrl, "_blank", "noopener,noreferrer");
+                const target = safeUrl(hit.externalUrl, "");
+                if (target) window.open(target, "_blank", "noopener,noreferrer");
                 return;
               }
               window.location.href = `./step.html?project=${encodeURIComponent(p.slug)}&id=${encodeURIComponent(id)}`;

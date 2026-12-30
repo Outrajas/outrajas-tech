@@ -1,0 +1,6 @@
+Contact: mailto:ojas@outrajas.tech
+Contact: mailto:ojasapratim@gmail.com
+Expires: 2027-12-30T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://outrajas.tech/.well-known/security.txt
+Policy: https://outrajas.tech/audit.html

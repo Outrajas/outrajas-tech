@@ -1,10 +1,10 @@
-import { initSiteShell, qs, qsa, esc } from "./site.js";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=230";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
 import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
-import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js";
+import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=230";
 
 const slug = document.body.dataset.project;
 let sceneCtrl = null;
@@ -89,7 +89,7 @@ function renderTimeline(proj) {
           </div>
           <div class="tl-body">
             <div class="tl-head">
-              <h4>${t.url ? `<a class="text-link-subtle" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.summary)} ↗</a>` : esc(t.summary)}</h4>
+              <h4>${t.url ? `<a class="text-link-subtle" href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener noreferrer">${esc(t.summary)} ↗</a>` : esc(t.summary)}</h4>
               ${t.status ? `<span class="status-tag mono">${esc(t.status)}</span>` : ""}
             </div>
             ${t.steps?.length ? `<ul class="tl-steps">${t.steps.slice(0, 3).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
@@ -185,7 +185,7 @@ function renderWorklog(proj) {
         <li class="wl-row">
           <time class="mono wl-date">${esc(w.date)}</time>
           <span class="wl-type mono wl-${esc(w.type)}">${esc(w.type)}</span>
-          <div class="wl-main">${w.url ? `<a class="text-link-subtle" href="${esc(w.url)}" target="_blank" rel="noopener"><strong>${esc(w.title)}</strong> ↗</a>` : `<strong>${esc(w.title)}</strong>`}</div>
+          <div class="wl-main">${w.url ? `<a class="text-link-subtle" href="${esc(safeUrl(w.url))}" target="_blank" rel="noopener noreferrer"><strong>${esc(w.title)}</strong> ↗</a>` : `<strong>${esc(w.title)}</strong>`}</div>
           <span class="wl-badge mono">${esc(w.badge || "")}</span>
         </li>`,
         )
@@ -219,7 +219,7 @@ function renderInspector(sel) {
       <div class="ti-top-actions">
         <span class="res-badge status-pill-${esc(sel.status)} mono">${esc(sel.status)}</span>
         ${sel.externalUrl
-          ? `<a class="btn btn-accent" href="${esc(sel.externalUrl)}" target="_blank" rel="noopener"><span>View Commit on GitHub ↗</span></a>`
+          ? `<a class="btn btn-accent" href="${esc(safeUrl(sel.externalUrl))}" target="_blank" rel="noopener noreferrer"><span>View Commit on GitHub ↗</span></a>`
           : `<a class="btn btn-accent" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(sel.id)}"><span>Open Full Step →</span></a>`}
       </div>
     </div>
@@ -259,7 +259,7 @@ function render(proj) {
   const sourcesHtml = (proj.sources || [])
     .map((s) =>
       s.url
-        ? `<li><a class="text-link" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a></li>`
+        ? `<li><a class="text-link" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a></li>`
         : `<li class="muted-copy">${esc(s.label)}</li>`,
     )
     .join("");
@@ -328,7 +328,7 @@ function render(proj) {
       <h1 class="giant-title">${esc(proj.title)}</h1>
       <p class="boundless-summary">${esc(proj.summary)}</p>
       <div class="proj-mast-links">
-        ${proj.repo ? `<a class="btn btn-accent" href="${esc(proj.repo)}" target="_blank" rel="noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a>` : ""}
+        ${proj.repo ? `<a class="btn btn-accent" href="${esc(safeUrl(proj.repo))}" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>` : ""}
         <a class="btn" href="#decisions"><span>Full Graph (${cachedNodes.length}) ↓</span></a>
       </div>
       ${renderLiveRepoStrip(liveSyncEntry, { addedCommits: liveAddedCount })}
@@ -438,7 +438,8 @@ function render(proj) {
         onSelect: (id) => {
           const hit = cachedNodes.find((n) => n.id === id);
           if (hit?.externalUrl) {
-            window.open(hit.externalUrl, "_blank", "noopener,noreferrer");
+            const target = safeUrl(hit.externalUrl, "");
+            if (target) window.open(target, "_blank", "noopener,noreferrer");
             return;
           }
           window.location.href = `./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(id)}`;

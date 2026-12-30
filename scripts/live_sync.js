@@ -1,4 +1,4 @@
-import { esc } from "./site.js";
+import { esc, safeUrl } from "./site.js?v=230";
 
 const LIVE_CACHE_PREFIX = "outrajas-gh-live-v1:";
 const LIVE_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes per visitor browser
@@ -240,7 +240,7 @@ export function renderLiveRepoStrip(syncEntry, { addedCommits = 0, compact = fal
         ${!compact && langText ? `<span class="muted-txt">${esc(langText)}</span>` : ""}
       </div>
       ${latest ? `
-        <a class="live-sync-commit" href="${esc(latest.url)}" target="_blank" rel="noopener">
+        <a class="live-sync-commit" href="${esc(safeUrl(latest.url))}" target="_blank" rel="noopener noreferrer">
           <span class="accent-txt">${esc(latest.shortSha)}</span>
           <span class="live-sync-msg">${esc(latest.message)}</span>
           <span aria-hidden="true">↗</span>
