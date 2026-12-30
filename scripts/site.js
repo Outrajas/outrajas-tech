@@ -1,7 +1,7 @@
 import { initFluidBackground } from "./fluid_bg.js";
 import { initBlackHoleAura } from "./blackhole.js";
-import { initPrivacyAnalytics } from "./analytics_hook.js?v=255";
-import { getLocal, setLocal } from "./storage.js?v=255";
+import { initPrivacyAnalytics } from "./analytics_hook.js?v=256";
+import { getLocal, setLocal } from "./storage.js?v=256";
 
 export const qs = (sel, root = document) => root.querySelector(sel);
 export const qsa = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -139,7 +139,7 @@ export function initSiteShell({ onVibeChange, onCalmChange, skipFluid = false } 
     root.setAttribute("data-vibe", currentVibe);
     setLocal("outrajas-vibe", currentVibe);
     if (vibeLabel) vibeLabel.textContent = currentVibe === "paper" ? "Paper" : "Space";
-    if (metaTheme) metaTheme.setAttribute("content", currentVibe === "paper" ? "#eceae2" : "#0c0d0f");
+    if (metaTheme) metaTheme.setAttribute("content", currentVibe === "paper" ? "#f0ede6" : "#0b0c0e");
     fluid.setVibe(currentVibe);
     startStars(currentCalm, currentVibe);
     onVibeChange?.(currentVibe);
@@ -159,7 +159,35 @@ export function initSiteShell({ onVibeChange, onCalmChange, skipFluid = false } 
     onCalmChange?.(currentCalm);
   };
   if (perfLabel) perfLabel.textContent = currentCalm ? "Calm" : "Full";
-  perfToggle?.addEventListener("click", () => applyCalm(!currentCalm));
+  perfToggle?.addEventListener("click", () => {
+    applyCalm(!currentCalm);
+    dismissCalmHint();
+  });
+
+  // Gentle bounding bubble near Full/Calm toggle for motion-sensitive visitors
+  let dismissCalmHint = () => {};
+  if (perfToggle && perfToggle.parentElement && !currentCalm && getLocal("outrajas-calm-hint-dismissed") !== "1") {
+    const wrap = document.createElement("span");
+    wrap.className = "perf-toggle-wrap";
+    perfToggle.parentElement.insertBefore(wrap, perfToggle);
+    wrap.appendChild(perfToggle);
+
+    const bubble = document.createElement("div");
+    bubble.className = "calm-hint-bubble";
+    bubble.setAttribute("role", "note");
+    bubble.innerHTML = `<button type="button" class="calm-hint-action">If the animations seem a little too much, click this</button><button type="button" class="calm-hint-close" aria-label="Dismiss animation hint">&times;</button>`;
+    wrap.appendChild(bubble);
+
+    dismissCalmHint = () => {
+      setLocal("outrajas-calm-hint-dismissed", "1");
+      bubble.remove();
+    };
+    bubble.querySelector(".calm-hint-action")?.addEventListener("click", () => {
+      applyCalm(true);
+      dismissCalmHint();
+    });
+    bubble.querySelector(".calm-hint-close")?.addEventListener("click", dismissCalmHint);
+  }
 
   // Header compact + progress bar
   const header = qs("#siteHeader");
