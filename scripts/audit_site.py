@@ -55,6 +55,12 @@ EM_DASH = "\u2014"
 
 
 def iter_repo_files() -> list[Path]:
+    git_bin = shutil.which("git")
+    if git_bin and (ROOT / ".git").exists():
+        proc = subprocess.run([git_bin, "ls-files"], cwd=ROOT, capture_output=True, text=True)
+        if proc.returncode == 0 and proc.stdout.strip():
+            tracked = [ROOT / ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+            return sorted(p for p in tracked if p.is_file())
     files: list[Path] = []
     for p in ROOT.rglob("*"):
         if ".git" in p.parts or "__pycache__" in p.parts:
