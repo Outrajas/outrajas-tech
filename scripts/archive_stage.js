@@ -7,7 +7,7 @@
  *   - "compismart" : Scoped RAG cache vs. cross-session filter gate (blocked vs. allowed vectors)
  *   - "erp"        : 3-role RBAC + JWT filter request flow across 11 pages into Oracle SQL
  */
-import { getLocal } from "./storage.js?v=251";
+import { getLocal } from "./storage.js?v=253";
 
 export function initArchiveStage(canvas, tagEl) {
   if (!canvas) return { setProject() {}, destroy() {} };
@@ -47,8 +47,8 @@ export function initArchiveStage(canvas, tagEl) {
       fg: isPaper ? "#16150f" : "#eee9da",
       dim: isPaper ? "rgba(22,21,15,0.52)" : "rgba(238,233,218,0.48)",
       line: isPaper ? "rgba(22,21,15,0.18)" : "rgba(238,233,218,0.16)",
-      coral: isPaper ? "#c8331b" : "#ff5a1f",
-      cyan: isPaper ? "#147285" : "#4dbbcc",
+      coral: isPaper ? "#8f6520" : "#c49a52",
+      cyan: isPaper ? "#49463e" : "#9ca3aa",
       green: isPaper ? "#1c7c4a" : "#58e091",
       warn: isPaper ? "#a86c08" : "#f5be52",
     };

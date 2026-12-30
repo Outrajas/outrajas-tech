@@ -1,4 +1,4 @@
-import { initSiteShell, qs, qsa, esc } from "./site.js?v=251";
+import { initSiteShell, qs, qsa, esc } from "./site.js?v=253";
 
 const shell = initSiteShell();
 const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
@@ -86,167 +86,29 @@ const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduc
   applySplit(range.value || 50);
 })();
 
-// Actively Reading rotator (circulating in groups of 5)
-const READING_GROUPS = [
-  {
-    label: "Foundations & Inference",
-    items: [
-      ["01", "Spectral Theory & SVD", "Low-rank geometry, conditioning & numerical stability."],
-      ["02", "Fisher Info & Cramer-Rao", "Variance bounds, MLE efficiency & shrinkage."],
-      ["03", "Convex Duality & KKT", "Proximal optimization & constrained objectives."],
-      ["04", "Reverse-Mode Autograd", "Vector-Jacobian products & float64 grad checks."],
-      ["05", "Epistemology & Falsifiability", "Sealed evaluation sets & valid evidence standards."],
-    ],
-  },
-  {
-    label: "Modern ML & Vision",
-    items: [
-      ["06", "RoPE, GQA & KV-Cache", "Long-context attention scaling & memory budgets."],
-      ["07", "Flow Matching & Score Models", "Continuous denoising paths & sample quality."],
-      ["08", "DINO & JEPA World Models", "Self-supervised representations & collapse diagnostics."],
-      ["09", "GRPO & Verifiable Rewards", "RL post-training loops without critic bloat."],
-      ["10", "Geometric Hand Kinematics", "MANO pose spaces & real-time CPU skinning."],
-    ],
-  },
-  {
-    label: "Systems & Imaging",
-    items: [
-      ["11", "Roofline & Tiled Kernels", "Compute vs. bandwidth ceilings in GPU code."],
-      ["12", "Calibration & Drift Audits", "ECE, Brier scores & dataset shift checks."],
-      ["13", "Graph Traversal & Dedup", "Canonical URLs, suffix guards & frontier control."],
-      ["14", "Signal-to-Noise Stacking", "Exposure alignment, calibration & sqrt(N) gains."],
-      ["15", "Entity Resolution & Proofs", "Cross-source corroboration & proximity bounds."],
-    ],
-  },
-];
-
-(() => {
-  const deckEl = qs("#readingDeck");
-  const titleEl = qs("#readingGroupTitle");
-  const metaEl = qs("#readingGroupMeta");
-  const dotsEl = qs("#readingDots");
-  const prevBtn = qs("#readingPrev");
-  const nextBtn = qs("#readingNext");
-  const pauseBtn = qs("#readingPause");
-  const cardEl = qs("#reading-now");
-  if (!deckEl || !dotsEl) return;
-
-  let groupIdx = 0;
-  let paused = prefersReducedMotion || shell.isCalm();
-  let hovered = false;
-  let timer = null;
-
-  function renderDots() {
-    dotsEl.innerHTML = READING_GROUPS.map(
-      (g, i) =>
-        `<button type="button" class="reading-dot ${i === groupIdx ? "is-active" : ""}" role="tab" aria-selected="${i === groupIdx}" aria-label="Group ${i + 1}: ${esc(g.label)}" data-group="${i}"></button>`,
-    ).join("");
-    dotsEl.querySelectorAll("[data-group]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        showGroup(Number(btn.dataset.group));
-        restartTimer();
-      });
-    });
-  }
-
-  function showGroup(idx) {
-    groupIdx = (idx + READING_GROUPS.length) % READING_GROUPS.length;
-    const g = READING_GROUPS[groupIdx];
-    deckEl.classList.add("is-swapping");
-    window.setTimeout(() => {
-      if (titleEl) titleEl.textContent = g.label;
-      if (metaEl) metaEl.textContent = `Group ${groupIdx + 1} / ${READING_GROUPS.length} · 5 Topics`;
-      deckEl.innerHTML = g.items
-        .map(
-          ([num, title, desc]) =>
-            `<li><span class="mono accent-txt">${esc(num)}</span><div><strong>${esc(title)}</strong><span>${esc(desc)}</span></div></li>`,
-        )
-        .join("");
-      renderDots();
-      deckEl.classList.remove("is-swapping");
-    }, 150);
-  }
-
-  function syncPauseBtn() {
-    if (!pauseBtn) return;
-    pauseBtn.setAttribute("aria-pressed", String(paused));
-    pauseBtn.textContent = paused ? "Resume" : "Pause";
-  }
-
-  function restartTimer() {
-    if (timer) window.clearInterval(timer);
-    if (paused) {
-      timer = null;
-      return;
-    }
-    timer = window.setInterval(() => {
-      if (!hovered && document.visibilityState === "visible") {
-        showGroup(groupIdx + 1);
-      }
-    }, 5500);
-  }
-
-  prevBtn?.addEventListener("click", () => {
-    showGroup(groupIdx - 1);
-    restartTimer();
-  });
-  nextBtn?.addEventListener("click", () => {
-    showGroup(groupIdx + 1);
-    restartTimer();
-  });
-  pauseBtn?.addEventListener("click", () => {
-    paused = !paused;
-    syncPauseBtn();
-    restartTimer();
-  });
-  cardEl?.addEventListener("mouseenter", () => { hovered = true; });
-  cardEl?.addEventListener("mouseleave", () => { hovered = false; });
-  cardEl?.addEventListener("focusin", () => { hovered = true; });
-  cardEl?.addEventListener("focusout", () => { hovered = false; });
-
-  renderDots();
-  syncPauseBtn();
-  restartTimer();
-})();
-
-// OSINT & AI Automation circulating tool ticker
-const OSINT_TOOLS = [
-  { name: "SpiderFoot", tag: "CONCEPTUAL", desc: "Automated OSINT footprinting & domain correlation graphs." },
-  { name: "theHarvester", tag: "CONCEPTUAL", desc: "Passive domain, subdomain, host & public index discovery." },
-  { name: "Maigret", tag: "EXCLUDED", desc: "Public username enumeration studied conceptually (not in Konnekt)." },
-  { name: "Holehe", tag: "EXCLUDED", desc: "Account-existence research reference (excluded from outreach)." },
-  { name: "SearXNG", tag: "ACTIVE", desc: "Self-hosted metasearch aggregation & fallback discovery." },
-  { name: "Wayback CDX", tag: "RESEARCH", desc: "Historical archive lookups for stale or moved public pages." },
-  { name: "Scrapling", tag: "ACTIVE", desc: "Adaptive HTML parsing & structured entity extraction." },
-  { name: "curl_cffi", tag: "ACTIVE", desc: "Lightweight HTTP/TLS fetching before browser escalation." },
-  { name: "Patchright", tag: "ACTIVE", desc: "Last-resort headless rendering with blocked media/trackers." },
-  { name: "DNS MX / SPF / PGP", tag: "PASSIVE", desc: "Mail-host records & public OpenPGP key verification." },
-  { name: "Gravatar / GitHub", tag: "PASSIVE", desc: "Public handle resolution & open-source identity corroboration." },
-  { name: "AI Triage Loop", tag: "ACTIVE", desc: "LLM proximity attribution, dedup & low-signal filtering." },
-];
-
-(() => {
-  const viewport = qs("#osintViewport");
-  const track = qs("#osintTrack");
-  const pauseBtn = qs("#osintPause");
+// Circulating ticker helper (shared by Actively Reading and OSINT & AI Automation)
+function mountVerticalTicker({ viewportId, trackId, pauseBtnId, items, tagPrefix = "osint" }) {
+  const viewport = qs(viewportId);
+  const track = qs(trackId);
+  const pauseBtn = qs(pauseBtnId);
   if (!viewport || !track) return;
 
-  const renderItem = (t, dup = false) =>
+  const renderItem = (item, dup = false) =>
     `<li class="osint-item"${dup ? ' aria-hidden="true"' : ""}>
       <div class="osint-item-top">
-        <strong>${esc(t.name)}</strong>
-        <span class="mono osint-tag osint-tag-${esc(t.tag.toLowerCase())}">${esc(t.tag)}</span>
+        <strong>${esc(item.name)}</strong>
+        <span class="mono osint-tag ${tagPrefix}-tag-${esc(item.tag.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}">${esc(item.tag)}</span>
       </div>
-      <span>${esc(t.desc)}</span>
+      <span>${esc(item.desc)}</span>
     </li>`;
 
-  let paused = prefersReducedMotion || shell.isCalm();
   const useStatic = prefersReducedMotion || shell.isCalm();
+  let paused = useStatic;
 
   track.innerHTML = useStatic
-    ? OSINT_TOOLS.map((t) => renderItem(t, false)).join("")
-    : OSINT_TOOLS.map((t) => renderItem(t, false)).join("") +
-      OSINT_TOOLS.map((t) => renderItem(t, true)).join("");
+    ? items.map((t) => renderItem(t, false)).join("")
+    : items.map((t) => renderItem(t, false)).join("") +
+      items.map((t) => renderItem(t, true)).join("");
 
   function syncState() {
     viewport.classList.toggle("is-paused", paused);
@@ -264,4 +126,54 @@ const OSINT_TOOLS = [
   });
 
   syncState();
-})();
+}
+
+// Actively Reading: ML Research & Model Architecture circulating list
+const READING_TOPICS = [
+  { name: "Transformers & FlashAttention", tag: "ARCH", desc: "RoPE, RMSNorm, SwiGLU, GQA/MQA, IO-aware tiling & paged KV-cache." },
+  { name: "Mixture of Experts (MoE)", tag: "SCALING", desc: "Top-k sparse routing, auxiliary load balancing, capacity & EP comms." },
+  { name: "SSMs & Mamba Hybrids", tag: "SEQUENCE", desc: "Selective state spaces, hardware-aware scan & attention-SSM blocks." },
+  { name: "Flow Matching & Diffusion", tag: "GENERATIVE", desc: "DDPM, score matching, rectified flows, CFG & sampling trajectories." },
+  { name: "JEPA, DINO & World Models", tag: "SSL VISION", desc: "I-JEPA/V-JEPA, MAE, erank collapse audits & latent rollout dynamics." },
+  { name: "RLVR, GRPO & Post-Training", tag: "ALIGNMENT", desc: "SFT, LoRA, DPO, verifiable reward shaping & test-time compute." },
+  { name: "GPU Kernels & Roofline", tag: "SYSTEMS", desc: "Triton, tiled CUDA GEMM, fp32/bf16/fp8 precision & FSDP sharding." },
+  { name: "Mechanistic Interpretability", tag: "RESEARCH", desc: "Sparse autoencoders (SAEs), induction heads & causal patching." },
+  { name: "Multimodal & ViT Scaling", tag: "VISION", desc: "Patch tokens, SigLIP/CLIP contrastive loss, AugReg & cross-attention." },
+  { name: "Geometric 3D & Kinematics", tag: "GEOMETRY", desc: "SO(3) rotations, MANO LBS skinning & differentiable pose losses." },
+  { name: "Numerical Opt & Autograd", tag: "FOUNDATIONS", desc: "Reverse-mode VJP, float64 grad checks, KKT duality & low-rank SVD." },
+  { name: "Statistical Theory & Drift", tag: "EVAL", desc: "MLE, Fisher info, Cramer-Rao, BH/BY FDR & ECE/Brier calibration." },
+  { name: "Long-Context & Retrieval", tag: "MEMORY", desc: "YaRN, ring attention, hybrid BM25/dense RAG, MinHash & reranking." },
+  { name: "Epistemology & Falsifiability", tag: "RIGOUR", desc: "Pre-registered ablations, sealed eval splits & reproduction habits." },
+];
+
+// OSINT & AI Automation circulating tool list
+const OSINT_TOOLS = [
+  { name: "SpiderFoot", tag: "CONCEPTUAL", desc: "Automated OSINT footprinting & domain correlation graphs." },
+  { name: "theHarvester", tag: "CONCEPTUAL", desc: "Passive domain, subdomain, host & public index discovery." },
+  { name: "Maigret", tag: "EXCLUDED", desc: "Public username enumeration studied conceptually (not in Konnekt)." },
+  { name: "Holehe", tag: "EXCLUDED", desc: "Account-existence research reference (excluded from outreach)." },
+  { name: "SearXNG", tag: "ACTIVE", desc: "Self-hosted metasearch aggregation & fallback discovery." },
+  { name: "Wayback CDX", tag: "RESEARCH", desc: "Historical archive lookups for stale or moved public pages." },
+  { name: "Scrapling", tag: "ACTIVE", desc: "Adaptive HTML parsing & structured entity extraction." },
+  { name: "curl_cffi", tag: "ACTIVE", desc: "Lightweight HTTP/TLS fetching before browser escalation." },
+  { name: "Patchright", tag: "ACTIVE", desc: "Last-resort headless rendering with blocked media/trackers." },
+  { name: "DNS MX / SPF / PGP", tag: "PASSIVE", desc: "Mail-host records & public OpenPGP key verification." },
+  { name: "Gravatar / GitHub", tag: "PASSIVE", desc: "Public handle resolution & open-source identity corroboration." },
+  { name: "AI Triage Loop", tag: "ACTIVE", desc: "LLM proximity attribution, entity consistency & noise filtering." },
+];
+
+mountVerticalTicker({
+  viewportId: "#readingViewport",
+  trackId: "#readingTrack",
+  pauseBtnId: "#readingPause",
+  items: READING_TOPICS,
+  tagPrefix: "read",
+});
+
+mountVerticalTicker({
+  viewportId: "#osintViewport",
+  trackId: "#osintTrack",
+  pauseBtnId: "#osintPause",
+  items: OSINT_TOOLS,
+  tagPrefix: "osint",
+});

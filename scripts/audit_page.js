@@ -1,5 +1,5 @@
-import { initSiteShell, qs, esc, safeUrl } from "./site.js?v=251";
-import { loadLiveSync, formatRelativeDate } from "./live_sync.js?v=251";
+import { initSiteShell, qs, esc, safeUrl } from "./site.js?v=253";
+import { loadLiveSync, formatRelativeDate } from "./live_sync.js?v=253";
 
 initSiteShell();
 
@@ -221,11 +221,11 @@ function renderAudit(report, fullResults, syncDoc, resumeMeta, cfg, ciInfo) {
 
 (async () => {
   const [report, fullResults, syncDoc, resumeMeta, cfg] = await Promise.all([
-    fetchJsonSafe("./data/audit_report.json?v=251"),
-    fetchJsonSafe("./AUDIT_RESULTS.json?v=251"),
+    fetchJsonSafe("./data/audit_report.json?v=253"),
+    fetchJsonSafe("./AUDIT_RESULTS.json?v=253"),
     loadLiveSync(),
-    fetchJsonSafe("./data/resume_meta.json?v=251"),
-    fetchJsonSafe("./data/site_config.json?v=251"),
+    fetchJsonSafe("./data/resume_meta.json?v=253"),
+    fetchJsonSafe("./data/site_config.json?v=253"),
   ]);
   const ciInfo = await fetchRecentWorkflowRuns(cfg?.sync?.liveActionsOverlay === true);
   if (!report) {

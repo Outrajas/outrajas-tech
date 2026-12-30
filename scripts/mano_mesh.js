@@ -367,8 +367,8 @@ export function createHandSurfaceMaterial(THREE) {
     uniforms: {
       uOpacity: { value: 0.0 },
       uTime: { value: 0.0 },
-      uCore: { value: new THREE.Color("#ff5a1f") },
-      uTip: { value: new THREE.Color("#4dbbcc") },
+      uCore: { value: new THREE.Color("#c49a52") },
+      uTip: { value: new THREE.Color("#b5b1a6") },
       uBase: { value: new THREE.Color("#0e131b") },
       uPaper: { value: 0.0 },
     },
@@ -443,7 +443,7 @@ export function buildSculptedHand(THREE, step = 0.095) {
 
   const surfMat = createHandSurfaceMaterial(THREE);
   const wireMat = new THREE.MeshBasicMaterial({
-    color: 0x4dbbcc,
+    color: 0x9ca3aa,
     wireframe: true,
     transparent: true,
     opacity: 0.0,
@@ -526,11 +526,11 @@ export function buildSculptedHand(THREE, step = 0.095) {
       surfMat.uniforms.uOpacity.value = surfOpacity;
       surfMat.uniforms.uTime.value = t;
       surfMat.uniforms.uPaper.value = isPaper ? 1.0 : 0.0;
-      surfMat.uniforms.uCore.value.set(isPaper ? "#c8331b" : "#ff5a1f");
-      surfMat.uniforms.uTip.value.set(isPaper ? "#16150f" : "#4dbbcc");
+      surfMat.uniforms.uCore.value.set(isPaper ? "#8f6520" : "#c49a52");
+      surfMat.uniforms.uTip.value.set(isPaper ? "#171612" : "#b5b1a6");
 
       wireMat.opacity = wireOpacity;
-      wireMat.color.set(isPaper ? "#16150f" : "#4dbbcc");
+      wireMat.color.set(isPaper ? "#171612" : "#9ca3aa");
 
       updateBoneTransforms(joints);
       skinVertices();
