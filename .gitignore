@@ -4,6 +4,7 @@ desktop.ini
 *.tmp
 *.bak
 *.log
+EndsemReport_*.pdf
 __pycache__/
 node_modules/
 .vscode/

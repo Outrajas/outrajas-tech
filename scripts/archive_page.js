@@ -1,8 +1,8 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=253";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=254";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 import { initArchiveStage } from "./archive_stage.js";
-import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=253";
+import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=254";
 
 initSiteShell();
 
@@ -202,7 +202,7 @@ function renderArchive() {
             </div>
             <div class="learn-head-right">
               <span class="learn-pct">${p.progress.percent}<small>%</small></span>
-              ${p.repo ? `<a class="btn" href="${esc(safeUrl(p.repo))}" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>` : ""}
+              ${p.repo ? `<a class="editorial-link" href="${esc(safeUrl(p.repo))}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}
             </div>
           </div>
 
@@ -221,7 +221,7 @@ function renderArchive() {
             ${arch ? `<div class="b-arch-row">${arch}</div>` : ""}
 
             <div class="archive-blob-wrap">
-              <p class="mono kicker" style="margin:0 0 6px;">${nodes.length} Key Steps · Click Any Node for Details →</p>
+              <p class="ed-meta" style="margin:0 0 8px;">${nodes.length} key steps, select any node for details</p>
               <canvas class="blob-canvas blob-canvas-sm" data-archive-blob="${esc(p.slug)}" aria-label="${esc(p.title)} progress graph"></canvas>
             </div>
 
