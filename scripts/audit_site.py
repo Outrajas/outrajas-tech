@@ -475,11 +475,11 @@ def run_audit() -> dict[str, Any]:
         "jsonFilesAudited": len(json_files),
         "checks": checks,
         "githubPagesLimitations": [
-            "Strict-Transport-Security (HSTS) response header requires Cloudflare proxy",
-            "X-Frame-Options / CSP frame-ancestors requires HTTP response headers",
-            "X-Content-Type-Options: nosniff requires HTTP response headers",
-            "Permissions-Policy HTTP header requires Cloudflare proxy",
-            "ES module dynamic import() does not support SRI hashes natively; mitigated via exact version pinning",
+            "Strict-Transport-Security (HSTS) HTTP response header is not configurable on GitHub Pages",
+            "X-Frame-Options / CSP frame-ancestors require HTTP response headers (ignored inside <meta> CSP)",
+            "X-Content-Type-Options: nosniff HTTP response header is not configurable on GitHub Pages",
+            "Permissions-Policy HTTP response header is not configurable on GitHub Pages",
+            "Custom cache-control headers and WAF rules are not configurable on GitHub Pages",
         ],
     }
 
