@@ -7,7 +7,7 @@
  *   - "compismart" : Scoped RAG cache vs. cross-session filter gate (blocked vs. allowed vectors)
  *   - "erp"        : 3-role RBAC + JWT filter request flow across 11 pages into Oracle SQL
  */
-import { getLocal } from "./storage.js?v=250";
+import { getLocal } from "./storage.js?v=251";
 
 export function initArchiveStage(canvas, tagEl) {
   if (!canvas) return { setProject() {}, destroy() {} };
@@ -141,7 +141,7 @@ export function initArchiveStage(canvas, tagEl) {
     ctx.fillStyle = c.dim;
     ctx.font = '400 10px "IBM Plex Mono", monospace';
     ctx.textAlign = "left";
-    ctx.fillText("63 .py files · 2,954 LOC · 10 commits · eval: stub", 32, h - 14);
+    ctx.fillText("63 .py files · 2,954 LOC · eval: stub", 32, h - 14);
   }
 
   function drawCompismart(w, h, c) {

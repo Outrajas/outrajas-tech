@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Explorations: What I'm Studying &amp; Learning | outrajas.tech</title>
-  <meta name="description" content="What Ojas Apratim is actively studying: astrophotography stacking, 11-stage AI study plan, passive OSINT concepts, and primary textbooks." />
-  <meta property="og:title" content="Explorations | outrajas.tech" />
-  <meta property="og:description" content="Structured self-study across mathematics, statistics, machine learning, astrophotography, passive OSINT concepts, and epistemology." />
+  <title>Explorations &amp; Active Work | outrajas.tech</title>
+  <meta name="description" content="Explorations and active work by Ojas Apratim: astrophotography stacking, rotating reading topics, and passive OSINT & AI automation research tools." />
+  <meta property="og:title" content="Explorations &amp; Active Work | outrajas.tech" />
+  <meta property="og:description" content="Astrophotography gallery, actively reading topics rotating in groups of five, and passive OSINT research tooling with AI triage." />
   <meta property="og:type" content="website" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://api.github.com; worker-src 'self' blob:; object-src 'self'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=27" />
+  <link rel="stylesheet" href="./styles.css?v=28" />
 </head>
 <body class="has-cinema-stage has-boundless-page has-archive-split explorations-grid-page">
-  <a class="skip-link" href="#expMain">Skip to explorations</a>
+  <a class="skip-link" href="#expMain">Skip to explorations and active work</a>
   <canvas id="fluidCanvas" class="fluid-bg" aria-hidden="true"></canvas>
   <div class="boundless-scrim" aria-hidden="true"></div>
 
@@ -33,7 +33,7 @@
       <a href="./konnekt.html">Konnekt</a>
       <a href="./hand-tracker.html">Hand Tracker</a>
       <a href="./archive.html">Built to Learn</a>
-      <a class="is-current" href="./explorations.html">Explorations</a>
+      <a class="is-current" href="./explorations.html">Explorations &amp; Active Work</a>
       <a href="./index.html#contact">Contact</a>
     </nav>
     <div class="header-tools">
@@ -50,32 +50,30 @@
     <a href="./konnekt.html">Konnekt Pipeline</a>
     <a href="./hand-tracker.html">Hand Tracker</a>
     <a href="./archive.html">Built to Learn</a>
-    <a href="./explorations.html">Explorations</a>
+    <a href="./explorations.html">Explorations &amp; Active Work</a>
     <a href="./index.html#contact">Contact</a>
     <a href="./resume.html">Resume PDF</a>
   </nav>
 
   <main class="boundless-main exp-bento-main" id="expMain">
     <section class="boundless-hero exp-compact-hero">
-      <p class="mono kicker">Study Log · Curriculum · Reading · Observations</p>
-      <h1 class="giant-title">Explorations</h1>
-      <p class="boundless-summary">A dense grid of what I actively study and observe: astrophotography signal recovery, passive OSINT concepts, primary texts, and an 11-stage AI study plan.</p>
+      <p class="mono kicker">Observations · Reading Rotation · Intelligence Tooling</p>
+      <h1 class="giant-title">Explorations &amp; Active Work</h1>
+      <p class="boundless-summary">Astrophotography captures, active reading topics rotating in groups of five, and ongoing research into public-source OSINT tooling automated with AI.</p>
       <div class="archive-jumps mono">
-        <a href="#astro-preview">01 · Astrophotography Viewer</a>
-        <a href="#osint-concepts">02 · OSINT Hygiene</a>
-        <a href="#sources">03 · Primary Texts</a>
-        <a href="#ai-plan">04 · 11-Stage AI Plan</a>
-        <a href="#map">05 · Concept Map</a>
+        <a href="#astro-preview">01 · Astrophotography</a>
+        <a href="#reading-now">02 · Actively Reading</a>
+        <a href="#osint-concepts">03 · OSINT &amp; AI Automation</a>
       </div>
     </section>
 
-    <!-- ROW 1: FULL-WIDTH 3-COLUMN BENTO (Astro Moving Preview + OSINT + Shelf) -->
-    <section class="exp-bento-row3" aria-label="Astrophotography, OSINT concepts, and primary texts">
+    <!-- SINGLE FULL-WIDTH 3-COLUMN HORIZONTAL BENTO -->
+    <section class="exp-bento-row3 exp-bento-active" aria-label="Astrophotography, actively reading topics, and OSINT automation research">
       <!-- 01. MOVING ASTROPHOTOGRAPHY PREVIEW TAB -> OPENS WINDOW-IN-WINDOW -->
       <article class="bento-card bento-astro-card" id="astro-preview">
         <div class="bento-head">
           <span class="mono accent-txt">01 · Astrophotography</span>
-          <span class="mono muted-txt">12 Captures · 4 GIFs</span>
+          <span class="mono muted-txt">12 Captures · 4 Timelapses</span>
         </div>
         <button type="button" class="astro-preview-window" id="openAstroModal" aria-haspopup="dialog" aria-controls="astroWindowModal">
           <span class="astro-win-chrome mono" aria-hidden="true">
@@ -93,7 +91,6 @@
               <img src="./assets/astro/astro_trails_trees.jpg" alt="" />
               <img src="./assets/astro/astro_trails_pole.jpg" alt="" />
               <img src="./assets/astro/sample_field_01.jpg" alt="" />
-              <!-- duplicate slice for seamless continuous cascade loop -->
               <img src="./assets/astro/compare_stacked.jpg" alt="" />
               <img src="./assets/astro/sample_final_trails.jpg" alt="" />
               <img src="./assets/astro/sample_output_trees.jpg" alt="" />
@@ -102,86 +99,47 @@
           </span>
           <span class="astro-preview-overlay">
             <strong>Deep-sky stacks, raw comparison &amp; timelapses.</strong>
-            <span class="mono">Click to open full window-in-window viewer (includes full.tif vs zip2 raw slider &amp; 4 full-length GIFs) &rarr;</span>
+            <span class="mono">Open full viewer (full.tif vs zip2 slider &amp; 4 full-length WebM/MP4 clips) &rarr;</span>
           </span>
         </button>
       </article>
 
-      <!-- 02. OSINT CONCEPTS -->
-      <article class="bento-card" id="osint-concepts">
+      <!-- 02. ACTIVELY READING (CIRCULATING IN GROUPS OF 5) -->
+      <article class="bento-card bento-reading-card" id="reading-now">
         <div class="bento-head">
-          <span class="mono accent-txt">02 · OSINT &amp; Hygiene</span>
-          <span class="mono muted-txt">Conceptual Study</span>
+          <span class="mono accent-txt">02 · Actively Reading</span>
+          <span class="mono muted-txt" id="readingGroupMeta">Group 1 / 3 · 5 Topics</span>
         </div>
-        <h2 class="bento-title">Public Data Verification</h2>
-        <div class="bento-mini-list">
-          <div class="bento-mini-row">
-            <span class="mono accent-txt">Passive vs. Active</span>
-            <p>Search indexes, CT logs, and archives vs. direct probing; DNS, HTTP semantics, and rate-limit etiquette.</p>
-          </div>
-          <div class="bento-mini-row">
-            <span class="mono accent-txt">Entity Resolution</span>
-            <p>Multi-part public suffix domain checks, proximity-bounded attribution, and cross-source corroboration over naive regex.</p>
-          </div>
-          <div class="bento-mini-row">
-            <span class="mono accent-txt">Strict Boundaries</span>
-            <p>Excluding personal social profiles, breach dumps, credential scraping, and robots.txt bypasses.</p>
+        <div class="reading-card-top">
+          <h2 class="bento-title" id="readingGroupTitle">Foundations &amp; Inference</h2>
+          <div class="ticker-controls mono" role="group" aria-label="Reading rotation controls">
+            <button type="button" class="ticker-btn" id="readingPrev" aria-label="Previous group of 5 topics">←</button>
+            <button type="button" class="ticker-btn" id="readingPause" aria-pressed="false">Pause</button>
+            <button type="button" class="ticker-btn" id="readingNext" aria-label="Next group of 5 topics">→</button>
           </div>
         </div>
-      </article>
-
-      <!-- 03. PRIMARY TEXTS & LECTURE SHELF -->
-      <article class="bento-card" id="sources">
-        <div class="bento-head">
-          <span class="mono accent-txt">03 · Study Shelf</span>
-          <span class="mono muted-txt">PDFs &amp; Lectures</span>
-        </div>
-        <h2 class="bento-title">Books &amp; Courses</h2>
-        <ul class="bento-shelf mono">
-          <li><strong>Axler, LADR</strong><span>Basis-free linear maps, invariant subspaces &amp; spectral structure.</span></li>
-          <li><strong>Deisenroth et al., MML</strong><span>Matrix calculus, probability &amp; geometric ML foundations.</span></li>
-          <li><strong>Hammack, Book of Proof</strong><span>Direct, contrapositive &amp; induction proof discipline.</span></li>
-          <li><strong>MIT 6.042J / 18.650 / 18.655</strong><span>Discrete math, MLE, testing, information bounds &amp; delta method.</span></li>
-          <li><strong>Goodfellow, Murphy &amp; Parr/Howard</strong><span>Autograd, sequence gradients, SSL vision &amp; optimization.</span></li>
-          <li><strong>MIT Manipal Matrix Theory</strong><span>Jordan form, spectral decomposition, quadratic forms &amp; pseudoinverse.</span></li>
+        <ul class="reading-deck" id="readingDeck" aria-live="polite">
+          <li><span class="mono accent-txt">01</span><div><strong>Spectral Theory &amp; SVD</strong><span>Low-rank geometry, conditioning &amp; numerical stability.</span></div></li>
+          <li><span class="mono accent-txt">02</span><div><strong>Fisher Info &amp; Cramer-Rao</strong><span>Variance bounds, MLE efficiency &amp; shrinkage.</span></div></li>
+          <li><span class="mono accent-txt">03</span><div><strong>Convex Duality &amp; KKT</strong><span>Proximal optimization &amp; constrained objectives.</span></div></li>
+          <li><span class="mono accent-txt">04</span><div><strong>Reverse-Mode Autograd</strong><span>Vector-Jacobian products &amp; float64 grad checks.</span></div></li>
+          <li><span class="mono accent-txt">05</span><div><strong>Epistemology &amp; Falsifiability</strong><span>Sealed evaluation sets &amp; valid evidence standards.</span></div></li>
         </ul>
-      </article>
-    </section>
-
-    <!-- ROW 2: FULL-WIDTH 2-COLUMN BENTO (12-Tile AI Mastery Grid + Concept Map) -->
-    <section class="exp-bento-row2" aria-label="AI Mastery Study Plan and Concept Map">
-      <!-- 04. 11-STAGE AI MASTERY STUDY PLAN AS 3x4 ZERO-GAP GRID -->
-      <article class="bento-card bento-plan-card" id="ai-plan">
-        <div class="bento-head">
-          <span class="mono accent-txt">04 · Structured Self-Study · ai_mastery (v4)</span>
-          <span class="mono muted-txt">35 PDFs · 4,575 Pages</span>
-        </div>
-        <h2 class="bento-title">11-Stage AI Mastery Study Plan.</h2>
-        <div class="stage-grid">
-          <div class="stage-tile"><div class="st-top mono"><span>01</span><span>3-4w · NumPy</span></div><h3>Linear Algebra &amp; Matrix Calculus</h3><p>Subspaces, RREF, Modified GS QR, eigenvalues, low-rank SVD, trace differentials.</p></div>
-          <div class="stage-tile"><div class="st-top mono"><span>02</span><span>3-4w · NumPy</span></div><h3>Probability &amp; Math Stats</h3><p>CLT, Hoeffding bounds, MLE, Fisher info, Cramer-Rao, James-Stein, BH/BY FDR, MCMC.</p></div>
-          <div class="stage-tile"><div class="st-top mono"><span>03</span><span>3-4w · NumPy</span></div><h3>Convex Opt &amp; Classical ML</h3><p>Duality, KKT, proximal methods, Lasso, IRLS logistic, ECE/Brier, causal DAGs.</p></div>
-          <div class="stage-tile"><div class="st-top mono"><span>04</span><span>2-3w · NP/PT</span></div><h3>Autograd &amp; Training Dynamics</h3><p>Reverse-mode engine, float64 parity, strides, RNN/LSTM BPTT, double descent, bf16.</p></div>
-          <div class="stage-tile"><div class="st-top mono"><span>05</span><span>2-3w · PyTorch</span></div><h3>Computer Vision &amp; ViT</h3><p>im2col conv &amp; max-pool grads, CNN vs ResNet vs ViT (AugReg), U-Net mIoU/Dice.</p></div>
-          <div class="stage-tile"><div class="st-top mono"><span>06</span><span>3-4w · PyTorch</span></div><h3>Language Models &amp; Transformers</h3><p>Byte BPE, MinHash/13-gram checks, RoPE, RMSNorm, SwiGLU, GQA, KV cache, MoE.</p></div>
-          <div class="stage-tile"><div class="st-top mono"><span>07</span><span>2-3w · PyTorch</span></div><h3>Generative Models</h3><p>Variational inference, VAE collapse, flows, EBMs, score matching, DDPM, flow matching.</p></div>
-          <div class="stage-tile"><div class="st-top mono"><span>08</span><span>3-4w · PyTorch</span></div><h3>SSL Vision &amp; World Models</h3><p>CLIP, DINO, MAE, I-JEPA, V-JEPA/2; erank collapse, alignment/uniformity, rollouts.</p></div>
-          <div class="stage-tile"><div class="st-top mono"><span>09</span><span>4-5w · PyTorch</span></div><h3>RL &amp; LLM Post-Training</h3><p>Tabular DP/Q, DQN, GAE/PPO, offline RL, SFT, LoRA, DPO, GRPO/RLVR rewards.</p></div>
-          <div class="stage-tile"><div class="st-top mono"><span>10</span><span>3-4w · CUDA</span></div><h3>Systems &amp; GPU Kernels</h3><p>fp32/bf16/fp8 roofline, DDP/FSDP/TP/PP/EP math, profiling, tiled CUDA GEMM.</p></div>
-          <div class="stage-tile"><div class="st-top mono"><span>11</span><span>4-6w · Craft</span></div><h3>Research Craft &amp; Capstone</h3><p>Pre-registration, interpretability, two controlled reproductions, one falsifiable test.</p></div>
-          <div class="stage-tile stage-tile-rule"><div class="st-top mono"><span>LOOP</span><span>NO AUTOCOMPLETE</span></div><h3>Method &amp; Rule</h3><p>Proof, hand derivation, from-scratch code, numerical check, failure diagnosis. Pure NumPy through Gate 4A.</p></div>
-        </div>
+        <div class="reading-dots" id="readingDots" role="tablist" aria-label="Select reading group"></div>
       </article>
 
-      <!-- 05. INTERCONNECTED CONCEPT MAP -->
-      <article class="bento-card bento-map-card" id="map">
+      <!-- 03. OSINT & AI AUTOMATION (CIRCULATING TOOL LIST) -->
+      <article class="bento-card bento-osint-card" id="osint-concepts">
         <div class="bento-head">
-          <span class="mono accent-txt">05 · Connections</span>
-          <span class="mono muted-txt">Interactive Graph</span>
+          <span class="mono accent-txt">03 · OSINT &amp; AI Automation</span>
+          <button type="button" class="ticker-btn mono" id="osintPause" aria-pressed="false">Pause</button>
         </div>
-        <h2 class="bento-title">Interconnected Concept Map.</h2>
-        <div id="knowledgeMap" class="km-wrap"></div>
-        <div id="mapInspector" class="km-inspector" aria-live="polite"></div>
+        <h2 class="bento-title">Recon &amp; Intelligence Tooling</h2>
+        <p class="bento-lead-sm">Exploring how open-source intelligence tools pair with LLMs for automated entity resolution, corroboration, and noise filtering across public sources only.</p>
+        <div class="osint-ticker-viewport" id="osintViewport" aria-label="Circulating list of OSINT and AI automation tools">
+          <ul class="osint-ticker-track" id="osintTrack"></ul>
+        </div>
+        <p class="bento-foot-note mono muted-txt">Passive/public scope only: no credential dumps, private profiles, or authwall bypasses. Social lookup tools stay conceptual and excluded from Konnekt.</p>
       </article>
     </section>
   </main>
@@ -297,6 +255,6 @@
     <span><a href="./audit.html">Security &amp; Status</a> · <a href="./index.html">← Home</a></span>
   </footer>
 
-  <script type="module" src="./scripts/explorations_page.js?v=250"></script>
+  <script type="module" src="./scripts/explorations_page.js?v=251"></script>
 </body>
 </html>

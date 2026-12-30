@@ -36,22 +36,41 @@ function shortTopic(text, max = 26) {
 }
 
 export function buildAllGraphNodes(proj) {
-  // Prefer the complete enriched `steps[]` array (ALL commits, decisions, experiments, tests!)
+  // Keep a clean, readable graph of milestones, decisions, architecture & insights
+  // (raw git commits and noisy micro-experiments are intentionally omitted from the UI graph).
   if (Array.isArray(proj.steps) && proj.steps.length) {
-    return proj.steps.map((s) => ({
+    const keepKinds = new Set(["decision", "milestone", "architecture", "insight"]);
+    const byId = new Map(proj.steps.map((s) => [s.id, s]));
+    const kept = proj.steps.filter((s) => keepKinds.has(s.kind) || s.tier === 0);
+    // Fallback if a project had only other kinds
+    const chosen = kept.length >= 4 ? kept : proj.steps.filter((s) => s.kind !== "commit");
+    const chosenIds = new Set(chosen.map((s) => s.id));
+
+    const nearestKeptParent = (parentId) => {
+      let cur = parentId;
+      const seen = new Set();
+      while (cur && !seen.has(cur)) {
+        if (chosenIds.has(cur)) return cur;
+        seen.add(cur);
+        cur = byId.get(cur)?.parent || null;
+      }
+      return null;
+    };
+
+    return chosen.map((s) => ({
       id: s.id,
-      parent: s.parent || null,
+      parent: nearestKeptParent(s.parent),
       date: s.date || "",
-      topic: s.topic || s.summary || "",
+      topic: String(s.topic || s.summary || "").replace(/\s*\(commit\s+[0-9a-f]+\)/gi, "").trim(),
       short: shortTopic(s.topic || s.summary || "", 26),
       status: classifyStatus(s),
-      artifact: s.artifact || s.kind || "",
-      decision: s.summary || s.topic || "",
-      why: s.details || "",
+      artifact: s.kind || "",
+      decision: String(s.summary || s.topic || "").replace(/^\s*\[[0-9a-f]{7,}\]\s*/i, "").trim(),
+      why: String(s.details || "").replace(/\[[0-9a-f]{7,}\]\s*/gi, "").trim(),
       outcome: s.outcome || "",
-      tier: typeof s.tier === "number" ? s.tier : 1,
+      tier: s.tier === 0 || s.kind === "decision" ? 0 : 1,
       isDecision: s.tier === 0 || s.kind === "decision",
-      externalUrl: s.externalUrl || "",
+      externalUrl: "",
     }));
   }
 

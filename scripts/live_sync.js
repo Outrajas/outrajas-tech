@@ -1,5 +1,5 @@
-import { esc, safeUrl } from "./site.js?v=250";
-import { getLocal, setLocal } from "./storage.js?v=250";
+import { esc, safeUrl } from "./site.js?v=251";
+import { getLocal, setLocal } from "./storage.js?v=251";
 
 const LIVE_CACHE_PREFIX = "outrajas-gh-live-v1:";
 const LIVE_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes per visitor browser
@@ -145,115 +145,24 @@ export function formatRelativeDate(isoStr) {
  * WITHOUT overwriting curated narrative, metrics, experiments, or step pages.
  * Returns { project, addedCommits }.
  */
-export function mergeLiveCommitsIntoProject(proj, syncEntry) {
-  if (!proj || !syncEntry?.recentCommits?.length) {
-    return { project: proj, addedCommits: 0 };
-  }
-
-  const seenShas = new Set();
-  const collectSha = (text) => {
-    const s = String(text || "");
-    const matches = s.match(/\b[0-9a-f]{7,40}\b/gi);
-    if (matches) matches.forEach((h) => seenShas.add(h.slice(0, 7).toLowerCase()));
-  };
-
-  (proj.steps || []).forEach((s) => {
-    collectSha(s.id);
-    collectSha(s.artifact);
-    collectSha(s.summary);
-    (s.files || []).forEach(collectSha);
-  });
-  (proj.worklog || []).forEach((w) => {
-    collectSha(w.detail);
-    collectSha(w.title);
-    collectSha(w.badge);
-  });
-
-  const fresh = syncEntry.recentCommits
-    .filter((c) => c.shortSha && !seenShas.has(c.shortSha.toLowerCase()))
-    .sort((a, b) => (a.timestamp || a.date).localeCompare(b.timestamp || b.date));
-
-  if (!fresh.length) {
-    return { project: proj, addedCommits: 0 };
-  }
-
-  const baseSteps = Array.isArray(proj.steps) ? [...proj.steps] : [];
-  let parentId = baseSteps[baseSteps.length - 1]?.id || null;
-
-  const newSteps = fresh.map((c) => {
-    const id = `gh-${c.shortSha}`;
-    const node = {
-      id,
-      parent: parentId,
-      date: c.date,
-      kind: "commit",
-      tier: 1,
-      status: "shipped",
-      topic: c.message,
-      summary: `GitHub push (${c.shortSha}): ${c.message}`,
-      details: `Automatically synced from ${syncEntry.fullName} (${syncEntry.defaultBranch}).`,
-      outcome: `Commit ${c.shortSha}`,
-      artifact: `git:${c.shortSha}`,
-      files: [],
-      externalUrl: c.url,
-    };
-    parentId = id;
-    return node;
-  });
-
-  const newWorklog = [...fresh].reverse().map((c) => ({
-    date: c.date,
-    type: "commit",
-    title: c.message,
-    detail: `Live sync · ${c.shortSha}`,
-    badge: "live",
-    url: c.url,
-  }));
-
-  const newTimeline = [...fresh].reverse().slice(0, 6).map((c) => ({
-    date: c.date,
-    kind: "git-day",
-    summary: `[${c.shortSha}] ${c.message}`,
-    steps: [`Synced automatically from ${syncEntry.fullName} (${syncEntry.defaultBranch})`],
-    artifacts: [`git:${c.shortSha}`],
-    status: "Synced",
-    url: c.url,
-  }));
-
-  return {
-    addedCommits: fresh.length,
-    project: {
-      ...proj,
-      steps: [...baseSteps, ...newSteps],
-      worklog: [...newWorklog, ...(proj.worklog || [])],
-      timeline: [...newTimeline, ...(proj.timeline || [])],
-    },
-  };
+export function mergeLiveCommitsIntoProject(proj) {
+  // Raw git commits are intentionally kept out of the UI graph and timeline.
+  return { project: proj, addedCommits: 0 };
 }
 
-export function renderLiveRepoStrip(syncEntry, { addedCommits = 0, compact = false } = {}) {
+export function renderLiveRepoStrip(syncEntry, { compact = false } = {}) {
   if (!syncEntry) return "";
-  const latest = syncEntry.recentCommits?.[0];
   const pushedLabel = formatRelativeDate(syncEntry.pushedAt) || String(syncEntry.pushedAt || "").slice(0, 10);
-  const langEntries = Object.entries(syncEntry.languages || {}).slice(0, 3);
-  const langText = langEntries.map(([k, v]) => `${k} ${v}%`).join(" · ");
-  const syncMode = syncEntry.source === "github-live" ? "Live GitHub API" : "Auto-synced";
-
+  if (!pushedLabel) return "";
   return `
-    <div class="live-sync-strip mono ${compact ? "is-compact" : ""}" role="status" aria-label="Latest GitHub activity">
+    <div class="live-sync-strip mono ${compact ? "is-compact" : ""}" role="status" aria-label="Last repository update">
       <div class="live-sync-meta">
-        <span class="live-sync-badge"><i class="live-dot" aria-hidden="true"></i>${esc(syncMode)}</span>
-        <span>${esc(syncEntry.defaultBranch || "main")}</span>
-        ${pushedLabel ? `<span>pushed ${esc(pushedLabel)}</span>` : ""}
-        ${syncEntry.totalCommits ? `<span>${esc(syncEntry.totalCommits)} commits</span>` : ""}
-        ${addedCommits > 0 ? `<span class="accent-txt">+${addedCommits} commits synced</span>` : ""}
-        ${!compact && langText ? `<span class="muted-txt">${esc(langText)}</span>` : ""}
+        <span class="live-sync-badge"><i class="live-dot" aria-hidden="true"></i>Updated ${esc(pushedLabel)}</span>
+        <span class="muted-txt">${esc(syncEntry.defaultBranch || "main")}</span>
       </div>
-      ${latest ? `
-        <a class="live-sync-commit" href="${esc(safeUrl(latest.url))}" target="_blank" rel="noopener noreferrer">
-          <span class="accent-txt">${esc(latest.shortSha)}</span>
-          <span class="live-sync-msg">${esc(latest.message)}</span>
-          <span aria-hidden="true">↗</span>
-        </a>` : ""}
+      <a class="live-sync-commit" href="${esc(safeUrl(syncEntry.repo))}" target="_blank" rel="noopener noreferrer">
+        <span class="live-sync-msg">View source on GitHub</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>`;
 }
