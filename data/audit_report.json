@@ -1,10 +1,10 @@
 {
-  "auditedAt": "2026-12-30T08:10:09Z",
-  "schemaVersion": 1,
+  "auditedAt": "2026-12-30T08:45:47Z",
+  "schemaVersion": 2,
   "site": "outrajas.tech",
-  "score": 100,
-  "passed": 16,
-  "total": 16,
+  "scopeNote": "Static repository audit only. Does NOT certify live HTTPS, HTTP response headers, or external hosting controls; see AUDIT_RESULTS.json for full evidence.",
+  "passed": 20,
+  "total": 20,
   "pinnedDependencies": [
     "pdfjs-dist@4.8.69",
     "three@0.160.0"
@@ -45,7 +45,7 @@
       "label": "All committed files under 50 MB GitHub limit",
       "status": "pass",
       "severity": "medium",
-      "detail": "120 files checked, max under 50 MB"
+      "detail": "124 files checked, max under 50 MB"
     },
     {
       "id": "secret_scan",
@@ -150,6 +150,38 @@
       "status": "pass",
       "severity": "low",
       "detail": "0 em-dash hits"
+    },
+    {
+      "id": "security_txt_expiry",
+      "category": "Disclosure",
+      "label": "RFC 9116 security.txt Expires window (30-366 days)",
+      "status": "pass",
+      "severity": "medium",
+      "detail": "Expires 2027-12-01 (335 days left; target 30..366)"
+    },
+    {
+      "id": "actions_sha_pinned",
+      "category": "Supply Chain",
+      "label": "GitHub Actions pinned to full 40-char commit SHAs",
+      "status": "pass",
+      "severity": "high",
+      "detail": "All actions across 2 workflows SHA-pinned"
+    },
+    {
+      "id": "audit_noindex",
+      "category": "SEO & Privacy",
+      "label": "Operational audit.html set noindex and omitted from sitemap",
+      "status": "pass",
+      "severity": "low",
+      "detail": "audit.html has noindex and is absent from sitemap.xml"
+    },
+    {
+      "id": "safeurl_unit_test",
+      "category": "Browser Security",
+      "label": "safeUrl() rejects scheme, backslash, control, and encoded bypasses",
+      "status": "pass",
+      "severity": "high",
+      "detail": "safeUrl tests passed: 17/17"
     }
   ],
   "githubPagesLimitations": [

@@ -1,4 +1,4 @@
-import { initSiteShell, qs, qsa, esc } from "./site.js?v=230";
+import { initSiteShell, qs, qsa, esc } from "./site.js?v=240";
 
 initSiteShell();
 

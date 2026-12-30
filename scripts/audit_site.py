@@ -11,6 +11,8 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -323,7 +325,7 @@ def run_audit() -> dict[str, Any]:
     em_hits = [
         str(p.relative_to(ROOT))
         for p in files
-        if p.suffix.lower() in TEXT_EXTS and p.name != "audit_report.json" and EM_DASH in p.read_text(encoding="utf-8", errors="ignore")
+        if p.suffix.lower() in TEXT_EXTS and p.name not in ("audit_report.json", "AUDIT_RESULTS.json") and EM_DASH in p.read_text(encoding="utf-8", errors="ignore")
     ]
     add_check(
         checks,
@@ -335,14 +337,90 @@ def run_audit() -> dict[str, Any]:
         severity="low",
     )
 
+    # 11. RFC 9116 security.txt Expires freshness (30..366 days)
+    sec_txt = (ROOT / ".well-known" / "security.txt").read_text(encoding="utf-8", errors="ignore") if (ROOT / ".well-known" / "security.txt").exists() else ""
+    m_exp = re.search(r"^Expires:\s*(\S+)", sec_txt, re.MULTILINE)
+    exp_ok = False
+    exp_detail = "Missing Expires field"
+    if m_exp:
+        try:
+            exp_dt = dt.datetime.fromisoformat(m_exp.group(1).replace("Z", "+00:00"))
+            days_left = (exp_dt - dt.datetime.now(dt.timezone.utc)).days
+            exp_ok = 30 <= days_left <= 366
+            exp_detail = f"Expires {m_exp.group(1)[:10]} ({days_left} days left; target 30..366)"
+        except Exception as exc:
+            exp_detail = f"Invalid Expires date: {exc}"
+    add_check(
+        checks,
+        "security_txt_expiry",
+        "Disclosure",
+        "RFC 9116 security.txt Expires window (30-366 days)",
+        exp_ok,
+        exp_detail,
+        severity="medium",
+    )
+
+    # 12. GitHub Actions pinned to full 40-char commit SHAs
+    wf_dir = ROOT / ".github" / "workflows"
+    unpinned_actions: list[str] = []
+    wf_count = 0
+    if wf_dir.exists():
+        for wf in sorted(wf_dir.glob("*.yml")):
+            wf_count += 1
+            for ln in wf.read_text(encoding="utf-8", errors="ignore").splitlines():
+                m_use = re.search(r"^\s*-?\s*uses:\s*([^\s#]+)", ln)
+                if m_use:
+                    ref = m_use.group(1)
+                    if not re.search(r"@[0-9a-f]{40}$", ref):
+                        unpinned_actions.append(f"{wf.name}: {ref}")
+    add_check(
+        checks,
+        "actions_sha_pinned",
+        "Supply Chain",
+        "GitHub Actions pinned to full 40-char commit SHAs",
+        bool(wf_count) and not unpinned_actions,
+        f"All actions across {wf_count} workflows SHA-pinned" if (wf_count and not unpinned_actions) else f"Unpinned: {', '.join(unpinned_actions)}",
+        severity="high",
+    )
+
+    # 13. Operational dashboard excluded from search indexing
+    audit_html = (ROOT / "audit.html").read_text(encoding="utf-8", errors="ignore") if (ROOT / "audit.html").exists() else ""
+    sitemap_txt = (ROOT / "sitemap.xml").read_text(encoding="utf-8", errors="ignore") if (ROOT / "sitemap.xml").exists() else ""
+    noindex_ok = 'name="robots" content="noindex"' in audit_html and "audit.html" not in sitemap_txt
+    add_check(
+        checks,
+        "audit_noindex",
+        "SEO & Privacy",
+        "Operational audit.html set noindex and omitted from sitemap",
+        noindex_ok,
+        "audit.html has noindex and is absent from sitemap.xml" if noindex_ok else "audit.html missing noindex or still in sitemap.xml",
+        severity="low",
+    )
+
+    # 14. safeUrl() regression test harness via Node (when available)
+    node_bin = shutil.which("node")
+    safeurl_script = ROOT / "scripts" / "test_safeurl.mjs"
+    if node_bin and safeurl_script.exists():
+        proc = subprocess.run([node_bin, str(safeurl_script)], capture_output=True, text=True)
+        add_check(
+            checks,
+            "safeurl_unit_test",
+            "Browser Security",
+            "safeUrl() rejects scheme, backslash, control, and encoded bypasses",
+            proc.returncode == 0,
+            (proc.stdout or proc.stderr).strip(),
+            severity="high",
+        )
+
     passed = sum(1 for c in checks if c["status"] == "pass")
     total = len(checks)
-    score = round((passed / total) * 100) if total else 0
-
+    # NOTE: Intentionally omit a single "100/100 overall security score" because
+    # static source checks alone do not verify live HTTPS, HTTP response headers,
+    # uptime monitoring, or backup restoration.
     return {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "site": "outrajas.tech",
-        "score": score,
+        "scopeNote": "Static repository audit only. Does NOT certify live HTTPS, HTTP response headers, or external hosting controls; see AUDIT_RESULTS.json for full evidence.",
         "passed": passed,
         "total": total,
         "pinnedDependencies": sorted(cdn_pkgs),
@@ -374,9 +452,9 @@ def main() -> int:
         report_out = {"auditedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **report}
         DATA_DIR.mkdir(parents=True, exist_ok=True)
         REPORT_PATH.write_text(json.dumps(report_out, indent=2) + "\n", encoding="utf-8")
-        print(f"[updated] {REPORT_PATH} ({report['passed']}/{report['total']} checks passed, score={report['score']})")
+        print(f"[updated] {REPORT_PATH} ({report['passed']}/{report['total']} static checks passed)")
     else:
-        print(f"[unchanged] {REPORT_PATH} ({report['passed']}/{report['total']} checks passed, score={report['score']})")
+        print(f"[unchanged] {REPORT_PATH} ({report['passed']}/{report['total']} static checks passed)")
 
     failed = [c for c in report["checks"] if c["status"] != "pass"]
     for c in failed:

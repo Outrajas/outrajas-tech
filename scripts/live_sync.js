@@ -1,7 +1,9 @@
-import { esc, safeUrl } from "./site.js?v=230";
+import { esc, safeUrl } from "./site.js?v=240";
 
 const LIVE_CACHE_PREFIX = "outrajas-gh-live-v1:";
 const LIVE_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes per visitor browser
+const RATE_LIMIT_KEY = "outrajas-gh-ratelimit-until";
+const RATE_LIMIT_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes backoff after HTTP 403/429
 const GITHUB_REPO_RE = /^https?:\/\/github\.com\/([^/]+)\/([^/#?]+?)(?:\.git)?\/?$/i;
 
 let cachedSyncDoc = null;
@@ -62,11 +64,20 @@ export async function getFreshRepoSync(slug, repoUrl, bakedDoc = null) {
   }
 
   try {
+    const until = Number(localStorage.getItem(RATE_LIMIT_KEY) || 0);
+    if (until > Date.now()) return baked;
+  } catch {}
+
+  try {
     const base = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}`;
     const [metaRes, commitsRes] = await Promise.all([
       fetch(base, { headers: { Accept: "application/vnd.github+json" } }),
       fetch(`${base}/commits?per_page=15`, { headers: { Accept: "application/vnd.github+json" } }),
     ]);
+    if (metaRes.status === 403 || metaRes.status === 429 || commitsRes.status === 403 || commitsRes.status === 429) {
+      try { localStorage.setItem(RATE_LIMIT_KEY, String(Date.now() + RATE_LIMIT_COOLDOWN_MS)); } catch {}
+      return baked;
+    }
     if (!metaRes.ok || !commitsRes.ok) return baked;
     const meta = await metaRes.json();
     const commitsRaw = await commitsRes.json();

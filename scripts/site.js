@@ -1,6 +1,6 @@
 import { initFluidBackground } from "./fluid_bg.js";
 import { initBlackHoleAura } from "./blackhole.js";
-import { initPrivacyAnalytics } from "./analytics_hook.js?v=230";
+import { initPrivacyAnalytics } from "./analytics_hook.js?v=240";
 
 export const qs = (sel, root = document) => root.querySelector(sel);
 export const qsa = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -21,6 +21,15 @@ export const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 export function safeUrl(raw, fallback = "#") {
   const s = String(raw ?? "").trim();
   if (!s) return fallback;
+  // Block ASCII control characters (e.g., tab/newline obfuscation in schemes) and backslash authority bypasses (\\evil.com)
+  if (/[\u0000-\u001f\u007f]/.test(s) || s.includes("\\")) return fallback;
+  // Block percent-encoded dangerous schemes (e.g., %6aavascript:, %76bscript:, %64ata:)
+  try {
+    const decoded = decodeURIComponent(s).trim().toLowerCase();
+    if (/^(javascript|vbscript|data):/.test(decoded)) return fallback;
+  } catch {
+    return fallback;
+  }
   if (s.startsWith("./") || s.startsWith("/") || s.startsWith("#") || s.startsWith("?")) {
     // Reject protocol-relative //evil.example bypasses
     if (s.startsWith("//")) return fallback;

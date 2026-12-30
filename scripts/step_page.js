@@ -1,4 +1,4 @@
-import { initSiteShell, qs, esc } from "./site.js?v=230";
+import { initSiteShell, qs, esc } from "./site.js?v=240";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
 
