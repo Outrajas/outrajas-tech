@@ -30,10 +30,10 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install Playwright (ephemeral runner, zero repo lockfile bloat)
+      - name: Install Playwright (ephemeral runner, pinned version, zero repo lockfile bloat)
         run: |
           npm --prefix /tmp/pw init -y >/dev/null
-          npm --prefix /tmp/pw install --no-audit --no-fund playwright
+          npm --prefix /tmp/pw install --no-audit --no-fund playwright@1.66.1
           /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
 
       - name: Run smoke test against local static server (push/PR) or live HTTPS (schedule)
@@ -45,7 +45,19 @@ jobs:
           else
             python -m http.server 8765 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
             SERVER_PID=$!
-            sleep 1
             trap "kill $SERVER_PID || true" EXIT
+            READY=0
+            for i in $(seq 1 20); do
+              if curl -fsS http://127.0.0.1:8765/ >/dev/null; then
+                READY=1
+                break
+              fi
+              sleep 0.5
+            done
+            if [ "$READY" -ne 1 ]; then
+              cat /tmp/http.log
+              echo "Static server failed to become ready"
+              exit 1
+            fi
             BASE_URL="http://127.0.0.1:8765" node scripts/playwright_smoke.mjs
           fi
