@@ -8,7 +8,7 @@
   "kicker": "DOCUMENT INTELLIGENCE / LEARNING PROTOTYPE",
   "summary": "Two-track research codebase exploring PDF ingestion + style-continuation rewriting and a staged semantic compiler (layout blocks → structure graph → memory → reasoning → reconstruction).",
   "caveat": "Prototype with empty README and placeholder evaluator functions. No validated quality benchmark is published.",
-  "repo": "https://github.com/Outrajas/jyada_aalas",
+  "repo": "https://github.com/Outrajas/active_recon",
   "stack": [
     "Python",
     "PyMuPDF",
@@ -87,7 +87,7 @@
         "Reorganized source tree and removed tracked caches/weights."
       ],
       "artifacts": [
-        "git:jyada_aalas"
+        "git:active_recon"
       ],
       "status": "Cleaned"
     },
@@ -127,8 +127,8 @@
   ],
   "sources": [
     {
-      "label": "GitHub repository (Outrajas/jyada_aalas)",
-      "url": "https://github.com/Outrajas/jyada_aalas"
+      "label": "GitHub repository (Outrajas/active_recon)",
+      "url": "https://github.com/Outrajas/active_recon"
     }
   ],
   "worklog": [
@@ -173,7 +173,7 @@
       "summary": "PDF / text input",
       "details": "Core architecture stage `01 Ingest` in Jyada Aalas / Active Recon: PDF / text input.",
       "outcome": "Implemented in repository",
-      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
       "stat": "architecture"
     },
@@ -188,7 +188,7 @@
       "summary": "Layout + document roles",
       "details": "Core architecture stage `02 Segment` in Jyada Aalas / Active Recon: Layout + document roles.",
       "outcome": "Implemented in repository",
-      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
       "stat": "architecture"
     },
@@ -203,7 +203,7 @@
       "summary": "Structure graph + local trees",
       "details": "Core architecture stage `03 Graph` in Jyada Aalas / Active Recon: Structure graph + local trees.",
       "outcome": "Implemented in repository",
-      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
       "stat": "architecture"
     },
@@ -218,7 +218,7 @@
       "summary": "Facts, relations & methods",
       "details": "Core architecture stage `04 Extract` in Jyada Aalas / Active Recon: Facts, relations & methods.",
       "outcome": "Implemented in repository",
-      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
       "stat": "architecture"
     },
@@ -233,7 +233,7 @@
       "summary": "Coverage + consolidation",
       "details": "Core architecture stage `05 Reason` in Jyada Aalas / Active Recon: Coverage + consolidation.",
       "outcome": "Implemented in repository",
-      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
       "stat": "architecture"
     },
@@ -248,7 +248,7 @@
       "summary": "Reconstruction or rewrite",
       "details": "Core architecture stage `06 Output` in Jyada Aalas / Active Recon: Reconstruction or rewrite.",
       "outcome": "Implemented in repository",
-      "artifact": "https://github.com/Outrajas/jyada_aalas",
+      "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
       "stat": "architecture"
     },
@@ -327,9 +327,9 @@
       "summary": "Repository cleanup",
       "details": "Reorganized source tree and removed tracked caches/weights.",
       "outcome": "Cleaned",
-      "artifact": "git:jyada_aalas",
+      "artifact": "git:active_recon",
       "files": [
-        "git:jyada_aalas"
+        "git:active_recon"
       ],
       "stat": "git-day"
     },

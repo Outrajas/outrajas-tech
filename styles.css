@@ -4123,3 +4123,164 @@ body.modal-open { overflow: hidden; }
 .archive-lightbox-win { width: min(1220px, 96vw); }
 .archive-lightbox-body { padding: 10px; background: #040508; overflow: auto; max-height: 82vh; }
 .archive-lightbox-body img { width: 100%; height: auto; display: block; border-radius: 3px; }
+
+/* Auto-synced GitHub activity strip */
+.live-sync-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(10, 12, 16, 0.42);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-dim);
+}
+[data-vibe="paper"] .live-sync-strip {
+  background: rgba(245, 243, 236, 0.65);
+}
+.live-sync-strip.is-compact {
+  margin: 10px 0 14px;
+  padding: 8px 12px;
+}
+.live-sync-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.live-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pass);
+  box-shadow: 0 0 8px var(--pass);
+  display: inline-block;
+}
+.live-sync-commit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: min(560px, 100%);
+  color: var(--ink);
+  transition: color var(--dur-hover) var(--ease);
+}
+.live-sync-commit:hover { color: var(--accent); }
+.live-sync-msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Built-in single-page Resume PDF viewer */
+.nav-resume.is-current-btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.resume-main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 22px) var(--gutter) 44px;
+}
+.resume-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.resume-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.resume-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.resume-meta {
+  font-size: 11.5px;
+  padding-right: 6px;
+}
+.resume-zoom-grp,
+.resume-pager-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.resume-zoom-lbl,
+.resume-page-lbl {
+  min-width: 44px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+.resume-stage {
+  margin-top: 18px;
+}
+.resume-sheet-wrap {
+  min-height: min(80vh, 960px);
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: rgba(8, 10, 14, 0.72);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+[data-vibe="paper"] .resume-sheet-wrap {
+  background: rgba(228, 225, 215, 0.85);
+  box-shadow: 0 18px 46px rgba(22, 21, 15, 0.14);
+}
+.resume-canvas {
+  display: block;
+  background: #ffffff;
+  border-radius: 2px;
+  box-shadow: 0 12px 42px rgba(0, 0, 0, 0.55);
+}
+.resume-status {
+  margin: auto;
+  padding: 40px 12px;
+  font-size: 12px;
+}
+.resume-fallback {
+  width: 100%;
+  height: min(82vh, 1020px);
+}
+.resume-object {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 2px;
+  background: #ffffff;
+}
+.resume-fallback-msg {
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .resume-sheet-wrap { padding: 8px; min-height: 70vh; }
+  .resume-toolbar { gap: 6px; }
+}

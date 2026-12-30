@@ -1,0 +1,793 @@
+{
+  "schemaVersion": 1,
+  "syncedAt": "2026-12-30T07:58:36Z",
+  "repos": {
+    "compismart": {
+      "slug": "compismart",
+      "fullName": "Outrajas/compiSMART",
+      "repo": "https://github.com/Outrajas/compiSMART",
+      "defaultBranch": "main",
+      "pushedAt": "2026-06-02T17:18:11Z",
+      "updatedAt": "2026-06-02T17:18:17Z",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "totalCommits": 19,
+      "languages": {
+        "Python": 60.0,
+        "TypeScript": 38.0,
+        "CSS": 1.0,
+        "Batchfile": 0.5,
+        "Dockerfile": 0.2
+      },
+      "recentCommits": [
+        {
+          "sha": "88b56999d42977bc9d143976df8d8cc0d04ce954",
+          "shortSha": "88b5699",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T17:18:07Z",
+          "message": "Demo cookie support",
+          "url": "https://github.com/Outrajas/compiSMART/commit/88b56999d42977bc9d143976df8d8cc0d04ce954"
+        },
+        {
+          "sha": "88eed307b3a9aaf09649be268e1ada7ccd1089b6",
+          "shortSha": "88eed30",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T17:16:11Z",
+          "message": "Fix YouTube transcript authentication",
+          "url": "https://github.com/Outrajas/compiSMART/commit/88eed307b3a9aaf09649be268e1ada7ccd1089b6"
+        },
+        {
+          "sha": "41841e15bd1750a59538b17906ba41bca58c2cc3",
+          "shortSha": "41841e1",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T15:03:04Z",
+          "message": "Resolve merge conflicts",
+          "url": "https://github.com/Outrajas/compiSMART/commit/41841e15bd1750a59538b17906ba41bca58c2cc3"
+        },
+        {
+          "sha": "e0f1d2d29cae34d2c25c4124da6fc20f38e873d9",
+          "shortSha": "e0f1d2d",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T15:01:50Z",
+          "message": "Docker deployment ready",
+          "url": "https://github.com/Outrajas/compiSMART/commit/e0f1d2d29cae34d2c25c4124da6fc20f38e873d9"
+        },
+        {
+          "sha": "9450227c0c986602e0b2f24ccefc1473300cb8c6",
+          "shortSha": "9450227",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T13:41:20Z",
+          "message": "optimising for deployment",
+          "url": "https://github.com/Outrajas/compiSMART/commit/9450227c0c986602e0b2f24ccefc1473300cb8c6"
+        },
+        {
+          "sha": "331492f9c2ef570c3f8a4bc17c0bdde4e780bc67",
+          "shortSha": "331492f",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T13:02:10Z",
+          "message": "added missing dependency",
+          "url": "https://github.com/Outrajas/compiSMART/commit/331492f9c2ef570c3f8a4bc17c0bdde4e780bc67"
+        },
+        {
+          "sha": "7fabff429584752b85921ff03f37509d734b03cd",
+          "shortSha": "7fabff4",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T13:00:20Z",
+          "message": "Add instaloader dependency",
+          "url": "https://github.com/Outrajas/compiSMART/commit/7fabff429584752b85921ff03f37509d734b03cd"
+        },
+        {
+          "sha": "632fc4d607212e4d340985334edf32abffd49889",
+          "shortSha": "632fc4d",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T12:34:17Z",
+          "message": "Delete docs directory because empty",
+          "url": "https://github.com/Outrajas/compiSMART/commit/632fc4d607212e4d340985334edf32abffd49889"
+        },
+        {
+          "sha": "a5750f3a1f7582992e831f5b7ef03b676f3002f2",
+          "shortSha": "a5750f3",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T12:32:47Z",
+          "message": "update readme",
+          "url": "https://github.com/Outrajas/compiSMART/commit/a5750f3a1f7582992e831f5b7ef03b676f3002f2"
+        },
+        {
+          "sha": "2fab312dc689eb46988f4c4a43eb1232ce7c8a6c",
+          "shortSha": "2fab312",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T12:00:19Z",
+          "message": "full working iteration yet to be deployed",
+          "url": "https://github.com/Outrajas/compiSMART/commit/2fab312dc689eb46988f4c4a43eb1232ce7c8a6c"
+        },
+        {
+          "sha": "dbb26db5c9a37445feda22edf19418694ec0b4e2",
+          "shortSha": "dbb26db",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T11:33:22Z",
+          "message": "added a login page and access secuirty for demo",
+          "url": "https://github.com/Outrajas/compiSMART/commit/dbb26db5c9a37445feda22edf19418694ec0b4e2"
+        },
+        {
+          "sha": "f5c605abda556a892b820feeaee6a77b1d670fe5",
+          "shortSha": "f5c605a",
+          "date": "2026-06-02",
+          "timestamp": "2026-06-02T10:04:07Z",
+          "message": "second working model cross platform dependency deployed , database and request parallelisation remaining",
+          "url": "https://github.com/Outrajas/compiSMART/commit/f5c605abda556a892b820feeaee6a77b1d670fe5"
+        },
+        {
+          "sha": "a36bb72af7990fd008bc4acdaf2adebec0a28ef1",
+          "shortSha": "a36bb72",
+          "date": "2026-06-01",
+          "timestamp": "2026-06-01T21:04:49Z",
+          "message": "first fully working iteratoin",
+          "url": "https://github.com/Outrajas/compiSMART/commit/a36bb72af7990fd008bc4acdaf2adebec0a28ef1"
+        },
+        {
+          "sha": "85d95cbc3eab556f2e5906dd5a326a2c2c8a82e0",
+          "shortSha": "85d95cb",
+          "date": "2026-06-01",
+          "timestamp": "2026-06-01T16:47:15Z",
+          "message": "stable version 1 , insta and cross paltform dependency to be added",
+          "url": "https://github.com/Outrajas/compiSMART/commit/85d95cbc3eab556f2e5906dd5a326a2c2c8a82e0"
+        },
+        {
+          "sha": "1e1a95b012850a840dc0b3cd1a92cc65cbf58ab9",
+          "shortSha": "1e1a95b",
+          "date": "2026-06-01",
+          "timestamp": "2026-06-01T15:28:53Z",
+          "message": "better ui , agent repsose yet to be improved",
+          "url": "https://github.com/Outrajas/compiSMART/commit/1e1a95b012850a840dc0b3cd1a92cc65cbf58ab9"
+        },
+        {
+          "sha": "46ce237b181f09b894db03737ef0bad844224bb5",
+          "shortSha": "46ce237",
+          "date": "2026-05-31",
+          "timestamp": "2026-05-31T19:18:28Z",
+          "message": "reasonas and retrieves well",
+          "url": "https://github.com/Outrajas/compiSMART/commit/46ce237b181f09b894db03737ef0bad844224bb5"
+        },
+        {
+          "sha": "c80217cee2912cb4a22d64e1adfe1337306beba2",
+          "shortSha": "c80217c",
+          "date": "2026-05-30",
+          "timestamp": "2026-05-30T11:01:35Z",
+          "message": "improving rag hallucination and polshing ui",
+          "url": "https://github.com/Outrajas/compiSMART/commit/c80217cee2912cb4a22d64e1adfe1337306beba2"
+        },
+        {
+          "sha": "de6287d9325745e73d65769bcbd0e5ff5388e75b",
+          "shortSha": "de6287d",
+          "date": "2026-05-30",
+          "timestamp": "2026-05-30T09:49:18Z",
+          "message": "baseline is set we need to imporve the semantic analysis and output of the bot and the rag model for an actual meaningful output",
+          "url": "https://github.com/Outrajas/compiSMART/commit/de6287d9325745e73d65769bcbd0e5ff5388e75b"
+        },
+        {
+          "sha": "0fbb9b27f2ee97733e40db447748d5d7dfe5096f",
+          "shortSha": "0fbb9b2",
+          "date": "2026-05-29",
+          "timestamp": "2026-05-29T13:01:51Z",
+          "message": "Initial implementation of scalable video comparison RAG system",
+          "url": "https://github.com/Outrajas/compiSMART/commit/0fbb9b27f2ee97733e40db447748d5d7dfe5096f"
+        }
+      ]
+    },
+    "erp": {
+      "slug": "erp",
+      "fullName": "Outrajas/soft-dev-and-database",
+      "repo": "https://github.com/Outrajas/soft-dev-and-database",
+      "defaultBranch": "main",
+      "pushedAt": "2026-10-20T14:08:03Z",
+      "updatedAt": "2026-10-20T14:08:08Z",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "totalCommits": 3,
+      "languages": {
+        "TypeScript": 70.8,
+        "Java": 27.7,
+        "CSS": 0.9,
+        "Batchfile": 0.3,
+        "HTML": 0.1
+      },
+      "recentCommits": [
+        {
+          "sha": "671e8657763b9cc4d09590eb0817cefc632476b7",
+          "shortSha": "671e865",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T14:07:58Z",
+          "message": "Docs: Add professional README with architecture and setup instructions",
+          "url": "https://github.com/Outrajas/soft-dev-and-database/commit/671e8657763b9cc4d09590eb0817cefc632476b7"
+        },
+        {
+          "sha": "12bf5b027e6187b5cd6b41f085e6cb456b617628",
+          "shortSha": "12bf5b0",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T14:00:55Z",
+          "message": "Docs: Add comprehensive README",
+          "url": "https://github.com/Outrajas/soft-dev-and-database/commit/12bf5b027e6187b5cd6b41f085e6cb456b617628"
+        },
+        {
+          "sha": "f6dee9e55301246d83734b176c0f478062ff3066",
+          "shortSha": "f6dee9e",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T13:54:55Z",
+          "message": "Initial commit: Merged full-stack SoftDev project (Frontend + Backend + Database)",
+          "url": "https://github.com/Outrajas/soft-dev-and-database/commit/f6dee9e55301246d83734b176c0f478062ff3066"
+        }
+      ]
+    },
+    "gsft": {
+      "slug": "gsft",
+      "fullName": "Outrajas/hm_ex",
+      "repo": "https://github.com/Outrajas/hm_ex",
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-15T11:01:56Z",
+      "updatedAt": "2026-11-03T08:50:33Z",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "totalCommits": 24,
+      "languages": {
+        "Python": 79.7,
+        "Jupyter Notebook": 20.2,
+        "PowerShell": 0.1
+      },
+      "recentCommits": [
+        {
+          "sha": "7da5b27ef7f32c3b0bcdad7056dc0c5708bd5e40",
+          "shortSha": "7da5b27",
+          "date": "2026-12-15",
+          "timestamp": "2026-12-15T11:01:45Z",
+          "message": "Add recruiter-facing GSFT technical case study",
+          "url": "https://github.com/Outrajas/hm_ex/commit/7da5b27ef7f32c3b0bcdad7056dc0c5708bd5e40"
+        },
+        {
+          "sha": "c0acb85e1edbc79168bb3e767009a4a6047eaf31",
+          "shortSha": "c0acb85",
+          "date": "2026-12-15",
+          "timestamp": "2026-12-15T10:54:10Z",
+          "message": "Publish GSFT research status and CPU tracking experiments through V7.5",
+          "url": "https://github.com/Outrajas/hm_ex/commit/c0acb85e1edbc79168bb3e767009a4a6047eaf31"
+        },
+        {
+          "sha": "9f40233e6aeb021fd460c658d6950f650736e1a9",
+          "shortSha": "9f40233",
+          "date": "2026-12-08",
+          "timestamp": "2026-12-08T11:30:30Z",
+          "message": "Set fastest credible GSFT live-demo direction",
+          "url": "https://github.com/Outrajas/hm_ex/commit/9f40233e6aeb021fd460c658d6950f650736e1a9"
+        },
+        {
+          "sha": "4bb7c959216b7f15755c19554f06341804fc0642",
+          "shortSha": "4bb7c95",
+          "date": "2026-12-08",
+          "timestamp": "2026-12-08T11:11:05Z",
+          "message": "Record decoder recheck and live demo plan",
+          "url": "https://github.com/Outrajas/hm_ex/commit/4bb7c959216b7f15755c19554f06341804fc0642"
+        },
+        {
+          "sha": "3eb4f3ece8c1b3a6b8839bfe5856695988d08863",
+          "shortSha": "3eb4f3e",
+          "date": "2026-12-08",
+          "timestamp": "2026-12-08T10:40:50Z",
+          "message": "Archive M2G depth audit and CPU fit profile",
+          "url": "https://github.com/Outrajas/hm_ex/commit/3eb4f3ece8c1b3a6b8839bfe5856695988d08863"
+        },
+        {
+          "sha": "d244322b6c50d37812ff871bbbc99435f7a05be7",
+          "shortSha": "d244322",
+          "date": "2026-12-08",
+          "timestamp": "2026-12-08T06:55:34Z",
+          "message": "Record independent M2F tail audit and M2G protocol",
+          "url": "https://github.com/Outrajas/hm_ex/commit/d244322b6c50d37812ff871bbbc99435f7a05be7"
+        },
+        {
+          "sha": "ec1574d5aac531692fbd53e4e4a05e67f03767d1",
+          "shortSha": "ec1574d",
+          "date": "2026-12-07",
+          "timestamp": "2026-12-07T09:00:37Z",
+          "message": "Record M2F frozen palm-roll confirmation",
+          "url": "https://github.com/Outrajas/hm_ex/commit/ec1574d5aac531692fbd53e4e4a05e67f03767d1"
+        },
+        {
+          "sha": "e491fea04cb0fb9ee8bdc293195abacc0c3e0a0c",
+          "shortSha": "e491fea",
+          "date": "2026-12-06",
+          "timestamp": "2026-12-06T11:21:36Z",
+          "message": "Document GSFT research results through M2E",
+          "url": "https://github.com/Outrajas/hm_ex/commit/e491fea04cb0fb9ee8bdc293195abacc0c3e0a0c"
+        },
+        {
+          "sha": "2212e7105965ea4f83e7829cc92667f96c568df5",
+          "shortSha": "2212e71",
+          "date": "2026-11-03",
+          "timestamp": "2026-11-03T08:56:11Z",
+          "message": "Remove manual controls from webcam tracking preview",
+          "url": "https://github.com/Outrajas/hm_ex/commit/2212e7105965ea4f83e7829cc92667f96c568df5"
+        },
+        {
+          "sha": "a67f4d241e7d0da32c75e7d5c17f61e7d53ab932",
+          "shortSha": "a67f4d2",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T20:15:38Z",
+          "message": "Expose live model correction diagnostics",
+          "url": "https://github.com/Outrajas/hm_ex/commit/a67f4d241e7d0da32c75e7d5c17f61e7d53ab932"
+        },
+        {
+          "sha": "5e43134969c3cc5ea83c60310589f9fa97192079",
+          "shortSha": "5e43134",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T20:14:50Z",
+          "message": "Show full corrected MANO pose in webcam preview",
+          "url": "https://github.com/Outrajas/hm_ex/commit/5e43134969c3cc5ea83c60310589f9fa97192079"
+        },
+        {
+          "sha": "174be73502e5e16b0731b445ec555c505b64be72",
+          "shortSha": "174be73",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T17:48:15Z",
+          "message": "Fix webcam articulation controls and record Phase 7 inference failures",
+          "url": "https://github.com/Outrajas/hm_ex/commit/174be73502e5e16b0731b445ec555c505b64be72"
+        },
+        {
+          "sha": "62eaa46a76b01148d6a2796765b4502c6a48befa",
+          "shortSha": "62eaa46",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T17:24:17Z",
+          "message": "Improve live MANO preview performance and camera orientation",
+          "url": "https://github.com/Outrajas/hm_ex/commit/62eaa46a76b01148d6a2796765b4502c6a48befa"
+        },
+        {
+          "sha": "f685ef49d4a9cca08f0ec51a649deae425d90e9e",
+          "shortSha": "f685ef4",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T17:19:25Z",
+          "message": "Render Phase 7 MANO webcam preview",
+          "url": "https://github.com/Outrajas/hm_ex/commit/f685ef49d4a9cca08f0ec51a649deae425d90e9e"
+        },
+        {
+          "sha": "96ea965112662af3ec0e23894d6906e09702b9da",
+          "shortSha": "96ea965",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T16:47:57Z",
+          "message": "Add Phase 7 webcam smoke test",
+          "url": "https://github.com/Outrajas/hm_ex/commit/96ea965112662af3ec0e23894d6906e09702b9da"
+        },
+        {
+          "sha": "07e55c8ff040db2a2aa9af5f058ed2b680949dc1",
+          "shortSha": "07e55c8",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T16:32:04Z",
+          "message": "Keep only acquisition and training notebooks",
+          "url": "https://github.com/Outrajas/hm_ex/commit/07e55c8ff040db2a2aa9af5f058ed2b680949dc1"
+        },
+        {
+          "sha": "e5420d7f3e82a39f9d917a60c22132404dd3217d",
+          "shortSha": "e5420d7",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T16:26:32Z",
+          "message": "Revert \"Keep only acquisition cache and training artifacts\"",
+          "url": "https://github.com/Outrajas/hm_ex/commit/e5420d7f3e82a39f9d917a60c22132404dd3217d"
+        },
+        {
+          "sha": "fc5acb9ee3494fbfaca2d06906194dfb099a7a5c",
+          "shortSha": "fc5acb9",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T16:21:49Z",
+          "message": "Keep only acquisition cache and training artifacts",
+          "url": "https://github.com/Outrajas/hm_ex/commit/fc5acb9ee3494fbfaca2d06906194dfb099a7a5c"
+        },
+        {
+          "sha": "856f94ad6b5d5d73a4145b89f55c51e2fd584684",
+          "shortSha": "856f94a",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T16:15:48Z",
+          "message": "Reduce upload bundle to working pipeline code and logs",
+          "url": "https://github.com/Outrajas/hm_ex/commit/856f94ad6b5d5d73a4145b89f55c51e2fd584684"
+        },
+        {
+          "sha": "17e90588a4a0cf1623a8045451b4d7a69b044814",
+          "shortSha": "17e9058",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T15:55:08Z",
+          "message": "Add compact notebook analysis upload bundle",
+          "url": "https://github.com/Outrajas/hm_ex/commit/17e90588a4a0cf1623a8045451b4d7a69b044814"
+        },
+        {
+          "sha": "f615054e7eef50ce4d34f0fe65fb85d8a0bf2269",
+          "shortSha": "f615054",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T15:45:46Z",
+          "message": "Add compact Colab notebooks for review",
+          "url": "https://github.com/Outrajas/hm_ex/commit/f615054e7eef50ce4d34f0fe65fb85d8a0bf2269"
+        },
+        {
+          "sha": "6e28e82cd767a55ad3a639470694ba90c56a4b47",
+          "shortSha": "6e28e82",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T15:38:02Z",
+          "message": "Archive relevant Colab notebooks",
+          "url": "https://github.com/Outrajas/hm_ex/commit/6e28e82cd767a55ad3a639470694ba90c56a4b47"
+        },
+        {
+          "sha": "0a7f6007ff76b115d2e90cd2f89c7772c68a62df",
+          "shortSha": "0a7f600",
+          "date": "2026-11-02",
+          "timestamp": "2026-11-02T15:26:24Z",
+          "message": "Archive Colab sources and document tracker training",
+          "url": "https://github.com/Outrajas/hm_ex/commit/0a7f6007ff76b115d2e90cd2f89c7772c68a62df"
+        },
+        {
+          "sha": "941d5ca4318bdda41a94a76989b1b17b5a4a791e",
+          "shortSha": "941d5ca",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T09:13:54Z",
+          "message": "Initial commit: hand-state estimation pipeline (code only)",
+          "url": "https://github.com/Outrajas/hm_ex/commit/941d5ca4318bdda41a94a76989b1b17b5a4a791e"
+        }
+      ]
+    },
+    "jyada": {
+      "slug": "jyada",
+      "fullName": "Outrajas/active_recon",
+      "repo": "https://github.com/Outrajas/active_recon",
+      "defaultBranch": "main",
+      "pushedAt": "2026-10-20T12:10:32Z",
+      "updatedAt": "2026-10-20T12:10:36Z",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "totalCommits": 10,
+      "languages": {
+        "Python": 100.0
+      },
+      "recentCommits": [
+        {
+          "sha": "452b9807677f3d626dec0969f976ab09276ad05c",
+          "shortSha": "452b980",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T12:10:28Z",
+          "message": "Refactor: Terraform repository structure, add gitignore, remove caches and weights",
+          "url": "https://github.com/Outrajas/active_recon/commit/452b9807677f3d626dec0969f976ab09276ad05c"
+        },
+        {
+          "sha": "e4215d773efe02315dfb2e802e1ce50cbfa4ca1e",
+          "shortSha": "e4215d7",
+          "date": "2026-06-18",
+          "timestamp": "2026-06-18T07:59:33Z",
+          "message": "improvement ig",
+          "url": "https://github.com/Outrajas/active_recon/commit/e4215d773efe02315dfb2e802e1ce50cbfa4ca1e"
+        },
+        {
+          "sha": "5464f7f958614c8de44b2d608a3fef0e9ed5f40b",
+          "shortSha": "5464f7f",
+          "date": "2026-06-15",
+          "timestamp": "2026-06-15T13:55:07Z",
+          "message": "more improvement ig",
+          "url": "https://github.com/Outrajas/active_recon/commit/5464f7f958614c8de44b2d608a3fef0e9ed5f40b"
+        },
+        {
+          "sha": "6b2e16dcc26fac5078cad20f05c993aafd755263",
+          "shortSha": "6b2e16d",
+          "date": "2026-06-15",
+          "timestamp": "2026-06-15T13:23:51Z",
+          "message": "some improvement ig",
+          "url": "https://github.com/Outrajas/active_recon/commit/6b2e16dcc26fac5078cad20f05c993aafd755263"
+        },
+        {
+          "sha": "8ceee5aab1d8a5d022f824b3220bc7265a175eec",
+          "shortSha": "8ceee5a",
+          "date": "2026-06-15",
+          "timestamp": "2026-06-15T07:59:03Z",
+          "message": "2nd iteration ?",
+          "url": "https://github.com/Outrajas/active_recon/commit/8ceee5aab1d8a5d022f824b3220bc7265a175eec"
+        },
+        {
+          "sha": "07958eecd1e4356cee0d05cca7f51cd85ec083c5",
+          "shortSha": "07958ee",
+          "date": "2026-06-10",
+          "timestamp": "2026-06-10T14:34:57Z",
+          "message": "another tiny fix",
+          "url": "https://github.com/Outrajas/active_recon/commit/07958eecd1e4356cee0d05cca7f51cd85ec083c5"
+        },
+        {
+          "sha": "893afd7af5d496b1a1ed8c3f8f6ac4f94d92887c",
+          "shortSha": "893afd7",
+          "date": "2026-06-10",
+          "timestamp": "2026-06-10T14:26:21Z",
+          "message": "Replace denoising pipeline with style continuation training",
+          "url": "https://github.com/Outrajas/active_recon/commit/893afd7af5d496b1a1ed8c3f8f6ac4f94d92887c"
+        },
+        {
+          "sha": "ce4360a92bb282370112598346b0ec9fec0bed06",
+          "shortSha": "ce4360a",
+          "date": "2026-06-10",
+          "timestamp": "2026-06-10T08:19:59Z",
+          "message": "tiny fix",
+          "url": "https://github.com/Outrajas/active_recon/commit/ce4360a92bb282370112598346b0ec9fec0bed06"
+        },
+        {
+          "sha": "b41c84c15e91103108fd3e3b6af98d6245508bac",
+          "shortSha": "b41c84c",
+          "date": "2026-06-10",
+          "timestamp": "2026-06-10T08:00:45Z",
+          "message": "adding dataset for TPU processing",
+          "url": "https://github.com/Outrajas/active_recon/commit/b41c84c15e91103108fd3e3b6af98d6245508bac"
+        },
+        {
+          "sha": "d4c6eb60fdb28a6886af369ce2a011b15979d995",
+          "shortSha": "d4c6eb6",
+          "date": "2026-06-10",
+          "timestamp": "2026-06-10T07:40:23Z",
+          "message": "Initial project structure",
+          "url": "https://github.com/Outrajas/active_recon/commit/d4c6eb60fdb28a6886af369ce2a011b15979d995"
+        }
+      ]
+    },
+    "konnekt": {
+      "slug": "konnekt",
+      "fullName": "Outrajas/konnekt",
+      "repo": "https://github.com/Outrajas/konnekt",
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-26T18:31:40Z",
+      "updatedAt": "2026-11-06T15:11:10Z",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "totalCommits": 162,
+      "languages": {
+        "Python": 94.7,
+        "PowerShell": 3.5,
+        "Jupyter Notebook": 1.4,
+        "Batchfile": 0.4,
+        "HTML": 0.1
+      },
+      "recentCommits": [
+        {
+          "sha": "a2ed42c21dbd6b6416b956172278eaaf6f57535d",
+          "shortSha": "a2ed42c",
+          "date": "2026-12-26",
+          "timestamp": "2026-12-26T18:31:34Z",
+          "message": "feat(pipeline): complete Orders 1-6 audit hardening (47 to 83/100)",
+          "url": "https://github.com/Outrajas/konnekt/commit/a2ed42c21dbd6b6416b956172278eaaf6f57535d"
+        },
+        {
+          "sha": "8a2f6a26a6e724d64ac77d8bb9d56aa75cd3adee",
+          "shortSha": "8a2f6a2",
+          "date": "2026-12-25",
+          "timestamp": "2026-12-25T10:13:24Z",
+          "message": "fix(kaggle): import Path in Cell 1 and lint all notebook cells for F821",
+          "url": "https://github.com/Outrajas/konnekt/commit/8a2f6a26a6e724d64ac77d8bb9d56aa75cd3adee"
+        },
+        {
+          "sha": "76f3c78e71d823385042d089469d2ce587f05ae1",
+          "shortSha": "76f3c78",
+          "date": "2026-12-25",
+          "timestamp": "2026-12-25T08:38:12Z",
+          "message": "feat(kaggle): checkpoint atomic zip every chunk + SIGTERM/input resume",
+          "url": "https://github.com/Outrajas/konnekt/commit/76f3c78e71d823385042d089469d2ce587f05ae1"
+        },
+        {
+          "sha": "919d6a06f048e957cf566c6ddb984bee7f42eafa",
+          "shortSha": "919d6a0",
+          "date": "2026-12-25",
+          "timestamp": "2026-12-25T08:23:00Z",
+          "message": "feat(kaggle): add 11h10m graceful stop before 12h commit timeout",
+          "url": "https://github.com/Outrajas/konnekt/commit/919d6a06f048e957cf566c6ddb984bee7f42eafa"
+        },
+        {
+          "sha": "baee1c45c55a2275fb491867096b422a2224291b",
+          "shortSha": "baee1c4",
+          "date": "2026-12-25",
+          "timestamp": "2026-12-25T08:09:08Z",
+          "message": "perf(kaggle): enable dual T4 Ollama workers and coerce LLM JSON fields",
+          "url": "https://github.com/Outrajas/konnekt/commit/baee1c45c55a2275fb491867096b422a2224291b"
+        },
+        {
+          "sha": "226bd7131ef8cd92376a4f43b020d0ab474867fb",
+          "shortSha": "226bd71",
+          "date": "2026-12-24",
+          "timestamp": "2026-12-24T19:39:37Z",
+          "message": "feat(filter): exclude Anaxee and raise monthly pay floor to 30k INR",
+          "url": "https://github.com/Outrajas/konnekt/commit/226bd7131ef8cd92376a4f43b020d0ab474867fb"
+        },
+        {
+          "sha": "7bf49d823a6ba40ce4516feb78dc7df5dbeb7778",
+          "shortSha": "7bf49d8",
+          "date": "2026-12-24",
+          "timestamp": "2026-12-24T07:47:42Z",
+          "message": "fix(people): refine student/intern regex guard against recruiter & alma-mater false positives",
+          "url": "https://github.com/Outrajas/konnekt/commit/7bf49d823a6ba40ce4516feb78dc7df5dbeb7778"
+        },
+        {
+          "sha": "11c0eb70a7281b8969e3260e3a1a939a5f9ef52e",
+          "shortSha": "11c0eb7",
+          "date": "2026-12-24",
+          "timestamp": "2026-12-24T07:30:15Z",
+          "message": "fix(safety): exclude academic/student emails, intern profiles, and GitHub fork contributors",
+          "url": "https://github.com/Outrajas/konnekt/commit/11c0eb70a7281b8969e3260e3a1a939a5f9ef52e"
+        },
+        {
+          "sha": "ef818eb8d1af5f432fe7769e8dc0cb9389db120a",
+          "shortSha": "ef818eb",
+          "date": "2026-12-24",
+          "timestamp": "2026-12-24T06:51:58Z",
+          "message": "docs,chore: update README demonstration showcase and tracked-file hygiene allowlist",
+          "url": "https://github.com/Outrajas/konnekt/commit/ef818eb8d1af5f432fe7769e8dc0cb9389db120a"
+        },
+        {
+          "sha": "0c3e49ec32a788571acf73f60941f836e0bbab5f",
+          "shortSha": "0c3e49e",
+          "date": "2026-12-24",
+          "timestamp": "2026-12-24T06:51:57Z",
+          "message": "feat(postprocess,outreach): add chunked Qwythos KB scan, Kaggle GPU offloading, and Applied AI proof",
+          "url": "https://github.com/Outrajas/konnekt/commit/0c3e49ec32a788571acf73f60941f836e0bbab5f"
+        },
+        {
+          "sha": "cc0572821d11f1beaefe230454b863e30496ba9a",
+          "shortSha": "cc05728",
+          "date": "2026-12-24",
+          "timestamp": "2026-12-24T06:51:56Z",
+          "message": "feat(discovery): add HR-by-name walk, proximity email attribution, and off-topic guards",
+          "url": "https://github.com/Outrajas/konnekt/commit/cc0572821d11f1beaefe230454b863e30496ba9a"
+        },
+        {
+          "sha": "59b3b40c4c7797f1a33e0f901629190441302a4d",
+          "shortSha": "59b3b40",
+          "date": "2026-12-24",
+          "timestamp": "2026-12-24T06:51:55Z",
+          "message": "feat(web,llm): add RAG site_ledger, tunneled Ollama routing, and passive MX verifier",
+          "url": "https://github.com/Outrajas/konnekt/commit/59b3b40c4c7797f1a33e0f901629190441302a4d"
+        },
+        {
+          "sha": "a9f17b89bd1febde41f8f4abf7a5738450720dd8",
+          "shortSha": "a9f17b8",
+          "date": "2026-12-16",
+          "timestamp": "2026-12-16T08:09:07Z",
+          "message": "feat(targeting): prioritize applied AI/founding startup roles and fix site_ledger lookup",
+          "url": "https://github.com/Outrajas/konnekt/commit/a9f17b89bd1febde41f8f4abf7a5738450720dd8"
+        },
+        {
+          "sha": "2847b865812fa234c83baf044b3fa3bbf8d77b5a",
+          "shortSha": "2847b86",
+          "date": "2026-12-15",
+          "timestamp": "2026-12-15T10:58:29Z",
+          "message": "docs: formalize README architecture/CLI guide and add multi-run live benchmarks",
+          "url": "https://github.com/Outrajas/konnekt/commit/2847b865812fa234c83baf044b3fa3bbf8d77b5a"
+        },
+        {
+          "sha": "c110af9c8984661ab9df648688487bfc0f835f19",
+          "shortSha": "c110af9",
+          "date": "2026-12-15",
+          "timestamp": "2026-12-15T10:52:09Z",
+          "message": "docs: add operational results summary and sync resolved domain overrides",
+          "url": "https://github.com/Outrajas/konnekt/commit/c110af9c8984661ab9df648688487bfc0f835f19"
+        },
+        {
+          "sha": "37b7e0cf0e1fab569dbcadfeba79310ab57384d9",
+          "shortSha": "37b7e0c",
+          "date": "2026-12-15",
+          "timestamp": "2026-12-15T09:35:34Z",
+          "message": "fix(pipeline): ledger seeding, personal-mail dorks, port-25 breaker, and perpetual dedup",
+          "url": "https://github.com/Outrajas/konnekt/commit/37b7e0cf0e1fab569dbcadfeba79310ab57384d9"
+        },
+        {
+          "sha": "20eb50b51a0ad36b61810056cb334a1831da1f1a",
+          "shortSha": "20eb50b",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T18:51:38Z",
+          "message": "fix(watch): auto-start SearXNG before perpetual watch loop",
+          "url": "https://github.com/Outrajas/konnekt/commit/20eb50b51a0ad36b61810056cb334a1831da1f1a"
+        },
+        {
+          "sha": "9114dfab89b10d4dcfcaecccdf9b4997ef374132",
+          "shortSha": "9114dfa",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T18:46:25Z",
+          "message": "fix(pipeline): JSON CAPTCHA detect, image/spam research filters, and cross-loop Tier 3 reset",
+          "url": "https://github.com/Outrajas/konnekt/commit/9114dfab89b10d4dcfcaecccdf9b4997ef374132"
+        },
+        {
+          "sha": "8914576ec8626e183af7c6d1fe3fa10db972e0ee",
+          "shortSha": "8914576",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T17:02:48Z",
+          "message": "feat: remote-first scoring, 20k pay floor, all-boards default, un-researched company priority",
+          "url": "https://github.com/Outrajas/konnekt/commit/8914576ec8626e183af7c6d1fe3fa10db972e0ee"
+        },
+        {
+          "sha": "c12da25ccb027df6c4d66eda88067cad5627a10b",
+          "shortSha": "c12da25",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T16:50:34Z",
+          "message": "fix(pipeline): skip email guessing when real email exists; skip LinkedIn 999 fetches in research",
+          "url": "https://github.com/Outrajas/konnekt/commit/c12da25ccb027df6c4d66eda88067cad5627a10b"
+        },
+        {
+          "sha": "e3a1415aede8bdf3e8abd63b13f85a9245d139cf",
+          "shortSha": "e3a1415",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T16:17:14Z",
+          "message": "feat(osint): add Option B corroboration (LinkedIn, email domain, role bio, GitHub orgs)",
+          "url": "https://github.com/Outrajas/konnekt/commit/e3a1415aede8bdf3e8abd63b13f85a9245d139cf"
+        },
+        {
+          "sha": "9addbf1a484a2b039937bb9f642e63081a1d51fc",
+          "shortSha": "9addbf1",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T16:12:57Z",
+          "message": "fix: start Docker Desktop via CLI plugin, parse Maigret status.ids, tiebreak review CSV emails",
+          "url": "https://github.com/Outrajas/konnekt/commit/9addbf1a484a2b039937bb9f642e63081a1d51fc"
+        },
+        {
+          "sha": "a48a67bac25b0b7e5cddd699b68be25a6571cd6a",
+          "shortSha": "a48a67b",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T15:34:32Z",
+          "message": "feat: SearXNG Docker auto-start, OSINT .env wiring, crawl4ai isolation",
+          "url": "https://github.com/Outrajas/konnekt/commit/a48a67bac25b0b7e5cddd699b68be25a6571cd6a"
+        },
+        {
+          "sha": "4667eac93516094d97f9b3ccfd039301afc9cdab",
+          "shortSha": "4667eac",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T10:37:53Z",
+          "message": "feat(osint): stabilize harvester/maigret wrappers and wire --osint into run-all",
+          "url": "https://github.com/Outrajas/konnekt/commit/4667eac93516094d97f9b3ccfd039301afc9cdab"
+        },
+        {
+          "sha": "06d1d9f53dc7e8c718f022cb615b03a53e7da81c",
+          "shortSha": "06d1d9f",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T09:51:27Z",
+          "message": "fix(osint): remove non-PyPI theHarvester from osint extra (installed from source 4.11.1)",
+          "url": "https://github.com/Outrajas/konnekt/commit/06d1d9f53dc7e8c718f022cb615b03a53e7da81c"
+        },
+        {
+          "sha": "6a7c8db025444a7641c5b9df371392ea962ad5b7",
+          "shortSha": "6a7c8db",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T09:40:09Z",
+          "message": "fix(cli): force UTF-8 stdout on Windows for Rich help rendering",
+          "url": "https://github.com/Outrajas/konnekt/commit/6a7c8db025444a7641c5b9df371392ea962ad5b7"
+        },
+        {
+          "sha": "99f5da15a54f47150c4dd1b69680f8e8aacd5798",
+          "shortSha": "99f5da1",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T09:30:21Z",
+          "message": "feat(osint): professional-profile OSINT (maigret, holehe, theHarvester); CLI verbs; tandem tests",
+          "url": "https://github.com/Outrajas/konnekt/commit/99f5da15a54f47150c4dd1b69680f8e8aacd5798"
+        },
+        {
+          "sha": "c0e1be016b11002fffbf1eabc9c593d8ac3103b7",
+          "shortSha": "c0e1be0",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T09:23:40Z",
+          "message": "chore: pre-OSINT snapshot (auto-committed before OSINT integration)",
+          "url": "https://github.com/Outrajas/konnekt/commit/c0e1be016b11002fffbf1eabc9c593d8ac3103b7"
+        },
+        {
+          "sha": "bdf308b239e9f08a701287c47157f5bf4c56009e",
+          "shortSha": "bdf308b",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T06:22:51Z",
+          "message": "chore: refresh Phase D backlog with outreach spot-check findings",
+          "url": "https://github.com/Outrajas/konnekt/commit/bdf308b239e9f08a701287c47157f5bf4c56009e"
+        },
+        {
+          "sha": "a14d737e8783e9266210c6880cabfff2ab869ba9",
+          "shortSha": "a14d737",
+          "date": "2026-12-14",
+          "timestamp": "2026-12-14T06:18:26Z",
+          "message": "docs: add D0 LLM strategy notes and validation status to DECISIONS & README",
+          "url": "https://github.com/Outrajas/konnekt/commit/a14d737e8783e9266210c6880cabfff2ab869ba9"
+        }
+      ]
+    }
+  }
+}

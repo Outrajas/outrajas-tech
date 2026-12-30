@@ -268,7 +268,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
       scene.add(sculptedHandLeft.group);
 
       function buildDualTrail(text) {
-        const segs = buildHandwritingSegments(THREE, text, 1.0, { singleLine: true });
+        const segs = buildHandwritingSegments(THREE, text, 100.0, { singleLine: true });
         let minX = 999, maxX = -999, minY = 999, maxY = -999;
         for (const s of segs) {
           if (!s.pen) continue;
@@ -308,8 +308,8 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
           },
         };
       }
-      const trail1 = buildDualTrail("hello im ojas");
-      const trail2 = buildDualTrail("welcome to my base of operations!");
+      const trail1 = buildDualTrail("Hi, I'm Ojas!");
+      const trail2 = buildDualTrail("check out my world");
       let act4WriteStart = null;
       let curCurlsL = [...POSES.wave.curls];
       let curCurlsR = [...POSES.wave.curls];
@@ -557,12 +557,13 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         const isWide = window.innerWidth > 900;
         const viewHalfH = Math.tan((48 * Math.PI) / 360) * 7.6;
         const viewHalfW = viewHalfH * camera.aspect;
-        const targetSpan = viewHalfW * (isWide ? 1.52 : 1.68);
-        // Scale Line 2 to span ~76% of the viewport width; match Line 1 letter height identically!
-        const scale2 = targetSpan / trail2.w;
-        const scale1 = scale2 * (trail2.h / trail1.h);
-        const yLine1 = isWide ? 1.62 : 1.46;
-        const yLine2 = isWide ? 0.78 : 0.68;
+        const maxTrailW = Math.max(trail1.w, trail2.w);
+        // Both trails share raw font scale, so identical scale guarantees identical x-height & cap height;
+        // cap max scale so shorter phrases stay elegant and leave clean space above the waving hands
+        const scale2 = Math.min(isWide ? 0.88 : 0.72, (viewHalfW * (isWide ? 1.24 : 1.56)) / maxTrailW);
+        const scale1 = scale2;
+        const yLine1 = isWide ? 1.80 : 1.52;
+        const yLine2 = isWide ? 0.82 : 0.62;
         const czText = 0.65;
 
         if (handMatPhase >= 0.92 && act4WriteStart === null) {
@@ -610,8 +611,8 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
 
         const dtWrite = act4WriteStart === null ? -1 : t - act4WriteStart;
         // Stagger softly so both hands write calmly without overlapping in center
-        const w1 = updateTrail(trail1, scale1, dtWrite, 0.35, 3.8, yLine1);
-        const w2 = updateTrail(trail2, scale2, dtWrite, 1.35, 4.8, yLine2);
+        const w1 = updateTrail(trail1, scale1, dtWrite, 0.35, 3.4, yLine1);
+        const w2 = updateTrail(trail2, scale2, dtWrite, 1.35, 4.4, yLine2);
 
         const poseL = w1.writing ? POSES.point : POSES.wave;
         const poseR = w2.writing ? POSES.point : POSES.wave;
@@ -623,7 +624,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         const jointsR = computeHandJoints(curCurlsR, poseR.spread, t, w2.writing ? 0.0 : waveAmp);
         const hScale = isWide ? 0.92 : Math.max(0.56, Math.min(0.76, window.innerWidth / 460));
 
-        // Left mirrored hand writes Line 1 ("hello im ojas")
+        // Left mirrored hand writes Line 1 ("Hi, I'm Ojas!")
         let tLX = isWide ? -1.95 : -0.95;
         let tLY = isWide ? -0.45 : -0.25;
         let tLZ = 0.0;
@@ -644,7 +645,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
         );
         sculptedHandLeft.group.scale.set(-hScale, hScale, hScale);
 
-        // Right hand writes Line 2 ("welcome to my base of operations!")
+        // Right hand writes Line 2 ("check out my world")
         let tRX = isWide ? 1.95 : 0.95;
         let tRY = isWide ? -0.45 : -0.25;
         let tRZ = 0.0;

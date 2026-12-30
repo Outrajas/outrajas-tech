@@ -51,6 +51,7 @@ export function buildAllGraphNodes(proj) {
       outcome: s.outcome || "",
       tier: typeof s.tier === "number" ? s.tier : 1,
       isDecision: s.tier === 0 || s.kind === "decision",
+      externalUrl: s.externalUrl || "",
     }));
   }
 

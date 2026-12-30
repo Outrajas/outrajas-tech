@@ -1,5 +1,6 @@
 import { initSiteShell, qs, qsa } from "./site.js";
 import { initScrollStory3D, ACTS } from "./scroll_story_3d.js";
+import { loadLiveSync, formatRelativeDate } from "./live_sync.js";
 
 let story3D = null;
 const shell = initSiteShell({
@@ -42,17 +43,27 @@ stepBtns.forEach((btn) => {
   });
 });
 
-// Sync live counts from manifest
+// Sync live counts from manifest + auto-synced GitHub push timestamps
 (async () => {
   try {
-    const res = await fetch("./data/manifest.json");
-    if (!res.ok) return;
-    const m = await res.json();
+    const [mRes, syncDoc] = await Promise.all([
+      fetch("./data/manifest.json?v=32"),
+      loadLiveSync(),
+    ]);
+    if (!mRes.ok) return;
+    const m = await mRes.json();
+    const fmtMeta = (slug, p) => {
+      if (!p) return "";
+      const s = syncDoc?.repos?.[slug];
+      const pushed = s?.pushedAt ? ` · pushed ${formatRelativeDate(s.pushedAt)}` : "";
+      const commits = s?.totalCommits ? ` · ${s.totalCommits} commits` : ` · ${p.timelineCount} dates`;
+      return `${p.percent}%${commits}${pushed}`;
+    };
     const k = m.projects.find((p) => p.slug === "konnekt");
     const g = m.projects.find((p) => p.slug === "gsft");
     const kMeta = qs("#konnektMeta");
-    if (kMeta && k) kMeta.textContent = `${k.percent}% · ${k.timelineCount} dates · ${k.testCount} tests`;
+    if (kMeta && k) kMeta.textContent = fmtMeta("konnekt", k);
     const gMeta = qs("#gsftMeta");
-    if (gMeta && g) gMeta.textContent = `${g.percent}% · ${g.timelineCount} dates · ${g.testCount} tests`;
+    if (gMeta && g) gMeta.textContent = fmtMeta("gsft", g);
   } catch {}
 })();

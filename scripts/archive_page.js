@@ -2,6 +2,7 @@ import { initSiteShell, qs, qsa, esc } from "./site.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 import { initArchiveStage } from "./archive_stage.js";
+import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js";
 
 initSiteShell();
 
@@ -202,6 +203,7 @@ function renderArchive() {
           </div>
 
           <p class="boundless-summary">${esc(p.summary)}</p>
+          ${renderLiveRepoStrip(p._liveSync, { addedCommits: p._liveAdded || 0, compact: true })}
           ${p.metrics?.length ? `<div class="archive-stats-row">${p.metrics.map((m) => `<div class="as-stat"><span class="as-val">${esc(m.value)}</span><span class="as-lbl mono">${esc(m.label)}</span></div>`).join("")}</div>` : ""}
           ${mobileGalleryHtml}
           ${stack ? `<p class="proj-stack mono">${stack}</p>` : ""}
@@ -274,6 +276,11 @@ function renderArchive() {
             nodes,
             selectedId: nodes[nodes.length - 1]?.id,
             onSelect: (id) => {
+              const hit = nodes.find((n) => n.id === id);
+              if (hit?.externalUrl) {
+                window.open(hit.externalUrl, "_blank", "noopener,noreferrer");
+                return;
+              }
               window.location.href = `./step.html?project=${encodeURIComponent(p.slug)}&id=${encodeURIComponent(id)}`;
             },
           }),
@@ -285,12 +292,15 @@ function renderArchive() {
 
 async function loadArchive() {
   try {
+    const syncDoc = await loadLiveSync();
     loadedProjects = await Promise.all(
       PRIORITY.map(async (item) => {
-        const res = await fetch(`./data/projects/${item.slug}.json?v=29`);
+        const res = await fetch(`./data/projects/${item.slug}.json?v=32`);
         if (!res.ok) throw new Error(`HTTP ${res.status} (${item.slug})`);
         const data = await res.json();
-        return { ...data, _badge: item.badge };
+        const liveSync = syncDoc?.repos?.[item.slug] || null;
+        const merged = mergeLiveCommitsIntoProject(data, liveSync);
+        return { ...merged.project, _badge: item.badge, _liveSync: liveSync, _liveAdded: merged.addedCommits };
       }),
     );
     renderArchive();

@@ -1,0 +1,50 @@
+name: Sync Live GitHub Activity & Resume Meta
+
+on:
+  schedule:
+    # Refresh every 6 hours automatically
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [project-pushed]
+  push:
+    branches: [main]
+    paths:
+      - "resume.pdf"
+      - "data/projects/*.json"
+      - "scripts/sync_github_activity.py"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # Needed so git log reads the real last commit timestamp for resume.pdf
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync public repo commits and resume metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync_github_activity.py
+
+      - name: Commit updated sync JSON if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live_sync.json data/resume_meta.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: sync live GitHub activity & resume metadata [skip ci]"
+          git push origin main

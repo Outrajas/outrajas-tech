@@ -4,6 +4,7 @@ import { initKonnektBackdrop } from "./konnekt_scene.js";
 import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
+import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js";
 
 const slug = document.body.dataset.project;
 let sceneCtrl = null;
@@ -63,6 +64,8 @@ let worklogType = "all";
 let worklogQuery = "";
 let selectedNodeId = null;
 let cachedNodes = [];
+let liveSyncEntry = null;
+let liveAddedCount = 0;
 
 function renderTimeline(proj) {
   const all = proj.timeline.filter((item) => timelineFilter === "all" || item.kind === timelineFilter);
@@ -76,8 +79,8 @@ function renderTimeline(proj) {
 
   const listHtml = items.length
     ? items
-        .map(
-          (t) => `
+    .map(
+      (t) => `
         <article class="tl-entry">
           <div class="tl-date-col mono">
             <span class="tl-pip" aria-hidden="true"></span>
@@ -86,13 +89,13 @@ function renderTimeline(proj) {
           </div>
           <div class="tl-body">
             <div class="tl-head">
-              <h4>${esc(t.summary)}</h4>
+              <h4>${t.url ? `<a class="text-link-subtle" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.summary)} ↗</a>` : esc(t.summary)}</h4>
               ${t.status ? `<span class="status-tag mono">${esc(t.status)}</span>` : ""}
             </div>
             ${t.steps?.length ? `<ul class="tl-steps">${t.steps.slice(0, 3).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
           </div>
         </article>`,
-        )
+    )
         .join("")
     : `<p class="empty-note mono">No entries match "${esc(timelineFilter)}".</p>`;
 
@@ -182,7 +185,7 @@ function renderWorklog(proj) {
         <li class="wl-row">
           <time class="mono wl-date">${esc(w.date)}</time>
           <span class="wl-type mono wl-${esc(w.type)}">${esc(w.type)}</span>
-          <div class="wl-main"><strong>${esc(w.title)}</strong></div>
+          <div class="wl-main">${w.url ? `<a class="text-link-subtle" href="${esc(w.url)}" target="_blank" rel="noopener"><strong>${esc(w.title)}</strong> ↗</a>` : `<strong>${esc(w.title)}</strong>`}</div>
           <span class="wl-badge mono">${esc(w.badge || "")}</span>
         </li>`,
         )
@@ -215,7 +218,9 @@ function renderInspector(sel) {
       </div>
       <div class="ti-top-actions">
         <span class="res-badge status-pill-${esc(sel.status)} mono">${esc(sel.status)}</span>
-        <a class="btn btn-accent" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(sel.id)}"><span>Open Full Step →</span></a>
+        ${sel.externalUrl
+          ? `<a class="btn btn-accent" href="${esc(sel.externalUrl)}" target="_blank" rel="noopener"><span>View Commit on GitHub ↗</span></a>`
+          : `<a class="btn btn-accent" href="./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(sel.id)}"><span>Open Full Step →</span></a>`}
       </div>
     </div>
     <div class="ti-grid">
@@ -326,6 +331,7 @@ function render(proj) {
         ${proj.repo ? `<a class="btn btn-accent" href="${esc(proj.repo)}" target="_blank" rel="noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a>` : ""}
         <a class="btn" href="#decisions"><span>Full Graph (${cachedNodes.length}) ↓</span></a>
       </div>
+      ${renderLiveRepoStrip(liveSyncEntry, { addedCommits: liveAddedCount })}
       <div class="mode-toggle" role="tablist" aria-label="Reading depth">
         <button class="mode-btn mono ${viewMode === "both" ? "is-active" : ""}" type="button" data-mode="both" role="tab" aria-selected="${viewMode === "both"}">Both Views</button>
         <button class="mode-btn mono ${viewMode === "essential" ? "is-active" : ""}" type="button" data-mode="essential" role="tab" aria-selected="${viewMode === "essential"}">Essential Terms</button>
@@ -430,6 +436,11 @@ function render(proj) {
         nodes: cachedNodes,
         selectedId: selectedNodeId,
         onSelect: (id) => {
+          const hit = cachedNodes.find((n) => n.id === id);
+          if (hit?.externalUrl) {
+            window.open(hit.externalUrl, "_blank", "noopener,noreferrer");
+            return;
+          }
           window.location.href = `./step.html?project=${encodeURIComponent(slug)}&id=${encodeURIComponent(id)}`;
         },
       });
@@ -463,9 +474,27 @@ function render(proj) {
 (async () => {
   if (!rootEl || !slug) return;
   try {
-    const res = await fetch(`./data/projects/${slug}.json?v=29`);
+    const [res, bakedSync] = await Promise.all([
+      fetch(`./data/projects/${slug}.json?v=32`),
+      loadLiveSync(),
+    ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    render(await res.json());
+    const baseProj = await res.json();
+    liveSyncEntry = bakedSync?.repos?.[slug] || null;
+    const merged = mergeLiveCommitsIntoProject(baseProj, liveSyncEntry);
+    liveAddedCount = merged.addedCommits;
+    cachedNodes = [];
+    render(merged.project);
+
+    // Non-blocking fresh GitHub API overlay (cached 30 min per visitor browser)
+    const fresh = await getFreshRepoSync(slug, baseProj.repo, bakedSync);
+    if (fresh && (fresh.pushedAt !== liveSyncEntry?.pushedAt || (fresh.recentCommits?.[0]?.shortSha !== liveSyncEntry?.recentCommits?.[0]?.shortSha))) {
+      liveSyncEntry = fresh;
+      const reMerged = mergeLiveCommitsIntoProject(baseProj, liveSyncEntry);
+      liveAddedCount = reMerged.addedCommits;
+      cachedNodes = [];
+      render(reMerged.project);
+    }
   } catch (err) {
     rootEl.innerHTML = `<p class="boundless-caveat">Failed to load project data (${esc(err.message)}).</p>`;
   }
