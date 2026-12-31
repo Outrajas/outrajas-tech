@@ -41,27 +41,27 @@
   ],
   "architecture": [
     {
-      "step": "01 Ingest",
+      "step": "Ingest",
       "detail": "PDF / text input"
     },
     {
-      "step": "02 Segment",
+      "step": "Segment",
       "detail": "Layout + document roles"
     },
     {
-      "step": "03 Graph",
+      "step": "Graph",
       "detail": "Structure graph + local trees"
     },
     {
-      "step": "04 Extract",
+      "step": "Extract",
       "detail": "Facts, relations & methods"
     },
     {
-      "step": "05 Reason",
+      "step": "Reason",
       "detail": "Coverage + consolidation"
     },
     {
-      "step": "06 Output",
+      "step": "Output",
       "detail": "Reconstruction or rewrite"
     }
   ],
@@ -169,9 +169,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "01 Ingest",
+      "topic": "Ingest",
       "summary": "PDF / text input",
-      "details": "Core architecture stage `01 Ingest` in Jyada Aalas / Active Recon: PDF / text input.",
+      "details": "Core architecture stage `Ingest` in Jyada Aalas / Active Recon: PDF / text input.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
@@ -184,9 +184,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "02 Segment",
+      "topic": "Segment",
       "summary": "Layout + document roles",
-      "details": "Core architecture stage `02 Segment` in Jyada Aalas / Active Recon: Layout + document roles.",
+      "details": "Core architecture stage `Segment` in Jyada Aalas / Active Recon: Layout + document roles.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
@@ -199,9 +199,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "03 Graph",
+      "topic": "Graph",
       "summary": "Structure graph + local trees",
-      "details": "Core architecture stage `03 Graph` in Jyada Aalas / Active Recon: Structure graph + local trees.",
+      "details": "Core architecture stage `Graph` in Jyada Aalas / Active Recon: Structure graph + local trees.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
@@ -214,9 +214,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "04 Extract",
+      "topic": "Extract",
       "summary": "Facts, relations & methods",
-      "details": "Core architecture stage `04 Extract` in Jyada Aalas / Active Recon: Facts, relations & methods.",
+      "details": "Core architecture stage `Extract` in Jyada Aalas / Active Recon: Facts, relations & methods.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
@@ -229,9 +229,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "05 Reason",
+      "topic": "Reason",
       "summary": "Coverage + consolidation",
-      "details": "Core architecture stage `05 Reason` in Jyada Aalas / Active Recon: Coverage + consolidation.",
+      "details": "Core architecture stage `Reason` in Jyada Aalas / Active Recon: Coverage + consolidation.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
@@ -244,9 +244,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "06 Output",
+      "topic": "Output",
       "summary": "Reconstruction or rewrite",
-      "details": "Core architecture stage `06 Output` in Jyada Aalas / Active Recon: Reconstruction or rewrite.",
+      "details": "Core architecture stage `Output` in Jyada Aalas / Active Recon: Reconstruction or rewrite.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/active_recon",
       "files": [],
@@ -376,7 +376,7 @@
     "kind": "walkthrough",
     "durationSec": 24,
     "label": "24s Interactive Architecture Walkthrough",
-    "caption": "Step-by-step interactive walkthrough of Active Recon's real compiler-style PDF stages (no fake benchmark numbers or fabricated screenshots)."
+    "caption": "Active Recon’s compiler-style PDF stages: ingest, layout segmentation, graph construction, fact extraction, consolidation, and reconstruction."
   },
   "snapshot": "./assets/archive/active_recon.png"
 }

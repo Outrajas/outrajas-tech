@@ -43,7 +43,7 @@
   ],
   "architecture": [
     {
-      "step": "01 Roles",
+      "step": "Roles",
       "detail": "Admin / Faculty / Student"
     },
     {
@@ -51,7 +51,7 @@
       "detail": "React + Vite client"
     },
     {
-      "step": "03 Auth",
+      "step": "Auth",
       "detail": "Spring Security + JWT"
     },
     {
@@ -59,11 +59,11 @@
       "detail": "Spring Boot services"
     },
     {
-      "step": "05 Data",
+      "step": "Data",
       "detail": "JPA + Oracle schema"
     },
     {
-      "step": "06 Modules",
+      "step": "Modules",
       "detail": "Records / attendance / fees"
     }
   ],
@@ -132,9 +132,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "01 Roles",
+      "topic": "Roles",
       "summary": "Admin / Faculty / Student",
-      "details": "Core architecture stage `01 Roles` in University ERP: Admin / Faculty / Student.",
+      "details": "Core architecture stage `Roles` in University ERP: Admin / Faculty / Student.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/soft-dev-and-database",
       "files": [],
@@ -162,9 +162,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "03 Auth",
+      "topic": "Auth",
       "summary": "Spring Security + JWT",
-      "details": "Core architecture stage `03 Auth` in University ERP: Spring Security + JWT.",
+      "details": "Core architecture stage `Auth` in University ERP: Spring Security + JWT.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/soft-dev-and-database",
       "files": [],
@@ -192,9 +192,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "05 Data",
+      "topic": "Data",
       "summary": "JPA + Oracle schema",
-      "details": "Core architecture stage `05 Data` in University ERP: JPA + Oracle schema.",
+      "details": "Core architecture stage `Data` in University ERP: JPA + Oracle schema.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/soft-dev-and-database",
       "files": [],
@@ -207,9 +207,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "06 Modules",
+      "topic": "Modules",
       "summary": "Records / attendance / fees",
-      "details": "Core architecture stage `06 Modules` in University ERP: Records / attendance / fees.",
+      "details": "Core architecture stage `Modules` in University ERP: Records / attendance / fees.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/soft-dev-and-database",
       "files": [],
@@ -304,7 +304,7 @@
     "kind": "walkthrough",
     "durationSec": 24,
     "label": "24s Interactive Architecture Walkthrough",
-    "caption": "Interactive playback of University ERP's real role-based JWT request path from React UI through Spring Security into Oracle SQL."
+    "caption": "University ERP’s role-based JWT request path from React UI through Spring Security into Oracle SQL."
   },
   "snapshot": "./assets/archive/erp.png"
 }

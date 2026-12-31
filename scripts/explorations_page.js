@@ -1,4 +1,4 @@
-import { initSiteShell, qs, qsa, esc } from "./site.js?v=257";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=258";
 
 const shell = initSiteShell();
 const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
@@ -115,14 +115,20 @@ function mountVerticalTicker({ viewportId, trackId, pauseBtnId, items, tagPrefix
   const pauseBtn = qs(pauseBtnId);
   if (!viewport || !track) return;
 
-  const renderItem = (item, dup = false) =>
-    `<li class="osint-item"${dup ? ' aria-hidden="true"' : ""}>
+  const renderItem = (item, dup = false) => {
+    const titleHtml = item.url && !dup
+      ? `<a class="ticker-repo-link" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${esc(item.name)}</a>`
+      : item.url
+        ? `<span class="ticker-repo-link">${esc(item.name)}</span>`
+        : `<strong>${esc(item.name)}</strong>`;
+    return `<li class="osint-item"${dup ? ' aria-hidden="true"' : ""}>
       <div class="osint-item-top">
-        <strong>${esc(item.name)}</strong>
+        ${titleHtml}
         <span class="osint-tag ${tagPrefix}-tag-${esc(item.tag.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}">${esc(item.tag)}</span>
       </div>
       <span>${esc(item.desc)}</span>
     </li>`;
+  };
 
   const useStatic = prefersReducedMotion || shell.isCalm();
   let paused = useStatic;
@@ -150,38 +156,38 @@ function mountVerticalTicker({ viewportId, trackId, pauseBtnId, items, tagPrefix
   syncState();
 }
 
-// Actively Reading: ML Research & Model Architecture circulating list
+// Actively Reading: ML Research & Model Architecture circulating list (with verified reference repos)
 const READING_TOPICS = [
-  { name: "Transformers & FlashAttention", tag: "Architecture", desc: "RoPE, RMSNorm, SwiGLU, GQA/MQA, IO-aware tiling, and paged KV-cache." },
-  { name: "Mixture of Experts (MoE)", tag: "Scaling", desc: "Top-k sparse routing, auxiliary load balancing, capacity, and EP comms." },
-  { name: "SSMs & Mamba Hybrids", tag: "Sequence", desc: "Selective state spaces, hardware-aware scan, and attention-SSM blocks." },
-  { name: "Flow Matching & Diffusion", tag: "Generative", desc: "DDPM, score matching, rectified flows, CFG, and sampling trajectories." },
-  { name: "JEPA, DINO & World Models", tag: "SSL Vision", desc: "I-JEPA/V-JEPA, MAE, erank collapse audits, and latent rollout dynamics." },
-  { name: "RLVR, GRPO & Post-Training", tag: "Alignment", desc: "SFT, LoRA, DPO, verifiable reward shaping, and test-time compute." },
-  { name: "GPU Kernels & Roofline", tag: "Systems", desc: "Triton, tiled CUDA GEMM, fp32/bf16/fp8 precision, and FSDP sharding." },
-  { name: "Mechanistic Interpretability", tag: "Research", desc: "Sparse autoencoders (SAEs), induction heads, and causal patching." },
-  { name: "Multimodal & ViT Scaling", tag: "Vision", desc: "Patch tokens, SigLIP/CLIP contrastive loss, AugReg, and cross-attention." },
-  { name: "Geometric 3D & Kinematics", tag: "Geometry", desc: "SO(3) rotations, MANO LBS skinning, and differentiable pose losses." },
-  { name: "Numerical Opt & Autograd", tag: "Foundations", desc: "Reverse-mode VJP, float64 grad checks, KKT duality, and low-rank SVD." },
-  { name: "Statistical Theory & Drift", tag: "Evaluation", desc: "MLE, Fisher info, Cramer-Rao, BH/BY FDR, and ECE/Brier calibration." },
-  { name: "Long-Context & Retrieval", tag: "Memory", desc: "YaRN, ring attention, hybrid BM25/dense RAG, MinHash, and reranking." },
-  { name: "Epistemology & Falsifiability", tag: "Rigour", desc: "Pre-registered ablations, sealed eval splits, and reproduction habits." },
+  { name: "Transformers & FlashAttention", tag: "Architecture", url: "https://github.com/Dao-AILab/flash-attention", desc: "RoPE, RMSNorm, SwiGLU, GQA/MQA, IO-aware SRAM tiling, and backward-pass recomputation." },
+  { name: "Autograd & Pre-Training (nanoGPT)", tag: "Foundations", url: "https://github.com/karpathy/nanoGPT", desc: "Clean GPT training loop, reverse-mode VJPs, weight decay splits, cosine LR, and float64 grad checks." },
+  { name: "Mixture of Experts (MoE)", tag: "Scaling", desc: "Top-k sparse routing, auxiliary load-balancing loss, router z-loss, capacity factor, and EP all-to-all comms." },
+  { name: "SSMs & Mamba Hybrids", tag: "Sequence", url: "https://github.com/state-spaces/mamba", desc: "Selective state spaces, hardware-aware parallel scan, linear-time memory, and attention–SSM interleaving." },
+  { name: "Flow Matching & Diffusion", tag: "Generative", desc: "DDPM noise schedules, score matching, rectified flows, classifier-free guidance, and ODE sampler curvature." },
+  { name: "I-JEPA & World Models", tag: "SSL Vision", url: "https://github.com/facebookresearch/ijepa", desc: "Predictive representation learning in latent space, avoiding pixel reconstruction bias and collapse." },
+  { name: "DINOv2 Self-Supervised Vision", tag: "SSL Vision", url: "https://github.com/facebookresearch/dinov2", desc: "EMA teacher-student distillation, iBOT patch objectives, effective rank (erank), and linear probe audits." },
+  { name: "vLLM & PagedAttention", tag: "Inference", url: "https://github.com/vllm-project/vllm", desc: "Paged KV-cache memory blocks, continuous batching, prefix caching, and speculative decoding budgets." },
+  { name: "PEFT, LoRA & Post-Training", tag: "Alignment", url: "https://github.com/huggingface/peft", desc: "SFT, low-rank adapters, QLoRA, DPO, GRPO/RLVR verifiable reward shaping, and test-time compute scaling." },
+  { name: "GPU Kernels & Triton", tag: "Systems", url: "https://github.com/triton-lang/triton", desc: "Block-level GPU kernels, tiled GEMM, shared memory coalescing, fp32/bf16/fp8 arithmetic intensity, and FSDP." },
+  { name: "Mechanistic Interpretability", tag: "Research", desc: "Sparse autoencoders (SAEs), superposition, induction heads, activation patching, and causal scrubbing." },
+  { name: "Geometric 3D & Kinematics", tag: "Geometry", desc: "SO(3) rotation groups, Rodrigues axis-angle, MANO LBS skinning, and differentiable pose-residual losses." },
+  { name: "Statistical Theory & Calibration", tag: "Evaluation", desc: "MLE, Fisher information, Cramér–Rao bounds, BH/BY FDR control, ECE/Brier scores, and shift diagnostics." },
+  { name: "Epistemology & Falsifiability", tag: "Rigour", desc: "Pre-registered ablations, sealed evaluation splits, negative-result logging, and exact reproduction habits." },
 ];
 
-// OSINT & AI Automation circulating tool list
+// OSINT & AI Automation circulating tool list (with verified GitHub repository links)
 const OSINT_TOOLS = [
-  { name: "SpiderFoot", tag: "Conceptual", desc: "Automated OSINT footprinting and domain correlation graphs." },
-  { name: "theHarvester", tag: "Conceptual", desc: "Passive domain, subdomain, host, and public index discovery." },
-  { name: "Maigret", tag: "Excluded", desc: "Public username enumeration studied conceptually (not in Konnekt)." },
-  { name: "Holehe", tag: "Excluded", desc: "Account-existence research reference (excluded from outreach)." },
-  { name: "SearXNG", tag: "Active", desc: "Self-hosted metasearch aggregation and fallback discovery." },
-  { name: "Wayback CDX", tag: "Research", desc: "Historical archive lookups for stale or moved public pages." },
-  { name: "Scrapling", tag: "Active", desc: "Adaptive HTML parsing and structured entity extraction." },
-  { name: "curl_cffi", tag: "Active", desc: "Lightweight HTTP/TLS fetching before browser escalation." },
-  { name: "Patchright", tag: "Active", desc: "Last-resort headless rendering with blocked media and trackers." },
-  { name: "DNS MX / SPF / PGP", tag: "Passive", desc: "Mail-host records and public OpenPGP key verification." },
-  { name: "Gravatar / GitHub", tag: "Passive", desc: "Public handle resolution and open-source identity corroboration." },
-  { name: "AI Triage Loop", tag: "Active", desc: "LLM proximity attribution, entity consistency, and noise filtering." },
+  { name: "SpiderFoot", tag: "Conceptual", url: "https://github.com/smicallef/spiderfoot", desc: "Automated OSINT footprinting, passive enrichment modules, and domain correlation graphs across public data." },
+  { name: "theHarvester", tag: "Conceptual", url: "https://github.com/laramies/theHarvester", desc: "Passive domain, subdomain, host, certificate transparency, and public search-index discovery." },
+  { name: "Maigret", tag: "Excluded", url: "https://github.com/soxoj/maigret", desc: "Username lookup across public sites, studied conceptually for cross-platform identity signals (not in Konnekt)." },
+  { name: "Holehe", tag: "Excluded", url: "https://github.com/megadose/holehe", desc: "Account-existence probing reference studied for OSINT boundaries (excluded from outreach pipelines)." },
+  { name: "SearXNG", tag: "Active", url: "https://github.com/searxng/searxng", desc: "Self-hosted metasearch aggregation, upstream engine routing, and half-open cooldown fallback discovery." },
+  { name: "Scrapling", tag: "Active", url: "https://github.com/D4Vinci/Scrapling", desc: "Adaptive HTML parsing, resilient DOM selectors, and structured content extraction with low noise." },
+  { name: "curl_cffi", tag: "Active", url: "https://github.com/lexiforest/curl_cffi", desc: "Lightweight HTTP/2 and TLS-impersonating client handling static pages before escalating to a headless browser." },
+  { name: "Patchright", tag: "Active", url: "https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python", desc: "Last-resort patched Playwright rendering for JS-heavy pages with image, font, and tracker route blocking." },
+  { name: "Wayback CDX", tag: "Research", desc: "Historical snapshot lookups for moved or deleted public pages without hitting dead origins repeatedly." },
+  { name: "DNS MX / SPF / OpenPGP", tag: "Passive", desc: "Mail-host existence checks, public SPF posture, and OpenPGP keyserver corroboration with zero active probing." },
+  { name: "Gravatar / Public GitHub", tag: "Passive", desc: "Public handle resolution and open-source commit metadata used for same-entity consistency checks." },
+  { name: "AI Triage Loop", tag: "Active", desc: "Deterministic-first extraction plus LLM proximity attribution, canonical URL dedup, and strict domain guards." },
 ];
 
 mountVerticalTicker({

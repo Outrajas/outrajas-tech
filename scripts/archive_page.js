@@ -1,8 +1,8 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=257";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=258";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 import { initArchiveStage } from "./archive_stage.js";
-import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=257";
+import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=258";
 
 initSiteShell();
 
@@ -43,7 +43,7 @@ document.addEventListener("keydown", (e) => {
 
 const STAGE_GALLERIES = {
   compismart: {
-    label: "02 · COMPISMART: UI PREVIEW (SAMPLE DATA)",
+    label: "CompiSMART, UI preview",
     note: "4 FRAMES · ZOOM",
     frames: [
       { src: "./assets/archive/compismart.png?v=24",          cap: "Benchmark Matrix & AI RAG Sidebar" },
@@ -53,7 +53,7 @@ const STAGE_GALLERIES = {
     ],
   },
   erp: {
-    label: "03 · UNIVERSITY ERP: UI DEMO FRAMES",
+    label: "University ERP, UI preview frames",
     note: "5 FRAMES · ZOOM",
     frames: [
       { src: "./assets/archive/erp.png?v=24",         cap: "Student Dashboard (GPA, Attendance, Grades)" },
@@ -92,7 +92,7 @@ function syncArchiveStage(slug) {
     cascadeDeck.hidden = true;
     stageCanvas.hidden = false;
     stageCtrl.setProject(slug);
-    if (stageTag) stageTag.textContent = "01 · ACTIVE RECON: LIVE COMPILER ANIMATION";
+    if (stageTag) stageTag.textContent = "Active Recon, Live Compiler Animation";
     if (stageCount) stageCount.textContent = "LIVE CANVAS";
   }
 }
@@ -102,9 +102,9 @@ let loadedProjects = [];
 let cleanups = [];
 
 const PRIORITY = [
-  { slug: "jyada",      badge: "01 · Deep IDE & Systems Rigour" },
-  { slug: "compismart", badge: "02 · Closest to Production · First RAG" },
-  { slug: "erp",        badge: "03 · First Full-Stack Build" },
+  { slug: "jyada",      badge: "Deep IDE & Systems Rigour" },
+  { slug: "compismart", badge: "Closest to Production, First RAG" },
+  { slug: "erp",        badge: "First Full-Stack Build" },
 ];
 
 function renderArchive() {
@@ -190,7 +190,7 @@ function renderArchive() {
                     <span class="mono">${esc(f.cap)}</span>
                   </button>`).join("")}
               </div>
-              <p class="mono muted-txt" style="margin:6px 0 0;font-size:10px;">Frontend UI previews (sample data) · Tap any frame to enlarge</p>
+              <p class="ed-caption muted-txt" style="margin:6px 0 0;">Frontend UI previews. Select any frame to enlarge.</p>
             </div>`
           : "";
 
@@ -301,7 +301,7 @@ async function loadArchive() {
     const syncDoc = await loadLiveSync();
     loadedProjects = await Promise.all(
       PRIORITY.map(async (item) => {
-        const res = await fetch(`./data/projects/${item.slug}.json?v=32`);
+        const res = await fetch(`./data/projects/${item.slug}.json?v=33`);
         if (!res.ok) throw new Error(`HTTP ${res.status} (${item.slug})`);
         const data = await res.json();
         const liveSync = syncDoc?.repos?.[item.slug] || null;

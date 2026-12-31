@@ -9,8 +9,8 @@
  *      through the project's REAL architecture[] stages with Play/Pause, Speed (1×/1.5×),
  *      progress scrubber, and clickable stage chips.
  */
-import { esc } from "./site.js?v=257";
-import { getLocal } from "./storage.js?v=257";
+import { esc } from "./site.js?v=258";
+import { getLocal } from "./storage.js?v=258";
 
 export function renderDemoShell(proj) {
   const demo = proj.demo;
@@ -154,7 +154,7 @@ export function mountDemoPlayer(frameEl, proj, { onPose } = {}) {
   if (!canvas || !ctx) return { destroy() {} };
 
   const dur = Math.max(10, Number(proj.demo.durationSec || 24));
-  const stages = (proj.architecture || []).length ? proj.architecture : [{ step: "01 Start", detail: proj.title }];
+  const stages = (proj.architecture || []).length ? proj.architecture : [{ step: "Start", detail: proj.title }];
   const toggleBtn = frameEl.querySelector("[data-demo-toggle]");
   const restartBtn = frameEl.querySelector("[data-demo-restart]");
   const speedBtn = frameEl.querySelector("[data-demo-speed]");

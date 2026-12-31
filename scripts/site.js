@@ -1,7 +1,7 @@
 import { initFluidBackground } from "./fluid_bg.js";
 import { initBlackHoleAura } from "./blackhole.js";
-import { initPrivacyAnalytics } from "./analytics_hook.js?v=257";
-import { getLocal, setLocal } from "./storage.js?v=257";
+import { initPrivacyAnalytics } from "./analytics_hook.js?v=258";
+import { getLocal, setLocal } from "./storage.js?v=258";
 
 export const qs = (sel, root = document) => root.querySelector(sel);
 export const qsa = (sel, root = document) => [...root.querySelectorAll(sel)];

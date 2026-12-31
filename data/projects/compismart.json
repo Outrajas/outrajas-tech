@@ -48,31 +48,31 @@
   ],
   "architecture": [
     {
-      "step": "01 Ingest",
+      "step": "Ingest",
       "detail": "YouTube / Instagram URL"
     },
     {
-      "step": "02 Extract",
+      "step": "Extract",
       "detail": "Metadata + transcript"
     },
     {
-      "step": "03 Cache",
+      "step": "Cache",
       "detail": "Global SQLite + BGE embeddings"
     },
     {
-      "step": "04 Scope",
+      "step": "Scope",
       "detail": "dataset_videos membership filter"
     },
     {
-      "step": "05 Retrieve",
+      "step": "Retrieve",
       "detail": "Scoped Qdrant chunks"
     },
     {
-      "step": "06 Answer",
+      "step": "Answer",
       "detail": "LangGraph + citations"
     },
     {
-      "step": "07 Explore",
+      "step": "Explore",
       "detail": "React analytics & chat"
     }
   ],
@@ -181,9 +181,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "01 Ingest",
+      "topic": "Ingest",
       "summary": "YouTube / Instagram URL",
-      "details": "Core architecture stage `01 Ingest` in CompiSMART: YouTube / Instagram URL.",
+      "details": "Core architecture stage `Ingest` in CompiSMART: YouTube / Instagram URL.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/compiSMART",
       "files": [],
@@ -196,9 +196,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "02 Extract",
+      "topic": "Extract",
       "summary": "Metadata + transcript",
-      "details": "Core architecture stage `02 Extract` in CompiSMART: Metadata + transcript.",
+      "details": "Core architecture stage `Extract` in CompiSMART: Metadata + transcript.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/compiSMART",
       "files": [],
@@ -211,9 +211,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "03 Cache",
+      "topic": "Cache",
       "summary": "Global SQLite + BGE embeddings",
-      "details": "Core architecture stage `03 Cache` in CompiSMART: Global SQLite + BGE embeddings.",
+      "details": "Core architecture stage `Cache` in CompiSMART: Global SQLite + BGE embeddings.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/compiSMART",
       "files": [],
@@ -226,9 +226,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "04 Scope",
+      "topic": "Scope",
       "summary": "dataset_videos membership filter",
-      "details": "Core architecture stage `04 Scope` in CompiSMART: dataset_videos membership filter.",
+      "details": "Core architecture stage `Scope` in CompiSMART: dataset_videos membership filter.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/compiSMART",
       "files": [],
@@ -241,9 +241,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "05 Retrieve",
+      "topic": "Retrieve",
       "summary": "Scoped Qdrant chunks",
-      "details": "Core architecture stage `05 Retrieve` in CompiSMART: Scoped Qdrant chunks.",
+      "details": "Core architecture stage `Retrieve` in CompiSMART: Scoped Qdrant chunks.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/compiSMART",
       "files": [],
@@ -256,9 +256,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "06 Answer",
+      "topic": "Answer",
       "summary": "LangGraph + citations",
-      "details": "Core architecture stage `06 Answer` in CompiSMART: LangGraph + citations.",
+      "details": "Core architecture stage `Answer` in CompiSMART: LangGraph + citations.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/compiSMART",
       "files": [],
@@ -271,9 +271,9 @@
       "kind": "architecture",
       "tier": 0,
       "status": "shipped",
-      "topic": "07 Explore",
+      "topic": "Explore",
       "summary": "React analytics & chat",
-      "details": "Core architecture stage `07 Explore` in CompiSMART: React analytics & chat.",
+      "details": "Core architecture stage `Explore` in CompiSMART: React analytics & chat.",
       "outcome": "Implemented in repository",
       "artifact": "https://github.com/Outrajas/compiSMART",
       "files": [],
@@ -423,7 +423,7 @@
     "kind": "walkthrough",
     "durationSec": 24,
     "label": "24s Interactive Architecture Walkthrough",
-    "caption": "Interactive playback of CompiSMART's real ingestion, global cache, dataset scoping, Qdrant retrieval, and LangGraph citation loop."
+    "caption": "CompiSMART’s ingestion, global SQLite cache, dataset scoping, Qdrant vector retrieval, and LangGraph citation loop."
   },
   "snapshot": "./assets/archive/compismart.png"
 }
