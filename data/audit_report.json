@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-30T19:22:40Z",
+  "auditedAt": "2026-12-31T08:18:58Z",
   "schemaVersion": 2,
   "site": "outrajas.tech",
   "scopeNote": "Static repository audit only. Does NOT certify live HTTPS, HTTP response headers, or external hosting controls; see AUDIT_RESULTS.json for full evidence.",
@@ -156,7 +156,7 @@
       "label": "RFC 9116 security.txt Expires window (30-366 days)",
       "status": "pass",
       "severity": "medium",
-      "detail": "Expires 2027-12-01 (335 days left; target 30..366)"
+      "detail": "Expires 2027-12-01 (334 days left; target 30..366)"
     },
     {
       "id": "actions_sha_pinned",

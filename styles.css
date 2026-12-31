@@ -5408,3 +5408,45 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .calm-hint-bubble { animation: none; }
 }
+
+/* ---------- Page Jump Strip & Back-to-Top Animation Rewind Button ---------- */
+.page-jump-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin: 0 0 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.jump-strip-lbl {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+.back-to-top-btn {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 28px);
+  bottom: clamp(14px, 2.4vw, 26px);
+  z-index: 110;
+  appearance: none;
+  padding: 8px 13px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+.back-to-top-btn:hover,
+.back-to-top-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+.back-to-top-btn[hidden] { display: none; }

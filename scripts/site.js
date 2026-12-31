@@ -1,7 +1,7 @@
 import { initFluidBackground } from "./fluid_bg.js";
 import { initBlackHoleAura } from "./blackhole.js";
-import { initPrivacyAnalytics } from "./analytics_hook.js?v=256";
-import { getLocal, setLocal } from "./storage.js?v=256";
+import { initPrivacyAnalytics } from "./analytics_hook.js?v=257";
+import { getLocal, setLocal } from "./storage.js?v=257";
 
 export const qs = (sel, root = document) => root.querySelector(sel);
 export const qsa = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -56,7 +56,7 @@ export function safeUrl(raw, fallback = "#") {
  *   - Subtle mouse-tracking hairline spotlight on cards
  *   - Copy-email buttons & mobile drawer
  */
-export function initSiteShell({ onVibeChange, onCalmChange, skipFluid = false } = {}) {
+export function initSiteShell({ onVibeChange, onCalmChange, onRewind, skipFluid = false } = {}) {
   const root = document.documentElement;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const savedVibe = getLocal("outrajas-vibe", "space") || "space";
@@ -256,6 +256,31 @@ export function initSiteShell({ onVibeChange, onCalmChange, skipFluid = false } 
 
   const yr = qs("#year");
   if (yr) yr.textContent = String(new Date().getFullYear());
+
+  // Persistent Back-to-top button that rolls back scroll-driven & intro animations
+  if (!qs("#backToTopBtn")) {
+    const topBtn = document.createElement("button");
+    topBtn.id = "backToTopBtn";
+    topBtn.type = "button";
+    topBtn.className = "back-to-top-btn";
+    topBtn.setAttribute("aria-label", "Back to top and roll back animations");
+    topBtn.textContent = "Back to top";
+    topBtn.hidden = true;
+    document.body.appendChild(topBtn);
+
+    const syncTopBtn = () => {
+      topBtn.hidden = window.scrollY < 260;
+    };
+    syncTopBtn();
+    window.addEventListener("scroll", syncTopBtn, { passive: true });
+
+    topBtn.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("outrajas:rewind"));
+      fluid.rewind?.();
+      onRewind?.();
+      window.scrollTo({ top: 0, behavior: currentCalm ? "auto" : "smooth" });
+    });
+  }
 
   // Optional zero-cookie analytics hook (dormant by default; configured in data/site_config.json)
   initPrivacyAnalytics();

@@ -1,8 +1,8 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=256";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=257";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
 import { initArchiveStage } from "./archive_stage.js";
-import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=256";
+import { loadLiveSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=257";
 
 initSiteShell();
 
@@ -12,6 +12,7 @@ const cascadeDeck = qs("#archiveCascadeDeck");
 const stageTag = qs("#archiveBgTag");
 const stageCount = qs("#archiveBgCount");
 const stageCtrl = initArchiveStage(stageCanvas, stageTag);
+window.addEventListener("outrajas:rewind", () => stageCtrl.setProject("jyada"));
 
 const lightbox = qs("#archiveLightbox");
 const lightboxImg = qs("#lightboxImg");

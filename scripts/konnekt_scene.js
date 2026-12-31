@@ -8,7 +8,7 @@
  *   - Lower scroll: Deep Chunk Extraction Gate slabs (cyan clean / amber deflected)
  */
 
-import { getLocal } from "./storage.js?v=256";
+import { getLocal } from "./storage.js?v=257";
 
 function mulberry32(seed) {
   let a = seed;
@@ -289,7 +289,13 @@ export function initKonnektBackdrop(canvas) {
   }
 
   boot();
+  const rewind = () => {
+    boot();
+  };
+  window.addEventListener("outrajas:rewind", rewind);
+
   return {
+    rewind,
     setVibe(v) { vibe = v === "paper" ? "paper" : "space"; },
     setCalm(c) { isCalm = Boolean(c); boot(); },
   };

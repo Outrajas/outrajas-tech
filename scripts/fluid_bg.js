@@ -11,7 +11,7 @@
  *   - Adapts cleanly to Space / Paper vibes and Lite / Full perf toggle
  */
 
-import { getLocal, getSession, setSession } from "./storage.js?v=256";
+import { getLocal, getSession, setSession } from "./storage.js?v=257";
 
 export function initFluidBackground(canvas) {
   if (!canvas) return { setVibe() {}, setCalm() {} };
@@ -253,7 +253,19 @@ export function initFluidBackground(canvas) {
   }
   raf = requestAnimationFrame(loop);
 
+  const rewind = () => {
+    targetScroll = 0;
+    timeOffset = 0;
+    startMs = performance.now();
+    if (isCalm) {
+      scrollFrac = 0;
+      renderOnce(performance.now());
+    }
+  };
+  window.addEventListener("outrajas:rewind", rewind);
+
   return {
+    rewind,
     setVibe(next) {
       vibe = next === "paper" ? "paper" : "space";
       if (isCalm) renderOnce(performance.now());
