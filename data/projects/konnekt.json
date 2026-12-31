@@ -105,31 +105,31 @@
   ],
   "architecture": [
     {
-      "step": "01 Scope",
+      "step": "Scope",
       "detail": "Profile, role, remote/pay filters"
     },
     {
-      "step": "02 Discover",
+      "step": "Discover",
       "detail": "19 boards, careers & ATS adapters"
     },
     {
-      "step": "03 Fetch",
+      "step": "Fetch",
       "detail": "Budgeted HTTP → Obscura → Patchright"
     },
     {
-      "step": "04 Research",
+      "step": "Research",
       "detail": "Public-suffix site ledger + bounded walk"
     },
     {
-      "step": "05 Verify",
+      "step": "Verify",
       "detail": "Provenance tiers, MX & suppression"
     },
     {
-      "step": "06 Draft",
+      "step": "Draft",
       "detail": "Groq / local Ollama structured JSON"
     },
     {
-      "step": "07 Review",
+      "step": "Review",
       "detail": "Mandatory human approval gate"
     }
   ],

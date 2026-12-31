@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=36" />
+  <link rel="stylesheet" href="./styles.css?v=37" />
 </head>
 <body class="has-cinema-stage has-boundless-page has-archive-split explorations-grid-page">
   <a class="skip-link" href="#expMain">Skip to explorations and active work</a>
@@ -134,36 +134,35 @@
     <section class="ed-reading-split" aria-label="ML research reading queue and OSINT automation research">
       <article class="ed-open-col" id="reading-now">
         <div class="ed-pane-head">
-          <h2>ML Research &amp; Model Architecture</h2>
+          <h2>ML research &amp; model architecture</h2>
           <button type="button" class="ticker-btn" id="readingPause" aria-pressed="false">Pause</button>
         </div>
-        <p class="bento-lead-sm"><strong>Motivation:</strong> I want to work on advanced ML research and build model architectures from first principles, so I keep reading papers, derivations, and low-level implementations continuously until I catch up with current frontier developments.</p>
+        <p class="bento-lead-sm"><strong>Motivation:</strong> I want to contribute to advanced ML research and construct model architectures from first principles, so I read primary papers, derive gradients by hand, and inspect open-source implementations until I catch up with current frontier work. My queue progresses from linear algebra, estimation bounds, and optimization through modern pre-training and post-training stacks: IO-aware attention kernels (FlashAttention, RoPE, RMSNorm, SwiGLU, GQA, paged KV-caches), sparse Mixture-of-Experts routing, linear-time selective state spaces (Mamba hybrids), diffusion and flow matching, self-supervised world models (I-JEPA, DINOv2), verifiable RL post-training (SFT, LoRA, DPO, GRPO), mechanistic interpretability (SAEs), and GPU roofline limits in Triton and CUDA.</p>
         <div class="osint-ticker-viewport" id="readingViewport" aria-label="Circulating list of ML research and model architecture topics">
           <ul class="osint-ticker-track reading-ticker-track" id="readingTrack"></ul>
         </div>
-        <p class="ed-caption muted-txt">Hover to pause. Topics span attention kernels, MoE, SSMs, diffusion and flow matching, SSL world models, RLVR post-training, and roofline-aware GPU systems.</p>
+        <p class="ed-caption muted-txt">Hover to pause. Linked titles open the corresponding reference repositories on GitHub.</p>
       </article>
 
       <article class="ed-open-col" id="osint-concepts">
         <div class="ed-pane-head">
-          <h2>Recon &amp; Intelligence Tooling</h2>
+          <h2>Recon &amp; intelligence tooling</h2>
           <button type="button" class="ticker-btn" id="osintPause" aria-pressed="false">Pause</button>
         </div>
-        <p class="bento-lead-sm"><strong>Motivation:</strong> Building Konnekt pulled me into mass data processing, cross-web clue hunts, and identity consistency. I am experimenting with how OSINT tools pair with AI agents to automate public information search, accumulation, deduplication, and structured processing.</p>
+        <p class="bento-lead-sm"><strong>Motivation:</strong> Building Konnekt turned a simple search task into mass data processing, cross-web clue hunts, and identity-consistency engineering across thousands of pages. I ran into duplicate crawl hops, generic SERP collisions poisoning domain ledgers, thin JavaScript-only pages, authwalls, and rate-limit budgets. I am experimenting with how modular OSINT tools pair with LLM triage loops to automate public-source discovery, archival lookup, structured extraction, entity corroboration, and noise filtering.</p>
         <div class="osint-ticker-viewport" id="osintViewport" aria-label="Circulating list of OSINT and AI automation tools">
           <ul class="osint-ticker-track" id="osintTrack"></ul>
         </div>
-        <p class="ed-caption muted-txt">Passive/public scope only: no credential dumps, private profiles, or authwall bypasses. Social lookup tools stay conceptual and excluded from Konnekt.</p>
+        <p class="ed-caption muted-txt">Passive, public-source scope only: no credential dumps, private profiles, or authwall bypasses. Maigret and Holehe remain conceptual references excluded from Konnekt. Linked tools open their GitHub repositories.</p>
       </article>
     </section>
 
     <!-- MINOR PROJECT RESEARCH PAPER LEDGER (NO PDF UPLOADED) -->
     <section class="ed-ledger-section" id="paper" aria-labelledby="paperTitle">
       <div class="ed-pane-head ed-pane-head-lg">
-        <h2 id="paperTitle">Minor Research Paper Ledger</h2>
+        <h2 id="paperTitle">Minor research paper ledger</h2>
         <span class="ed-meta">Digital Marketing Minor, November 2026</span>
       </div>
-      <p class="paper-note muted-txt">Summary ledger only. The full 48-page undergraduate report PDF is intentionally not hosted on this site.</p>
 
       <div class="paper-header-block">
         <h3 class="paper-title">Perceived AI Disclosure and Purchase Intention in Social Media Advertising: The Roles of Brand Attitude, Consumer Trust, Perceived Authenticity and Privacy Knowledge</h3>
@@ -427,6 +426,6 @@
     <span><a class="editorial-link" href="./index.html">Home</a></span>
   </footer>
 
-  <script type="module" src="./scripts/explorations_page.js?v=257"></script>
+  <script type="module" src="./scripts/explorations_page.js?v=258"></script>
 </body>
 </html>

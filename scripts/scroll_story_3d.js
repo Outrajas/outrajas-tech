@@ -9,7 +9,7 @@
  *   04 (0.68 -> 1.00): 11,600 blazing barycentric star particles form the THICK sculpted
  *                      MANO-style organic hand first; whisper-faint contour lines fade in last!
  */
-import { getLocal } from "./storage.js?v=257";
+import { getLocal } from "./storage.js?v=258";
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { buildHandwritingSegments } from "./cursive_font.js";
 

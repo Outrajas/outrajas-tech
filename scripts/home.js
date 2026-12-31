@@ -1,6 +1,6 @@
-import { initSiteShell, qs, qsa } from "./site.js?v=257";
+import { initSiteShell, qs, qsa } from "./site.js?v=258";
 import { initScrollStory3D, ACTS } from "./scroll_story_3d.js";
-import { loadLiveSync, formatRelativeDate } from "./live_sync.js?v=257";
+import { loadLiveSync, formatRelativeDate } from "./live_sync.js?v=258";
 
 let story3D = null;
 const shell = initSiteShell({
@@ -47,7 +47,7 @@ stepBtns.forEach((btn) => {
 (async () => {
   try {
     const [mRes, syncDoc] = await Promise.all([
-      fetch("./data/manifest.json?v=32"),
+      fetch("./data/manifest.json?v=33"),
       loadLiveSync(),
     ]);
     if (!mRes.ok) return;

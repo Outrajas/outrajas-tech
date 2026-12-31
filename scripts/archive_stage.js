@@ -7,7 +7,7 @@
  *   - "compismart" : Scoped RAG cache vs. cross-session filter gate (blocked vs. allowed vectors)
  *   - "erp"        : 3-role RBAC + JWT filter request flow across 11 pages into Oracle SQL
  */
-import { getLocal } from "./storage.js?v=257";
+import { getLocal } from "./storage.js?v=258";
 
 export function initArchiveStage(canvas, tagEl) {
   if (!canvas) return { setProject() {}, destroy() {} };
@@ -21,9 +21,9 @@ export function initArchiveStage(canvas, tagEl) {
   let destroyed = false;
 
   const TAGS = {
-    jyada:      "01 · ACTIVE RECON: LIVE COMPILER ANIMATION",
-    compismart: "02 · COMPISMART: SCOPED RAG FILTER ANIMATION",
-    erp:        "03 · UNIVERSITY ERP: 3-ROLE JWT FLOW ANIMATION",
+    jyada:      "Active Recon, Live Compiler Animation",
+    compismart: "CompiSMART, Scoped RAG Filter",
+    erp:        "University ERP, 3-Role JWT Flow",
   };
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -99,12 +99,12 @@ export function initArchiveStage(canvas, tagEl) {
 
   function drawJyada(w, h, c) {
     const stages = [
-      { l: "01 PDF INGEST",      s: "PyMuPDF / pdfplumber", col: c.cyan },
-      { l: "02 LAYOUT BLOCKS",   s: "headers, tables, roles", col: c.cyan },
-      { l: "03 KUZU GRAPH",      s: "structure_graph + trees", col: c.coral },
-      { l: "04 FACT MEMORY",     s: "canonical + evidence", col: c.coral },
-      { l: "05 CONSOLIDATION",   s: "reasoning (stub eval)", col: c.warn },
-      { l: "06 RECONSTRUCT",     s: "LaTeX / style output", col: c.green },
+      { l: "PDF INGEST",      s: "PyMuPDF / pdfplumber", col: c.cyan },
+      { l: "LAYOUT BLOCKS",   s: "headers, tables, roles", col: c.cyan },
+      { l: "KUZU GRAPH",      s: "structure_graph + trees", col: c.coral },
+      { l: "FACT MEMORY",     s: "canonical + evidence", col: c.coral },
+      { l: "CONSOLIDATION",   s: "reasoning (stub eval)", col: c.warn },
+      { l: "RECONSTRUCT",     s: "LaTeX / style output", col: c.green },
     ];
     const nw = w - 64;
     const nh = 44;
