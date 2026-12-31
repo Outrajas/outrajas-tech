@@ -1,10 +1,10 @@
-import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=256";
+import { initSiteShell, qs, qsa, esc, safeUrl } from "./site.js?v=257";
 import { initHandTrackerBackdrop } from "./hand_tracker_scene.js";
 import { initKonnektBackdrop } from "./konnekt_scene.js";
 import { DEFAULT_HAND_PHRASE } from "./cursive_font.js";
 import { buildAllGraphNodes, mountBlobGraph } from "./blob_graph.js";
 import { renderDemoShell, mountDemoPlayer } from "./demo_player.js";
-import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=256";
+import { loadLiveSync, getFreshRepoSync, mergeLiveCommitsIntoProject, renderLiveRepoStrip } from "./live_sync.js?v=257";
 
 const slug = document.body.dataset.project;
 let sceneCtrl = null;
@@ -246,7 +246,7 @@ function render(proj) {
 
   const ess = proj.essential;
   const essentialHtml = ess ? `
-    <section class="essential-sec" aria-labelledby="essTitle">
+    <section class="essential-sec" id="overview" aria-labelledby="essTitle">
       <p class="mono kicker">Essential Terms · Plain-Language Brief</p>
       <h2 class="ess-headline" id="essTitle">${esc(ess.headline)}</h2>
       <p class="ess-question"><strong>The question:</strong> ${esc(ess.question)}</p>
@@ -270,7 +270,7 @@ function render(proj) {
       ? `<p class="why-framing mono muted-txt">${esc(proj.why.framing)}</p>`
       : "";
     return `
-    <section class="why-slot-sec" data-slot="why-${esc(proj.slug)}" aria-label="Why I built this">
+    <section class="why-slot-sec" id="why" data-slot="why-${esc(proj.slug)}" aria-label="Why I built this">
       <span class="mono kicker accent-txt" style="margin:0 0 10px;">${filled ? "Why I Built This" : "Why I Built This · Pending"}</span>
       ${body}
       ${framing}
@@ -278,7 +278,7 @@ function render(proj) {
   })() : "";
 
   const demoHtml = proj.demo ? `
-    <section class="demo-sec" aria-label="Project demonstration">
+    <section class="demo-sec" id="demo" aria-label="Project demonstration">
       ${renderDemoShell(proj)}
     </section>` : "";
 
@@ -309,6 +309,16 @@ function render(proj) {
         ${proj.repo ? `<a class="btn btn-accent" href="${esc(safeUrl(proj.repo))}" target="_blank" rel="noopener noreferrer"><span>GitHub</span></a>` : ""}
         <a class="btn" href="#decisions"><span>Progress Graph (${cachedNodes.length})</span></a>
       </div>
+      <nav class="exp-jump-nav page-jump-strip" aria-label="Jump to section">
+        <span class="jump-strip-lbl">Jump to</span>
+        ${proj.why ? `<a class="editorial-link" href="#why">Motivation</a>` : ""}
+        ${showEssential && ess ? `<a class="editorial-link" href="#overview">Overview</a>` : ""}
+        ${proj.demo ? `<a class="editorial-link" href="#demo">Demo</a>` : ""}
+        ${showRigour && proj.compute ? `<a class="editorial-link" href="#compute">Compute</a>` : ""}
+        ${showRigour ? `<a class="editorial-link" href="#decisions">Progress Graph</a>` : ""}
+        ${showRigour && proj.ledgerStats?.length ? `<a class="editorial-link" href="#ledger">Scale Ledger</a>` : ""}
+        ${showRigour ? `<a class="editorial-link" href="#logs">Timeline &amp; Checks</a>` : ""}
+      </nav>
       ${renderLiveRepoStrip(liveSyncEntry, { addedCommits: liveAddedCount })}
       <div class="mode-toggle" role="tablist" aria-label="Reading depth">
         <button class="mode-btn mono ${viewMode === "both" ? "is-active" : ""}" type="button" data-mode="both" role="tab" aria-selected="${viewMode === "both"}">Both Views</button>
@@ -376,7 +386,7 @@ function render(proj) {
       </div>
     </section>
 
-    <section class="boundless-logs">
+    <section class="boundless-logs" id="logs">
       <div class="subtabs" role="tablist" aria-label="Project progress">
         <button class="subtab ${activeSubTab === "timeline" ? "is-active" : ""}" role="tab" aria-selected="${activeSubTab === "timeline"}" data-subtab="timeline">
           Progress Timeline <span class="mono">${Math.min(10, (proj.timeline || []).filter((i) => i.kind !== "git-day").length || (proj.timeline || []).length)}</span>
@@ -445,7 +455,7 @@ function render(proj) {
     const [res, bakedSync, cfgRes] = await Promise.all([
       fetch(`./data/projects/${slug}.json?v=32`),
       loadLiveSync(),
-      fetch("./data/site_config.json?v=256").catch(() => null),
+      fetch("./data/site_config.json?v=257").catch(() => null),
     ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const baseProj = await res.json();

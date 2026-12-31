@@ -9,7 +9,7 @@
  *   04 (0.68 -> 1.00): 11,600 blazing barycentric star particles form the THICK sculpted
  *                      MANO-style organic hand first; whisper-faint contour lines fade in last!
  */
-import { getLocal } from "./storage.js?v=256";
+import { getLocal } from "./storage.js?v=257";
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { buildHandwritingSegments } from "./cursive_font.js";
 
@@ -97,6 +97,12 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
   };
 
   let destroy = null;
+
+  let rewindHandler = () => {
+    manualProgress = isCalm ? 0 : null;
+    setAct(0);
+  };
+  window.addEventListener("outrajas:rewind", () => rewindHandler());
 
   async function startWebGL() {
     if (destroy) { destroy(); destroy = null; }
@@ -463,6 +469,11 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
       let smoothP = 0;
       let raf = 0;
       const clock = new THREE.Clock();
+      rewindHandler = () => {
+        act4WriteStart = null;
+        manualProgress = isCalm ? 0 : null;
+        setAct(0);
+      };
 
       const tick = () => {
         const t = clock.getElapsedTime();
@@ -773,6 +784,7 @@ export function initScrollStory3D({ trackEl, canvas, hudCanvas, onActChange }) {
   startWebGL();
 
   return {
+    rewind() { rewindHandler(); },
     setVibe(v) { vibe = v === "paper" ? "paper" : "space"; },
     setCalm(c) { isCalm = Boolean(c); startWebGL(); },
     jumpToAct(idx) {

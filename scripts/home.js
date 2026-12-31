@@ -1,6 +1,6 @@
-import { initSiteShell, qs, qsa } from "./site.js?v=256";
+import { initSiteShell, qs, qsa } from "./site.js?v=257";
 import { initScrollStory3D, ACTS } from "./scroll_story_3d.js";
-import { loadLiveSync, formatRelativeDate } from "./live_sync.js?v=256";
+import { loadLiveSync, formatRelativeDate } from "./live_sync.js?v=257";
 
 let story3D = null;
 const shell = initSiteShell({

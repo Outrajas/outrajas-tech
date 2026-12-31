@@ -6,7 +6,7 @@
  * - Keeps all interactive poses (Open, Wave, Pinch, Point, Grasp, Hello) AND custom
  *   index-finger cursive writing (cursive_font.js) cleanly on the right side!
  */
-import { getLocal } from "./storage.js?v=256";
+import { getLocal } from "./storage.js?v=257";
 import { POSES, buildHandSkinParticleMap, buildSculptedHand, computeHandJoints } from "./mano_mesh.js";
 import { buildHandwritingSegments } from "./cursive_font.js";
 
@@ -368,7 +368,16 @@ export function initHandTrackerBackdrop(canvas) {
 
   boot();
 
+  const rewind = () => {
+    writeStart = null;
+    writeQueue = null;
+    poseName = "wave";
+    waveBurst = 1.0;
+  };
+  window.addEventListener("outrajas:rewind", rewind);
+
   return {
+    rewind,
     setPose(name) { if (POSES[name]) { writeStart = null; writeQueue = null; poseName = name; } },
     triggerWave() { writeStart = null; writeQueue = null; poseName = "wave"; waveBurst = 1.0; },
     writeText(text) {
