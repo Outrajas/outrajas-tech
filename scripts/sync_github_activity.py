@@ -215,14 +215,25 @@ def sync_resume_meta() -> None:
     sha256_short = hashlib.sha256(raw).hexdigest()[:12]
     size_bytes = len(raw)
 
-    # Prefer the file's real last-commit timestamp so clean CI checkouts keep accurate dates
-    updated_iso = git_last_commit_iso("resume.pdf")
-    if not updated_iso:
-        mtime = dt.datetime.fromtimestamp(RESUME_PATH.stat().st_mtime, tz=dt.timezone.utc)
-        updated_iso = mtime.strftime("%Y-%m-%dT%H:%M:%SZ")
-    updated_date = updated_iso[:10]
-
     existing = load_json_if_exists(RESUME_META_PATH)
+    # Keep existing timestamps stable when the PDF bytes haven't changed so
+    # pre-commit local syncs and post-merge CI runs don't ping-pong on commit time.
+    if (
+        existing.get("sha256") == sha256_short
+        and existing.get("sizeBytes") == size_bytes
+        and existing.get("updatedAt")
+        and existing.get("updatedDate")
+    ):
+        updated_iso = str(existing["updatedAt"])
+        updated_date = str(existing["updatedDate"])
+    else:
+        # Prefer the file's real last-commit timestamp so clean CI checkouts keep accurate dates
+        updated_iso = git_last_commit_iso("resume.pdf")
+        if not updated_iso:
+            mtime = dt.datetime.fromtimestamp(RESUME_PATH.stat().st_mtime, tz=dt.timezone.utc)
+            updated_iso = mtime.strftime("%Y-%m-%dT%H:%M:%SZ")
+        updated_date = updated_iso[:10]
+
     candidate = {
         "file": "./resume.pdf",
         "downloadName": "Ojas_Apratim_Resume.pdf",
